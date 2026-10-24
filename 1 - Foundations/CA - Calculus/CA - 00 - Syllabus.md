@@ -1,7 +1,5 @@
 # CA - Calculus: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list and its readings are planned; no lesson is written.*
-
 ## Purpose
 
 A computational companion to OpenStax *Calculus*. CA is for **verification and review**: its

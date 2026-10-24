@@ -1,8 +1,5 @@
 # TL - Ternary Logic: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list is planned; no lesson is written and no base text is
-chosen.*
-
 ## Purpose
 
 Kleene's three-valued logic, as the first generalisation of **BL**: the same connectives over
@@ -14,7 +11,7 @@ Kleene's three-valued logic, as the first generalisation of **BL**: the same con
 
 ## Base text
 
-**Not chosen.** None of the books surveyed on 2026-10-17 covers many-valued logic.
+**Not chosen.** No open textbook found so far covers many-valued logic at this level.
 
 ## Lessons
 

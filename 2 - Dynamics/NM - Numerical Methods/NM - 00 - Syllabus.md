@@ -1,8 +1,5 @@
 # NM - Numerical Methods: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list is planned; no lesson is written. NM is the first
-course to be written.*
-
 ## Purpose
 
 What floating point does to your answers. Every lesson sets a computation that is

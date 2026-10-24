@@ -1,9 +1,5 @@
 # ST - Signal Theory: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list and its readings are planned; no lesson is written.
-Lessons 10 and 11 use `dft`, `idft` and `conv` (F_0137), available from the release after 3.8.2.
-Lesson 03 waits on F_0141: `fourier` currently answers the transform of a signal's causal part.*
-
 ## Purpose
 
 Signals and linear time-invariant systems through their transforms: what each transform turns
@@ -29,7 +25,7 @@ one-sided.** Lessons 04 and 08 say so at the start and work with causal signals.
 |---|---|---|---|
 | 01 | Signals and complex exponentials | Baraniuk Ch 1 (§1.1-1.4, 1.6, 1.8) | complex arithmetic, `exp(i*w*t)`, `plot` |
 | 02 | Fourier series | Baraniuk §6.1-6.4, 6.6-6.7 | `fourierSeries`, partial sums plotted, the Gibbs overshoot |
-| 03 | The Fourier transform | Baraniuk §8.1-8.5 | `fourier`, once F_0141 is settled |
+| 03 | The Fourier transform | Baraniuk §8.1-8.5 | `fourier` (the two-sided transform, declining where it does not converge), `fourierCausal` |
 | 04 | The Laplace transform | Baraniuk §11.1-11.4, 11.7-11.8 | `laplace`, `invlaplace`, partial fractions |
 | 05 | Linear time-invariant systems | Baraniuk Ch 2, §3.1-3.8, §11.5 | convolution as an integral, `step(G, s, t)`, `impulse`, `tfpoles`, `tfzeros` |
 | 06 | Frequency response | Baraniuk §11.5, 11.8; Iqbal §2.5, §6.1 | `bode` and `nyquist` in the browser REPL |
@@ -56,4 +52,4 @@ one-sided.** Lessons 04 and 08 say so at the start and work with causal signals.
 
 ## Open questions
 
-- F_0141: whether `fourier` becomes the two-sided transform, which lesson 03 needs.
+None.

@@ -1,7 +1,5 @@
 # DE - Differential Equations: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list and its readings are planned; no lesson is written.*
-
 ## Purpose
 
 A computational companion for ordinary differential equations: closed-form solutions checked by

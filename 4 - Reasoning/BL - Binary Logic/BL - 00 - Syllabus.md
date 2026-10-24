@@ -1,8 +1,5 @@
 # BL - Binary Logic: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list and its readings are planned; no lesson is written.
-Lesson 05 uses `cnf`/`dnf` (F_0133), available from the release after 3.8.2.*
-
 ## Purpose
 
 Propositional logic as an algebra, computed: every law checked by its truth table, and every

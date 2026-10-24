@@ -1,0 +1,58 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
+     font-family="'Comic Neue', 'Comic Sans MS', cursive"
+     role='img' aria-labelledby='title desc'>
+  <title id='title'>A linear combination is a recipe</title>
+  <desc id='desc'>Two panels. Left: a cook mixes two scoops from a jar labelled v and three from a jar
+  labelled w into a bowl labelled 2v + 3w. Right: under a menu that reads "any c v + d w", a
+  customer orders one b, and the cook answers that b is not on the menu.</desc>
+  <rect width='640' height='336' fill='white'/>
+  <g fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>
+    <!-- panel frames, slightly uneven like a hand-drawn border -->
+    <path d='M12,11 L314,9 L316,262 L10,264 Z'/>
+    <path d='M326,10 L629,12 L627,263 L324,261 Z'/>
+
+    <!-- PANEL 1: the cook mixes -->
+    <path d='M22,20 Q20,16 26,16 L296,17 Q302,17 302,23 L301,57 Q301,63 295,63 L104,63 L88,80 L92,63 L27,62 Q21,62 21,56 Z'/>
+    <circle cx='80' cy='96' r='13'/>
+    <path d='M80,109 L81,168'/>
+    <path d='M81,168 L67,210 M81,168 L95,209'/>
+    <path d='M80,126 L112,141 M80,126 L118,118'/>
+    <path d='M118,118 L150,112'/>
+    <path d='M147,108 Q157,107 155,116'/>
+    <path d='M118,172 L304,170 M130,172 L131,240 M292,171 L293,240'/>
+    <path d='M138,170 L139,126 Q139,121 145,121 L167,121 Q173,121 173,126 L172,170'/>
+    <path d='M183,170 L183,126 Q183,121 189,121 L211,121 Q217,121 217,126 L217,170'/>
+    <path d='M232,148 Q262,190 294,148 Z'/>
+
+    <!-- PANEL 2: the order that cannot be filled -->
+    <path d='M338,22 L470,21 L471,66 L337,67 Z'/>
+    <path d='M512,20 Q508,16 514,16 L614,17 Q620,17 620,23 L619,50 Q619,56 613,56 L590,56 L582,78 L576,56 L516,55 Q510,55 510,49 Z'/>
+    <path d='M338,80 Q336,76 342,76 L498,77 Q504,77 504,83 L503,110 Q503,116 497,116 L420,116 L404,128 L406,116 L343,115 Q337,115 337,109 Z'/>
+    <circle cx='398' cy='142' r='13'/>
+    <path d='M398,155 L399,190'/>
+    <path d='M398,170 L378,186 M398,170 L420,184'/>
+    <circle cx='585' cy='104' r='13'/>
+    <path d='M585,117 L586,178'/>
+    <path d='M586,178 L572,222 M586,178 L600,221'/>
+    <path d='M585,136 L556,124 M585,136 L604,156'/>
+  </g>
+  <rect x='336' y='190' width='190' height='60' fill='white' stroke='black' stroke-width='2.5'/>
+  <g font-size='15' text-anchor='middle'>
+    <text x='161' y='36'>Two scoops of v,</text>
+    <text x='161' y='54'>three scoops of w...</text>
+    <text x='156' y='152' font-size='22'>v</text>
+    <text x='200' y='152' font-size='22'>w</text>
+    <text x='263' y='140'>2v + 3w</text>
+    <text x='404' y='40' font-weight='bold'>MENU</text>
+    <text x='404' y='58'>any  c v + d w</text>
+    <text x='565' y='42'>One b, please.</text>
+    <text x='420' y='93'>Sorry, b is not</text>
+    <text x='420' y='109'>on the menu.</text>
+    <text x='431' y='226' font-size='13'>MIXING COUNTER</text>
+  </g>
+  <g font-size='14' text-anchor='middle'>
+    <text x='320' y='288'>A linear combination is a recipe: the vectors are the ingredients,</text>
+    <text x='320' y='306'>the weights say how much of each. Whatever no recipe can make</text>
+    <text x='320' y='324'>is not a linear combination of those ingredients.</text>
+  </g>
+</svg>

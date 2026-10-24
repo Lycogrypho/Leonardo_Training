@@ -1,8 +1,5 @@
 # FL - Fuzzy Logic: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list is planned; no lesson is written and no base text is
-chosen.*
-
 ## Purpose
 
 Truth as a degree in `[0, 1]`, the second generalisation of **BL**: membership curves, hedges,
@@ -14,7 +11,7 @@ families of connectives, and a complete small fuzzy controller.
 
 ## Base text
 
-**Not chosen.** None of the books surveyed on 2026-10-17 covers fuzzy logic.
+**Not chosen.** No open textbook found so far covers fuzzy logic at this level.
 
 ## Lessons
 
@@ -25,7 +22,7 @@ families of connectives, and a complete small fuzzy controller.
 | 03 | Hedges | `very`, `somewhat` |
 | 04 | Families of connectives | `logic minmax`, `logic product`, `logic lukasiewicz`; which laws each keeps |
 | 05 | Rules and aggregation | rule bases as `or` of `and`s over membership curves |
-| 06 | Defuzzification | `defuzz` with `centroid`, `mom` and `bisector` compared (F_0136, from the release after 3.8.2) |
+| 06 | Defuzzification | `defuzz` with `centroid`, `mom` and `bisector` compared |
 | 07 | A fuzzy controller | a complete controller built from lessons 02 to 06 |
 
 ## Outside the course

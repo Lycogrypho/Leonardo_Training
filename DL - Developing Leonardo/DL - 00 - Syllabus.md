@@ -1,8 +1,5 @@
 # DL - Developing Leonardo: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list is planned; the course's framing is not decided and
-no lesson is written.*
-
 ## Purpose
 
 For programmers who want to change the library, or who want to see library design worked
@@ -35,5 +32,5 @@ Unlike every other course, this one works against the source tree, not a publish
 
 ## Open questions
 
-- The framing (D_0005).
-- It is to start after the first lessons of **NM** have set the format.
+- The framing: "library design, worked in a CAS", or a narrower guide for contributors.
+- It starts once the first course's lessons have set the format.

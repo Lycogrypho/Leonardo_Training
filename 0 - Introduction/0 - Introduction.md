@@ -33,6 +33,10 @@ no suitable open textbook stands on its own; **NM** is the first such course.
 Every textbook named below is free to read online. Each course's syllabus lists its lessons
 with the chapters they follow.
 
+Every lesson has the same shape: short cycles of reading, a key idea, a worked example and
+exercises, opened by a warm-up and closed by a recall. [How to study with these
+courses](0%20-%20How%20to%20study.md) explains why, and how to get the most from it.
+
 You need nothing installed. Every lesson runs in the browser REPL:
 
 <https://lycogrypho.github.io/Leonardo/app/>
@@ -67,8 +71,9 @@ programmers who want to change the library, and it assumes Scala rather than mat
 and inverses, rank and null space, orthogonality and least squares, eigenvalues and
 diagonalisation, definiteness and the Cholesky factor, and the singular value decomposition. It
 ends with the matrix exponential and matrix equations. Exact rational arithmetic lets a hand
-computation be checked exactly, not just to a tolerance. Its base textbook is still being
-chosen.
+computation be checked exactly, not just to a tolerance. It follows Austin, *Understanding Linear
+Algebra*, with Kuttler's *A First Course in Linear Algebra* and Nicholson's *Linear Algebra with
+Applications* for alternative presentations, the Jordan form and the matrix exponential.
 
 **CA - Calculus.** Limits, derivatives and their applications, integration and its techniques,
 sequences and power series, then several variables: partial derivatives, optimisation with
@@ -165,7 +170,7 @@ There are three entry points that need nothing before them:
 
 You can skip a recommended prerequisite whenever you already know its material. The table above
 shows what each course draws on, so you can decide. The courses are being written one at a
-time, with **NM** first, so check each course's folder for the lessons published so far.
+time, starting with **LA**, so check each course's folder for the lessons published so far.
 
 ## Background reading
 
@@ -187,13 +192,29 @@ Open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/) and type any
 - Reasoning: `truth3 a or not a`
 - Uncertainty: `cdf(normal(0, 1), 1.96)`
 
+```scala mdoc:invisible
+// BUILD-TIME SCAFFOLDING, NOT PART OF THE PAGE: the transcript below runs against a real REPL
+// session when the site is built, so each answer is the library's own.
+import it.grypho.scala.leonardo.docs.Lesson
+val lesson = Lesson()
+```
+
+This is what each one answers:
+
+```scala mdoc:passthrough
+lesson.show("derive(sin(x)*exp(-x), x)", "ode(-2*y, y, t, 0, 1, 1)", "tfpoles(1/(s^2 + 2*s + 5), s)",
+            "truth3 a or not a", "cdf(normal(0, 1), 1.96)")
+```
+
 ## How the material is laid out
 
 Each specialization has a numbered folder, and each course a folder named after its code. Every
 file of a lesson is named `<code> - <number> - <title>.<extension>`, for example
 `NM - 01 - <title>.md`. A lesson may have several files, the lesson itself and its supporting
 material, and they all share the code and the lesson number. Elsewhere a lesson is cited by
-code and number together, such as NM 1. Lesson number 00 of each course is its syllabus.
+code and number together, such as NM 1. Lesson number 00 of each course is its syllabus. A
+lesson longer than about an hour is split into parts that add a letter to the number, such as
+LA 01A and LA 01B.
 
 ## Licence
 

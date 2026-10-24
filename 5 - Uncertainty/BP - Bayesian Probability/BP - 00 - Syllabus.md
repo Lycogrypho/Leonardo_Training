@@ -1,8 +1,5 @@
 # BP - Bayesian Probability: preliminary syllabus
 
-*Preliminary, 2026-10-17. The lesson list is planned; no lesson is written and no base text is
-chosen.*
-
 ## Purpose
 
 Probability as a degree of belief updated by evidence, computed exactly where it can be: Bayes'
@@ -14,16 +11,16 @@ theorem over finite hypotheses, and conjugate updating for the classical pairs.
 
 ## Base text
 
-**Not chosen.** None of the books surveyed on 2026-10-17 treats Bayesian inference beyond Bayes'
-rule itself, and none has conjugate priors. Readings for lessons 01-03:
+**Not chosen.** No open textbook found so far treats Bayesian inference beyond Bayes' rule
+itself, and none has conjugate priors. Readings for lessons 01-03:
 
 - Lehman, Leighton and Meyer, *Mathematics for Computer Science* (CC BY-NC-SA 4.0), §17.4-17.5:
   Bayes' rule, the mammogram example, the law of total probability.
 - Penfield, *Information and Entropy* (MIT, CC BY-NC-SA 4.0), §5.4 and §8.1: finite-hypothesis
   inference through a noisy channel.
 
-Candidates to survey for lessons 04-07, licences unchecked: *Think Bayes* (Downey) and *Bayes
-Rules!* (Johnson, Ott and Dogucu).
+Candidate readings for lessons 04-07: *Think Bayes* (Downey) and *Bayes Rules!* (Johnson, Ott
+and Dogucu).
 
 ## Lessons
 
