@@ -76,7 +76,9 @@ much of each goes in, and the result is the dish. Two questions follow, and this
 both. Given a recipe, what does it make? Given a dish, is there a recipe that makes it, and with
 which quantities?
 
-![A cook mixes two scoops of v and three of w into a bowl labelled 2v + 3w. A customer then orders b, and the cook answers that b is not on the menu.](LA%20-%2001A%20-%20Comic.svg)
+![A tired cook stands at a diner counter between two big jars labelled v and w, a ladle in a mixing bowl. The chalkboard behind him reads: anything, c v + d w. A customer points at him, and the caption reads: I am afraid b is not on the menu, sir; we only serve what v and w can make.](LA%20-%2001A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 01A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **vectors and linear combinations**, then **a matrix times a vector**,
 which is the same idea written compactly.
@@ -171,16 +173,16 @@ lesson.show("2*[[2], [1]] - 3*[[-1], [1]] + [[-2], [0]]")
 lesson.show("solveSystem([[3*c - d = -31], [c + 2*d = 37]], c, d)", "-25/7*v + 142/7*w == b")
 ```
 
-**3.** No: every vector `(p, q)` of the plane is a combination of `v` and `w`. The system
-`2c + d = p`, `c + 2d = q` has a solution whatever `p` and `q` are, as solving it with letters on
-the right-hand side shows:
+**3.** No: every vector `(p, q)` of the plane is a combination of `v` and `w`. Eliminating by
+hand in `2c + d = p` and `c + 2d = q` gives `d = (2q - p)/3` and then `c = (2p - q)/3`. These
+exist for every `p` and `q`, because neither `v` nor `w` is a multiple of the other. Austin's
+`(15.2, 7.1)`, for instance, takes `c = 233/30` and `d = -1/3`. In exact mode a decimal you type
+is read as the fraction it is, so the check is exact:
 
 ```scala mdoc:passthrough
-lesson.show("solveSystem([[2*c + d = p], [c + 2*d = q]], c, d)")
+lesson.show("solveSystem([[2*c + d = 15.2], [c + 2*d = 7.1]], c, d)",
+            "233/30*[[2], [1]] - 1/3*[[1], [2]] == [[15.2], [7.1]]")
 ```
-
-The weights are `c = (2p - q)/3` and `d = (2q - p)/3`, defined for every `p` and `q`. That is
-because neither `v` nor `w` is a multiple of the other.
 
 </details>
 
@@ -305,11 +307,12 @@ numbers are small.
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** Yes, with weights `1` and `2`. The first two entries force `c = 1` and `d = 2`, and the
-third entry, `c + d = 3`, agrees:
+**1.** Yes, with weights `1` and `2`. Entry by entry, `c·(1, 0, 1) + d·(0, 1, 1) = (1, 2, 3)`
+reads `c = 1`, `d = 2` and `c + d = 3`. The first two force the weights, and the third agrees.
+The product checks it:
 
 ```scala mdoc:passthrough
-lesson.show("solveSystem([[c = 1], [d = 2], [c + d = 3]], c, d)", "1*[[1], [0], [1]] + 2*[[0], [1], [1]]")
+lesson.show("1*[[1], [0], [1]] + 2*[[0], [1], [1]]")
 ```
 
 **2.** The solution is `x₁ = 2`, `x₂ = 1`. The matrix equation is
@@ -321,7 +324,8 @@ lesson.show("solveSystem([[x1 + 2*x2 = 4], [3*x1 - x2 = 5]], x1, x2)", "[[1, 2],
 
 **3.** `(2, k)` is a multiple of `(1, 3)` only for `k = 6`, since the multiple must be `2`. It is
 a combination of `(1, 3)` and `(1, 0)` for every `k`, because those two vectors are not multiples
-of each other. The weights are `c = k/3` and `d = 2 - k/3`:
+of each other. The weights are `c = k/3` and `d = 2 - k/3`, which Leonardo writes unsimplified
+([R2](https://lycogrypho.github.io/Leonardo/lessons/r2.html)):
 
 ```scala mdoc:passthrough
 lesson.show("solveSystem([[c + d = 2], [3*c = k]], c, d)")
@@ -356,6 +360,8 @@ Algebra* (CC BY 4.0, [understandinglinearalgebra.org](https://understandinglinea
 Preview Activity 2.1.2, Examples 2.1.13 and 2.1.16, Activity 2.1.11, exercise 3 of section 2.1,
 Example 2.2.2, and Activities 2.2.4 and 2.2.5. **Changes:** the computations are done with
 Leonardo where the book uses Sage, and the prose is this course's own; no passage of the book is
-reproduced. The warm-up, the remaining exercises and the comic are the course's own.
+reproduced. The warm-up and the remaining exercises are the course's own. The picture was made
+with an image generator from the course's own prompt; its stick-figure alternative is set in
+Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

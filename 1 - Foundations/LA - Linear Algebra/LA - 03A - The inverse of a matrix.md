@@ -1,0 +1,384 @@
+---
+title: "LA 03A - The inverse of a matrix"
+permalink: /la/03a/
+nav_order: 6
+---
+
+# LA 03A - The inverse of a matrix
+
+**Goal:** decide whether a square matrix has an inverse, find it by elimination, and use it to
+solve every system with that matrix at once.
+
+**Before you start**
+
+- **Prerequisites:** [LA 01A](../01a/) and [LA 01B](../01b/) for products of matrices, and
+  [LA 02A](../02a/) for elimination written with elementary matrices.
+- **Study first:** Austin, *Understanding Linear Algebra*,
+  [section 3.1, Invertibility](https://understandinglinearalgebra.org/sec-matrix-inverse.html),
+  subsections 3.1.1 to 3.1.3.
+- **Alternatives:** Kuttler, *A First Course in Linear Algebra*,
+  [2.6](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/02%3A_Matrices/2.06%3A__The_Identity_and_Inverses)
+  and
+  [2.7](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/02%3A_Matrices/2.07%3A_Finding_the_Inverse_of_a_Matrix);
+  Nicholson, *Linear Algebra with Applications*,
+  [2.4](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/02%3A_Matrix_Algebra/2.04%3A_Matrix_Inverses).
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
+
+**You will use:** [`inv`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations), and
+[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron)
+from LA 02A to put the identity beside a matrix.
+
+```scala mdoc:invisible
+// BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
+// REPL session when the site is built, so each answer is the library's own.
+import it.grypho.scala.leonardo.docs.Lesson
+val lesson = Lesson()
+```
+
+## Warm-up
+
+Answer on paper before opening the answers.
+
+1. Which elementary matrix subtracts 3 times row 1 from row 2 of a matrix with three rows?
+2. You have `A = LU`, with `L` lower triangular and `U` upper triangular. To solve `A·x = b`,
+   which two triangular systems do you solve, and in what order?
+3. Compute `[[1, 2], [3, 4]] · (2, -1)`.
+
+<details markdown="1">
+<summary>Answers</summary>
+
+1. `[[1, 0, 0], [-3, 1, 0], [0, 0, 1]]`: the identity with `-3` in row 2, column 1.
+2. First `L·y = b`, from the top down, then `U·x = y`, from the bottom up (LA 02B).
+3. `(0, 2)`: twice the first column minus the second, `(2, 6) - (2, 4)`.
+
+</details>
+
+To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
+
+## Introduction
+
+A matrix acts on vectors: `A` takes `x` to `A·x`. Solving `A·x = b` asks the reverse question,
+which `x` lands on `b`. When one matrix answers that question for every `b` at once, it is the
+**inverse** of `A`, written `A⁻¹`, and solving a system becomes a single product. The inverse
+also tells which matrices lose information: those that have none.
+
+Think of the inverse as an undo button. Put on your socks, then your shoes; to undo it you take
+off the shoes first, then the socks. Matrices work the same way: the undo of a product runs in
+reverse order. And some actions have no undo at all: a matrix that squashes the whole plane onto
+one line cannot be reversed, because many vectors land on the same point.
+
+![Two panels. Left: a stick figure with socks labelled B and shoes labelled A says that to undo, the shoes come off first, then the socks, beside the formula (AB) inverse equals B inverse times A inverse. Right: a square goes into a machine labelled C and comes out as a flat line; the customer asks for the undo, and the clerk answers that C squashed the square onto a line, so there is no undo.](LA%20-%2003A%20-%20Comic.svg)
+
+The lesson has two cycles: **the inverse undoes a matrix**, where you find inverses by
+elimination and meet matrices that have none, then **solving with an inverse**.
+
+## The inverse undoes a matrix
+
+**Read:** Austin, [section 3.1](https://understandinglinearalgebra.org/sec-matrix-inverse.html),
+subsections 3.1.1 and 3.1.2. Study them before going on.
+
+**Key idea.**
+
+- A square matrix `A` is **invertible** when some `B` gives `AB = I`; then `BA = I` as well, and
+  `B` is the inverse `A⁻¹` (Austin, Definition 3.1.2 and Proposition 3.1.8). A square matrix with
+  no inverse is called **singular**.
+- To find `A⁻¹`, row reduce `[A | I]`. If the left half becomes `I`, the right half is `A⁻¹`
+  (Proposition 3.1.7). In the language of LA 02A: the product of the elementary matrices that turn
+  `A` into `I` is `A⁻¹`.
+- If elimination leaves a row of zeros in the left half, it can never become `I`, and `A` is
+  singular. This happens, for instance, when one column is a multiple of another.
+- The usual trap: `A⁻¹` is not the matrix of the reciprocals of the entries.
+
+**Worked example.** First switch on the two settings this course uses throughout: exact
+arithmetic, so that a fraction you type stays a fraction
+([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and the stacked matrix
+display ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
+
+```scala mdoc:passthrough
+lesson.show("exact on", "pretty on")
+```
+
+In Austin's Example 3.1.3, `A` rotates the plane by 90 degrees counterclockwise and `B` rotates
+it by 90 degrees clockwise. *Predict* the products `AB` and `BA` before you open the block.
+`inv` computes the inverse:
+
+```scala mdoc:passthrough
+lesson.show("A := [[0, -1], [1, 0]]", "B := [[0, 1], [-1, 0]]",
+            "A * B == eye(2)", "B * A == eye(2)", "inv(A) == B")
+```
+
+One rotation undoes the other, in either order, so each is the inverse of the other.
+
+Now find an inverse by elimination, on Austin's Example 3.1.5, where `A` is redefined as
+`[[1, 2], [1, 1]]`. `hcat(A, eye(2))` is `[A | I]`. Three row operations turn the left half into
+`I`: `E1` subtracts row 1 from row 2, `E2` multiplies row 2 by `-1`, and `E3` subtracts twice
+row 2 from row 1. *Predict* what the right half becomes.
+
+```scala mdoc:passthrough
+lesson.show("A := [[1, 2], [1, 1]]", "hcat(A, eye(2))",
+            "E1 := [[1, 0], [-1, 1]]", "E2 := [[1, 0], [0, -1]]", "E3 := [[1, -2], [0, 1]]",
+            "E1 * hcat(A, eye(2))", "E3 * E2 * E1 * hcat(A, eye(2))", "E3 * E2 * E1 == inv(A)")
+```
+
+The left half is now `I`, and the right half is `[[-1, 2], [1, -1]]`. It is the product
+`E3·E2·E1` of the three operations, which is what `inv` computes.
+
+Not every square matrix has an inverse. The columns of `C` below, from Austin's Activity 3.1.4,
+are multiples of one another, so `C·x` only reaches one line. *Predict* what elimination does to
+`[C | I]`. `R` adds twice row 1 to row 2:
+
+```scala mdoc:passthrough
+lesson.show("C := [[-2, 1], [4, -2]]", "inv(C)", "R := [[1, 0], [2, 1]]", "R * hcat(C, eye(2))")
+```
+
+`inv` has nothing to return, and it leaves the call unevaluated
+([R4](https://lycogrypho.github.io/Leonardo/lessons/r4.html)). Elimination shows why: the left
+half of the second row is now zero, so no row operation can make that half `I`. `C` is singular.
+
+**Your turn.**
+
+1. *By hand, then check.* Find the inverse of `K = [[3, -2], [1, -1]]` by row reducing
+   `[K | I]`, then check it with a product. (Austin, Activity 3.1.4.)
+2. *With the tool.* Find the inverse of `L = [[1, 0, 0], [-2, 1, 0], [3, -4, 1]]`, and check both
+   products with `L`. What shape does the inverse have? (Austin, section 3.1, exercise 3.)
+3. *Explain why.* Can a square matrix with two equal columns be invertible? Test your answer on
+   `[[1, 1, 2], [3, 3, 0], [5, 5, 1]]`. (Austin, section 3.1, exercise 8, asks the same about
+   any such matrix.)
+
+The link under this block opens the REPL with `K` and `L` defined:
+
+```scala mdoc:passthrough
+lesson.show("K := [[3, -2], [1, -1]]", "L := [[1, 0, 0], [-2, 1, 0], [3, -4, 1]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** `K⁻¹ = [[1, -2], [1, -3]]`. Starting from `[K | I]`, interchange the rows to get
+`[1, -1 | 0, 1]` on top, subtract 3 times the new row 1 from row 2 to get `[0, 1 | 1, -3]`, and
+add row 2 to row 1 to get `[1, 0 | 1, -2]`. The product with `K` gives back the identity:
+
+```scala mdoc:passthrough
+lesson.show("inv(K)", "K * [[1, -2], [1, -3]] == eye(2)")
+```
+
+**2.** `L⁻¹ = [[1, 0, 0], [2, 1, 0], [5, 4, 1]]`, lower triangular like `L`. Both products are
+the identity:
+
+```scala mdoc:passthrough
+lesson.show("inv(L)", "L * inv(L) == eye(3)", "inv(L) * L == eye(3)")
+```
+
+The two multipliers below the diagonal just change sign, but the corner entry is `5`, not `-3`.
+Undoing several row operations at once mixes them, which is why the inverse is computed and not
+guessed.
+
+**3.** No. If columns `i` and `j` are equal, the vector with `1` in place `i`, `-1` in place `j`
+and zeros elsewhere goes to `0`, and so does the zero vector. Two different vectors land on the
+same point, so no matrix can undo the action. On the matrix given, `inv` stays unevaluated:
+
+```scala mdoc:passthrough
+lesson.show("inv([[1, 1, 2], [3, 3, 0], [5, 5, 1]])")
+```
+
+</details>
+
+## Solving with an inverse
+
+**Read:** Austin, [section 3.1](https://understandinglinearalgebra.org/sec-matrix-inverse.html),
+subsection 3.1.3. Study it before going on.
+
+**Key idea.**
+
+- If `A` is invertible, `A·x = b` has the solution `x = A⁻¹b` for every `b` (Austin,
+  Proposition 3.1.6), and no other: multiplying `A·x = b` by `A⁻¹` forces it.
+- The inverse of a product reverses the order: `(AB)⁻¹ = B⁻¹A⁻¹` (Proposition 3.1.10). The undo
+  of "`B`, then `A`" is "undo `A`, then undo `B`", as with the transpose in [LA 01B](../01b/).
+- A `2 × 2` matrix `[[a, b], [c, d]]` is invertible exactly when `ad - bc ≠ 0`, and then its
+  inverse is `1/(ad - bc)` times `[[d, -b], [-c, a]]` (the formula after Proposition 3.1.10).
+- In exact mode `inv` answers in exact fractions.
+- The usual trap: `(AB)⁻¹` is not `A⁻¹B⁻¹`, because matrix products do not commute.
+
+**Worked example.** Austin's Activity 3.1.9 solves a system with an inverse. `A` is redefined as
+its matrix. *Predict* how many solutions `A·x = (3, 4, 3)` has once you know that `inv(A)`
+exists.
+
+```scala mdoc:passthrough
+lesson.show("A := [[1, 0, 2], [2, 2, 1], [1, 1, 1]]", "inv(A)", "inv(A) * [[3], [4], [3]]",
+            "solveSystem([[x + 2*z = 3], [2*x + 2*y + z = 4], [x + y + z = 3]], x, y, z)")
+```
+
+The product `A⁻¹b` and `solveSystem` agree on the one solution, `(-1, 2, 2)`.
+
+The same activity pairs `A` with a second matrix, now named `B`. *Predict* which order of the
+two inverses gives `(AB)⁻¹`:
+
+```scala mdoc:passthrough
+lesson.show("B := [[1, -2, -1], [-1, 5, 6], [5, -4, 6]]",
+            "inv(A * B) == inv(B) * inv(A)", "inv(A * B) == inv(A) * inv(B)")
+```
+
+The reversed order holds, and the order of the factors does not.
+
+Finally, the `2 × 2` formula on a matrix of the course's own, `A = [[1, 2], [3, 4]]`, where
+`ad - bc = 4 - 6 = -2`. *Predict* which entries of `A⁻¹` are fractions.
+
+```scala mdoc:passthrough
+lesson.show("A := [[1, 2], [3, 4]]", "inv(A)", "inv(A) == 1/(1*4 - 2*3) * [[4, -2], [-3, 1]]")
+```
+
+The inverse is `[[-2, 1], [3/2, -1/2]]`: its second row holds the fractions, kept exact. The
+number `ad - bc` decides whether the inverse exists. For the singular `C` of the first cycle it
+is `(-2)(-2) - 1·4 = 0`. It is the **determinant**, the subject of [LA 03B](../03b/).
+
+**Your turn.**
+
+1. *By hand, then check.* Invert `N = [[4, 3], [2, 2]]` with the `2 × 2` formula, and use the
+   inverse to solve `N·x = (1, 0)`.
+2. *With the tool.* Explain why `F = [[3, -1, 1, 4], [0, 2, 3, 1], [-2, 1, 0, -2], [3, 0, 1, 2]]`
+   is invertible, and solve `F·x = (3, 2, -3, -1)`. (Austin, section 3.1, exercise 1.)
+3. *Explain why.* Show that `(AB)(B⁻¹A⁻¹) = I`, and say why `A⁻¹B⁻¹` does not work in general.
+   Check both on `G1 = [[1, 1], [0, 1]]` and `G2 = [[1, 0], [1, 1]]`. (Austin, Activity 3.1.9,
+   asks for the same regrouping.)
+
+The link under this block opens the REPL with the data of the three exercises:
+
+```scala mdoc:passthrough
+lesson.show("N := [[4, 3], [2, 2]]", "F := [[3, -1, 1, 4], [0, 2, 3, 1], [-2, 1, 0, -2], [3, 0, 1, 2]]",
+            "g := [[3], [2], [-3], [-1]]", "G1 := [[1, 1], [0, 1]]", "G2 := [[1, 0], [1, 1]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** `N⁻¹ = [[1, -3/2], [-1, 2]]`, and the solution is `x = (1, -1)`. Here `ad - bc = 8 - 6 = 2`,
+so `N⁻¹` is `1/2` times `[[2, -3], [-2, 4]]`; times `(1, 0)` it gives its first column:
+
+```scala mdoc:passthrough
+lesson.show("inv(N)", "inv(N) * [[1], [0]]")
+```
+
+**2.** The solution is `x = (-1/2, -21, 35/2, -17/2)`. `F` is invertible because `inv(F)`
+answers with a matrix instead of staying unevaluated; the vector `g` holds the right-hand sides:
+
+```scala mdoc:passthrough
+lesson.show("inv(F) * g", "F * (inv(F) * g) == g")
+```
+
+**3.** Regroup: `(AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = A·I·A⁻¹ = AA⁻¹ = I`. With `A⁻¹B⁻¹` the middle
+factors are `B` and `A⁻¹`, which do not cancel unless `A` and `B` happen to commute. On `G1` and
+`G2`, which do not commute:
+
+```scala mdoc:passthrough
+lesson.show("inv(G1 * G2) == inv(G2) * inv(G1)", "inv(G1 * G2) == inv(G1) * inv(G2)")
+```
+
+</details>
+
+## Where the habit fails
+
+With numbers, `ab = ac` and `a ≠ 0` give `b = c`: you cancel `a`. With matrices you may cancel
+`A` only when it is invertible, because cancelling means multiplying by `A⁻¹`. A matrix can be
+nonzero and still singular. `H` below is the course's own: its second column is twice its first.
+
+```scala mdoc:passthrough
+lesson.show("H := [[1, 2], [2, 4]]", "H * eye(2) == H * [[3, 0], [-1, 1]]",
+            "eye(2) == [[3, 0], [-1, 1]]", "inv(H)")
+```
+
+The two products are equal, the two right factors are not, and `H` has no inverse to cancel with.
+
+## Recall
+
+Close this page and write down, without looking:
+
+1. what it means for `A` to be invertible;
+2. how to find `A⁻¹` by elimination, and how elimination shows that there is none;
+3. how an inverse solves `A·x = b`;
+4. the inverse of a product `AB`.
+
+<details markdown="1">
+<summary>Compare with</summary>
+
+1. `A` is square and some `B` gives `AB = I` (and then `BA = I`); that `B` is `A⁻¹`. A square
+   matrix with no inverse is singular.
+2. Row reduce `[A | I]`. If the left half becomes `I`, the right half is `A⁻¹`. If a row of
+   zeros appears in the left half, `A` is singular.
+3. `x = A⁻¹b` is the one solution, for every right-hand side `b`.
+4. `(AB)⁻¹ = B⁻¹A⁻¹`: undo the last step first.
+
+</details>
+
+## Mixed practice
+
+1. Solve `x + 2y = 5`, `3x + 5y = 13` with the inverse of its coefficient matrix.
+2. Which matrix undoes the elementary matrix `[[1, 0, 0], [0, 1, 0], [4, 0, 1]]`? Say which row
+   operation each one performs.
+3. For which values of `k` does `[[k, 2], [2, k]]` have an inverse?
+4. `A` is a `3 × 3` invertible matrix. How many solutions does `A·x = 0` have, and what does that
+   say about writing `0` as a combination of the columns of `A`?
+
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
+numbers are small.
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** The solution is `x = 1`, `y = 2`. The coefficient matrix `[[1, 2], [3, 5]]` has
+`ad - bc = -1`, so its inverse is `[[-5, 2], [3, -1]]`, and that inverse times `(5, 13)` is the
+solution:
+
+```scala mdoc:passthrough
+lesson.show("inv([[1, 2], [3, 5]])", "inv([[1, 2], [3, 5]]) * [[5], [13]]")
+```
+
+**2.** `[[1, 0, 0], [0, 1, 0], [-4, 0, 1]]`. The given matrix adds 4 times row 1 to row 3; its
+inverse subtracts 4 times row 1 from row 3, which puts the row back:
+
+```scala mdoc:passthrough
+lesson.show("inv([[1, 0, 0], [0, 1, 0], [4, 0, 1]])")
+```
+
+**3.** For every `k` except `2` and `-2`. Here `ad - bc = k² - 4`, which is zero exactly at
+`k = ±2`. At `k = 2` `inv` stays unevaluated; at `k = 3` the inverse is `1/5` times
+`[[3, -2], [-2, 3]]`:
+
+```scala mdoc:passthrough
+lesson.show("inv([[2, 2], [2, 2]])", "inv([[3, 2], [2, 3]])")
+```
+
+**4.** Exactly one, `x = 0`, since `x = A⁻¹·0 = 0`. So the only way to write `0` as a combination
+of the columns of `A` ([LA 01A](../01a/)) is with all weights zero. With the matrix of Austin's
+Activity 3.1.9:
+
+```scala mdoc:passthrough
+lesson.show("inv([[1, 0, 2], [2, 2, 1], [1, 1, 1]]) * zeros(3, 1)")
+```
+
+</details>
+
+## More practice
+
+Austin's exercises at the end of
+[section 3.1](https://understandinglinearalgebra.org/sec-matrix-inverse.html) (subsection
+3.1.6): exercises 2, 4, 5 and 7 suit Leonardo; exercises 6, 11 and 12 are proofs.
+
+## Next
+
+[LA 03B](../03b/) turns the number `ad - bc` into the determinant of a matrix of any size: what
+it measures, how elimination computes it, and why it is zero exactly when the inverse is missing.
+
+## Sources and licence
+
+The worked examples and some exercises take their numbers from Austin, *Understanding Linear
+Algebra* (CC BY 4.0, [understandinglinearalgebra.org](https://understandinglinearalgebra.org/)):
+Examples 3.1.3 and 3.1.5, Activities 3.1.4 and 3.1.9, and exercises 1, 3 and 8 of section 3.1;
+Definition 3.1.2 and Propositions 3.1.6, 3.1.7, 3.1.8 and 3.1.10 are cited. **Changes:** the
+computations are done with Leonardo where the book uses Sage, the elimination of Example 3.1.5 is
+written with elementary matrices, and the prose is this course's own; no passage of the book is
+reproduced. The warm-up, the matrices `[[1, 2], [3, 4]]`, `N`, `G1`, `G2` and `H`, the matrix
+with two equal columns, and the mixed practice are the course's own. The stick-figure picture is
+the course's own, set in Comic Neue (SIL Open Font License 1.1).
+
+*Checked against the next Leonardo release.*

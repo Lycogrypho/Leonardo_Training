@@ -1,0 +1,406 @@
+---
+title: "LA 04B - Column space, null space and rank"
+permalink: /la/04b/
+nav_order: 9
+---
+
+# LA 04B - Column space, null space and rank
+
+**Goal:** describe two of the subspaces a matrix carries, its column space and its null space,
+by bases, count their dimensions with the rank, and check that the dimensions add up to the number
+of columns.
+
+**Before you start**
+
+- **Prerequisites:** [LA 04A](../04a/) (span and linear independence) and [LA 02A](../02a/)
+  (pivot variables and free variables).
+- **Study first:** Austin, *Understanding Linear Algebra*,
+  [section 3.5, Subspaces](https://understandinglinearalgebra.org/sec-subspaces.html), subsections
+  3.5.2 to 3.5.4.
+- **Alternatives:** Kuttler, *A First Course in Linear Algebra*,
+  [4.10](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/04%3A_R/4.10%3A_Spanning_Linear_Independence_and_Basis_in_R),
+  the parts on subspaces and basis and on the row space, column space and null space; Nicholson,
+  *Linear Algebra with Applications*,
+  [5.1](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/05%3A_Vector_Space_R/5.01%3A_Subspaces_and_Spanning)
+  and
+  [5.4](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/05%3A_Vector_Space_R/5.04%3A_Rank_of_a_Matrix).
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
+
+**You will use:**
+[`nullspace` and `orth`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values),
+which give bases of the null space and the column space,
+[`size`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations), which counts rows and
+columns, and [`norm`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms)
+of a matrix. [`rank`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values) is
+not new, but it is central.
+
+```scala mdoc:invisible
+// BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
+// REPL session when the site is built, so each answer is the library's own.
+import it.grypho.scala.leonardo.docs.Lesson
+val lesson = Lesson()
+```
+
+## Warm-up
+
+Answer on paper before opening the answers.
+
+1. Are `(1, 2)` and `(2, 4)` linearly independent?
+2. Do `(1, 0, 0)`, `(0, 1, 0)` and `(1, 1, 0)` span ℝ³?
+3. A consistent system in four unknowns has two pivots. How many free variables does it have, and
+   how many solutions?
+
+<details markdown="1">
+<summary>Answers</summary>
+
+1. No: the second is twice the first ([LA 04A](../04a/)).
+2. No: every combination of them has third entry 0, so `(0, 0, 1)` is out of reach. The matrix
+   with these columns has rank 2, with no pivot in its third row ([LA 04A](../04a/)).
+3. Two free variables, `4 - 2`, and so infinitely many solutions ([LA 02A](../02a/)).
+
+</details>
+
+To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
+
+## Introduction
+
+An `m × n` matrix `A` takes vectors of ℝⁿ to vectors of ℝᵐ, and two sets come with it. The
+**column space** is everything `A·x` can reach, a subset of ℝᵐ; it says which systems `A·x = b`
+have a solution. The **null space** is every `x` that `A` sends to zero, a subset of ℝⁿ; it says
+how many solutions a solvable system has. Both are subspaces, so each has a basis and a dimension,
+and the two dimensions always add up to `n`. [LA 05A](../05a/) and [LA 09A](../09a/) build on this
+pair.
+
+Think of `A` as a vending machine with `n` buttons, one per column. Whatever combination of
+buttons you press, the machine delivers `A·x`: the column space is its range of products. Some
+combinations deliver nothing at all: those inputs form the null space. Each button is either a
+pivot column, which adds a new kind of product, or a free one, which only adds another way of
+getting what the others already give, and so another way of getting nothing.
+
+![Two panels. Left: a customer stands at a vending machine labelled A with five buttons, x1 to x5, and asks why five buttons give only two kinds of drink. Right: he presses a combination of buttons and the outlet delivers only 0, while the attendant says there are three ways to get nothing at all. The caption reads: two pivot columns give the rank, three free ones give the nullity, and 2 + 3 = 5 columns.](LA%20-%2004B%20-%20Comic.svg)
+
+The lesson has two cycles: **the column space and the rank**, then **the null space, and rank
+plus nullity**.
+
+## The column space and the rank
+
+**Read:** Austin, [section 3.5](https://understandinglinearalgebra.org/sec-subspaces.html),
+subsections 3.5.2 and 3.5.3. Study them before going on.
+
+**Key idea.**
+
+- A **subspace** of ℝᵖ is the span of some vectors (Austin, Definition 3.5.2), so it contains the
+  zero vector and every combination of its vectors. A **basis** of it is a linearly independent set
+  that spans it, and its **dimension** is the number of vectors in any basis (Definition 3.5.6).
+- The **column space** `Col(A)` is the span of the columns of `A`, a subspace of ℝᵐ
+  (Definition 3.5.8). Its dimension is the **rank**, the number of pivots (Definition 3.5.11), and
+  the columns of `A` that hold pivots are a basis (Proposition 3.5.12).
+- Every other column is a combination of the pivot columns to its left, with the weights read off
+  its column of the reduced matrix.
+- Leonardo has no command for the reduced form. Instead, the rank of the first `k` columns grows
+  by one exactly when column `k` is a pivot column.
+- The usual trap: the basis is made of `A`'s own columns. The columns of the reduced matrix
+  usually span a different subspace.
+
+**Worked example.** First switch on the two settings this course uses throughout: exact
+arithmetic ([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)) and the
+stacked matrix display ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
+
+```scala mdoc:passthrough
+lesson.show("exact on", "pretty on")
+```
+
+Austin's Example 3.5.10 has five columns in ℝ³. *Predict* the largest rank it could have, then
+open the block.
+
+```scala mdoc:passthrough
+lesson.show("A := [[2, 0, -4, -6, 0], [-4, -1, 7, 11, 2], [0, -1, -1, -1, 2]]", "rank(A)")
+```
+
+Rank 2, not 3: the five columns span only a plane through the origin. Austin's reduced matrix has
+its pivots in columns 1 and 2, so the first two columns of `A` are a basis of `Col(A)`. Its
+columns 3 to 5 read `(-2, 1)`, `(-3, 1)` and `(0, -2)` in their pivot rows, and those are the
+weights of the other three columns. `submatrix(A, 1, 3, j, j)` is column `j` of `A`:
+
+```scala mdoc:passthrough
+lesson.show("v1 := submatrix(A, 1, 3, 1, 1)", "v1", "v2 := submatrix(A, 1, 3, 2, 2)", "v2",
+            "rank(hcat(v1, v2))",
+            "submatrix(A, 1, 3, 3, 3) == -2*v1 + v2", "submatrix(A, 1, 3, 4, 4) == -3*v1 + v2",
+            "submatrix(A, 1, 3, 5, 5) == -2*v2")
+```
+
+When its right side holds names, `:=` stores the formula and echoes it rather than its value
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), so the name is typed again to show
+the column. `v1` and `v2` have rank 2, so they are independent and span the plane, and each of the
+other columns is the combination predicted.
+
+**Your turn.**
+
+1. *By hand, then check.* Austin reduces `P = [[2, -1, 2, 3], [1, 0, 0, 2], [-2, 2, -4, -2]]` to
+   `[[1, 0, 0, 2], [0, 1, -2, 1], [0, 0, 0, 0]]`. Name the pivot columns, give a basis of
+   `Col(P)`, and write the other columns of `P` as combinations of it. (Austin, Preview
+   Activity 3.5.1.)
+2. *With the tool.* Find the pivot columns of
+   `Q = [[0, 2, 0, -4, 0, 6], [0, -4, -1, 7, 0, -16], [0, 6, 0, -12, 3, 15], [0, 4, -1, -9, 0, 8]]`
+   by watching the rank of its first `k` columns grow. What are the rank and a basis of `Col(Q)`,
+   and in which ℝᵖ does `Col(Q)` lie? (Austin, section 3.5, exercise 1.)
+3. *Explain why.* Why is the column space of `[[-2, -4, 0, 6], [1, 2, 0, -3]]` a line? (Austin,
+   Activity 3.5.9, part 3.)
+
+The link under this block opens the REPL with `P` and `Q` defined:
+
+```scala mdoc:passthrough
+lesson.show("P := [[2, -1, 2, 3], [1, 0, 0, 2], [-2, 2, -4, -2]]",
+            "Q := [[0, 2, 0, -4, 0, 6], [0, -4, -1, 7, 0, -16], [0, 6, 0, -12, 3, 15], [0, 4, -1, -9, 0, 8]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** The pivot columns are 1 and 2, so `p₁ = (2, 1, -2)` and `p₂ = (-1, 0, 2)` are a basis of
+`Col(P)`, a plane in ℝ³. Column 3 of the reduced matrix reads `(0, -2)`, so the third column of
+`P` is `-2p₂`; column 4 reads `(2, 1)`, so the fourth is `2p₁ + p₂`:
+
+```scala mdoc:passthrough
+lesson.show("rank(P)", "p1 := submatrix(P, 1, 3, 1, 1)", "p2 := submatrix(P, 1, 3, 2, 2)",
+            "submatrix(P, 1, 3, 3, 3) == -2*p2", "submatrix(P, 1, 3, 4, 4) == 2*p1 + p2")
+```
+
+**2.** The pivot columns are 2, 3 and 5, so the rank is 3, and columns 2, 3 and 5 of `Q` are a
+basis of `Col(Q)`, a three-dimensional subspace of ℝ⁴. Column 1 is zero, so it is not a pivot
+column. From column 2 on, the rank of the first `k` columns is 1, 2, 2, 3, 3: it grows at columns
+2, 3 and 5.
+
+```scala mdoc:passthrough
+lesson.show("rank(submatrix(Q, 1, 4, 1, 2))", "rank(submatrix(Q, 1, 4, 1, 3))",
+            "rank(submatrix(Q, 1, 4, 1, 4))", "rank(submatrix(Q, 1, 4, 1, 5))", "rank(Q)")
+```
+
+**3.** Every column is a multiple of `(-2, 1)`: the second is twice the first, the third is zero
+and the fourth is `-3` times the first. So the rank is 1, and the column space is the line through
+`(-2, 1)`:
+
+```scala mdoc:passthrough
+lesson.show("rank([[-2, -4, 0, 6], [1, 2, 0, -3]])")
+```
+
+</details>
+
+## The null space, and rank plus nullity
+
+**Read:** Austin, [section 3.5](https://understandinglinearalgebra.org/sec-subspaces.html),
+subsection 3.5.4. Study it before going on.
+
+**Key idea.**
+
+- The **null space** `Nul(A)` is the set of all `x` with `A·x = 0`, a subspace of ℝⁿ
+  (Austin, Definition 3.5.13).
+- To find a basis, solve for the pivot variables in terms of the free variables. Then set one free
+  variable to 1 and the others to 0, in turn: each choice gives one basis vector.
+- The dimension of `Nul(A)`, the **nullity**, is therefore the number of free variables,
+  `n - rank(A)` (Proposition 3.5.16). So `rank(A) + nullity = n` (Proposition 3.5.17): each column
+  is either a pivot column or a free one.
+- A vector of the null space is a list of weights that combine the columns into zero: it is a
+  dependency among the columns.
+- The usual trap: `Col(A)` lies in ℝᵐ and `Nul(A)` in ℝⁿ. For a matrix that is not square, a
+  vector cannot belong to both.
+
+**Worked example.** Back to the matrix `A` of the previous cycle. Its third row is twice the first
+plus the second, so `A·x = 0` comes down to its first two equations. The pivot variables are `x1`
+and `x2`, and the free variables are `x3`, `x4` and `x5`. *Predict* what the relation
+`column 3 = -2v₁ + v₂` says about the null space.
+
+```scala mdoc:passthrough
+lesson.show("submatrix(A, 3, 3, 1, 5) == 2*submatrix(A, 1, 1, 1, 5) + submatrix(A, 2, 2, 1, 5)",
+            "expand solveSystem([[2*x1 - 4*x3 - 6*x4 = 0], [-4*x1 - x2 + 7*x3 + 11*x4 + 2*x5 = 0]], x1, x2)")
+```
+
+The first line confirms the row relation. Asked for `x1` and `x2`, `solveSystem` writes each pivot
+variable in terms of the free ones. `expand` multiplies out the products but leaves the division
+by 2 in place, and the answer carries all its brackets
+([R2](https://lycogrypho.github.io/Leonardo/lessons/r2.html)). Simplified, it reads
+`x1 = 2x3 + 3x4` and `x2 = -x3 - x4 + 2x5`.
+
+Setting one free variable to 1 and the others to 0, in turn, gives three solutions (Austin,
+Example 3.5.15):
+
+```scala mdoc:passthrough
+lesson.show("w1 := [[2], [-1], [1], [0], [0]]", "w2 := [[3], [-1], [0], [1], [0]]", "w3 := [[0], [2], [0], [0], [1]]",
+            "A * w1 == zeros(3, 1)", "A * w2 == zeros(3, 1)", "A * w3 == zeros(3, 1)",
+            "rank(hcat(w1, w2, w3))")
+```
+
+Each solves `A·x = 0`, and they are independent (rank 3). Every solution is
+`x3·w1 + x4·w2 + x5·w3`, so they span `Nul(A)` and are a basis: the nullity is 3. Read as
+weights, they are the three relations of the previous cycle moved to one side. `w1` says
+`2v₁ - v₂ + (column 3) = 0`, that is, `column 3 = -2v₁ + v₂`. Likewise `w2` says
+`column 4 = -3v₁ + v₂`, and `w3` says `column 5 = -2v₂`.
+
+`nullspace` and `orth` compute bases of `Nul(A)` and `Col(A)` numerically, with the singular value
+decomposition of [LA 09A](../09a/). Like every decomposition, they answer in decimals even in exact
+mode ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and their columns are
+orthonormal rather than the tidy vectors above. They span the same subspaces, though, so the
+number of columns is the dimension. `size(M, 2)` counts the columns of `M`:
+
+```scala mdoc:passthrough
+lesson.show("N := nullspace(A)", "size(N, 2)", "size(orth(A), 2)", "norm(A * N)")
+```
+
+The dimensions are 3 and 2. `size` prints them as `3.0` and `2.0` because it answers in the kind
+of number its matrix holds, and these matrices hold decimals; the note beneath each, which offers
+`rationalize`, is not needed here. The `norm` of a matrix is the largest factor by which it
+stretches a vector, so `norm(A*N) = 0.0` says that `A·N` is the zero matrix up to rounding, as a
+basis of the null space must give. Rank plus nullity against the number of columns:
+
+```scala mdoc:passthrough
+lesson.show("size(A, 2)", "rank(A) + size(N, 2) == size(A, 2)")
+```
+
+**Your turn.**
+
+1. *By hand, then check.* Find a basis of the null space of
+   `K = [[1, 3, -1, 2], [-2, 0, -4, 2], [1, 2, 0, 1]]` by elimination, and check rank plus nullity.
+   (Austin, Activity 3.5.14, part 1.)
+2. *With the tool.* For the matrix `Q` of the previous cycle, what is the nullity? Find a basis of
+   `Nul(Q)` from Austin's reduced form,
+   `[[0, 1, 0, -2, 0, 3], [0, 0, 1, 1, 0, 4], [0, 0, 0, 0, 1, -1], [0, 0, 0, 0, 0, 0]]`, and check
+   it with a product and with `nullspace`. (Austin, section 3.5, exercise 1.)
+3. *Explain why.* Can the null space of a `3 × 5` matrix contain only the zero vector?
+
+The link under this block opens the REPL with `K` defined (`Q` is still defined from the previous
+cycle):
+
+```scala mdoc:passthrough
+lesson.show("K := [[1, 3, -1, 2], [-2, 0, -4, 2], [1, 2, 0, 1]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** A basis is `(-2, 1, 1, 0)` and `(1, -1, 0, 1)`. Elimination reduces `K` to
+`[[1, 0, 2, -1], [0, 1, -1, 1], [0, 0, 0, 0]]`, so `x1 = -2x3 + x4` and `x2 = x3 - x4`, with free
+variables `x3` and `x4`. Setting `x3 = 1, x4 = 0` and then `x3 = 0, x4 = 1` gives the two vectors.
+The rank is 2 and the nullity 2, which add up to the four columns:
+
+```scala mdoc:passthrough
+lesson.show("rank(K)", "K * [[-2], [1], [1], [0]]", "K * [[1], [-1], [0], [1]]",
+            "rank(K) + size(nullspace(K), 2) == size(K, 2)")
+```
+
+**2.** The nullity is `6 - 3 = 3`, and a basis is `(1, 0, 0, 0, 0, 0)`, `(0, 2, -1, 1, 0, 0)` and
+`(0, -3, -4, 0, 1, 1)`. The free variables are `x1`, `x4` and `x6`. The reduced rows say
+`x2 = 2x4 - 3x6`, `x3 = -x4 - 4x6` and `x5 = x6`, and each free variable set to 1 in turn gives one
+vector. The first says that the zero first column of `Q` is a dependency on its own. The three
+columns of `Z` below are the basis; `Q·Z` is zero, `Z` has rank 3, and `nullspace` agrees on the
+dimension:
+
+```scala mdoc:passthrough
+lesson.show("Z := hcat([[1], [0], [0], [0], [0], [0]], [[0], [2], [-1], [1], [0], [0]], [[0], [-3], [-4], [0], [1], [1]])",
+            "Q * Z", "rank(Z)", "size(nullspace(Q), 2)")
+```
+
+**3.** No: its nullity is at least 2. The rank is at most 3, one pivot per row, so at least
+`5 - 3 = 2` of the five variables are free. For the matrix below, the course's own, the rank is 3
+and `nullspace` returns two columns:
+
+```scala mdoc:passthrough
+lesson.show("size(nullspace([[1, 0, 0, 1, 2], [0, 1, 0, 3, 4], [0, 0, 1, 5, 6]]), 2)")
+```
+
+</details>
+
+## Recall
+
+Close this page and write down, without looking:
+
+1. what the column space and the null space of an `m × n` matrix are, and where each lies;
+2. how to find a basis of each;
+3. what rank plus nullity equals, and why.
+
+<details markdown="1">
+<summary>Compare with</summary>
+
+1. `Col(A)` is the span of the columns, the vectors `A·x` can reach, in ℝᵐ. `Nul(A)` is the set of
+   solutions of `A·x = 0`, in ℝⁿ.
+2. For `Col(A)`, the pivot columns of `A` itself. For `Nul(A)`, solve for the pivot variables and
+   set each free variable to 1, the others to 0, in turn.
+3. The number of columns `n`: each column is either a pivot column, counted by the rank, or a free
+   one, which gives one basis vector of the null space.
+
+</details>
+
+## Mixed practice
+
+1. Give a basis of the column space and of the null space of `[[1, 2], [2, 4], [3, 6]]`, and say
+   where each lies.
+2. What does `nullspace` answer for `C = [[1, 3, -1], [-2, 0, -4], [1, 2, 1]]` from
+   [LA 04A](../04a/), and why?
+3. For `A = [[2, -4], [-1, 2]]`, describe `Nul(A)`. Then describe all solutions of
+   `A·x = (4, -2)`. Is that set a subspace? (Austin, section 3.5, exercise 10.)
+4. A `5 × 7` matrix has rank 4. What are the dimensions of its column space and of its null space,
+   and in which spaces do they lie?
+
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
+numbers are small.
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** The column space is the line through `(1, 2, 3)` in ℝ³, and the null space is the line
+through `(-2, 1)` in ℝ². The second column is twice the first, so the rank is 1 and the first
+column is a basis of the column space. That relation, moved to one side, is the null vector
+`(-2, 1)`:
+
+```scala mdoc:passthrough
+lesson.show("rank([[1, 2], [2, 4], [3, 6]])", "[[1, 2], [2, 4], [3, 6]] * [[-2], [1]]")
+```
+
+**2.** It answers `false`: there is no nonzero vector to return. `C` has rank 3, so its columns
+are independent and its null space holds only the zero vector, which has no basis vectors; its
+determinant, 6, is not zero ([LA 03B](../03b/)).
+
+```scala mdoc:passthrough
+lesson.show("nullspace([[1, 3, -1], [-2, 0, -4], [1, 2, 1]])")
+```
+
+**3.** `Nul(A)` is the line through `(2, 1)`, since the second column is `-2` times the first. One
+solution of `A·x = (4, -2)` is `(2, 0)`, because `(4, -2)` is twice the first column. Every
+solution is `(2, 0) + t·(2, 1)`: one solution plus the null space. That set is a line that misses
+the origin, so it is not a subspace.
+
+```scala mdoc:passthrough
+lesson.show("rank([[2, -4], [-1, 2]])", "[[2, -4], [-1, 2]] * [[2], [1]]", "[[2, -4], [-1, 2]] * [[2], [0]]")
+```
+
+**4.** The column space has dimension 4 and lies in ℝ⁵; the null space has dimension `7 - 4 = 3`
+and lies in ℝ⁷.
+
+</details>
+
+## More practice
+
+Austin's exercises at the end of
+[section 3.5](https://understandinglinearalgebra.org/sec-subspaces.html) (subsection 3.5.6).
+
+## Next
+
+[LA 05A](../05a/) brings in right angles: the vectors orthogonal to a column space, found as a
+null space, and the projection of a vector onto a subspace. [LA 05B](../05b/) then uses the
+projection for least squares, on a system `A·x = b` whose `b` lies outside `Col(A)`.
+
+## Sources and licence
+
+The worked examples and some exercises take their numbers from Austin, *Understanding Linear
+Algebra* (CC BY 4.0, [understandinglinearalgebra.org](https://understandinglinearalgebra.org/)):
+Examples 3.5.10 and 3.5.15, Preview Activity 3.5.1, part 3 of Activity 3.5.9, part 1 of
+Activity 3.5.14, and exercises 1 and 10 of section 3.5. **Changes:** the computations are done
+with Leonardo where the book uses Sage, pivot columns are found from the growth of the rank instead
+of a reduced matrix, the dependencies among the columns are checked as matrix equations and read as
+null vectors, and the prose is this course's own; no passage of the book is reproduced. The matrix
+`C` of mixed practice 2 is `B` of Activity 3.5.9 with its bottom-right entry changed from 0 to 1,
+as in [LA 04A](../04a/). The warm-up, exercise 3 of the second cycle and mixed practice 1, 2 and 4
+are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License
+1.1).
+
+*Checked against the next Leonardo release.*

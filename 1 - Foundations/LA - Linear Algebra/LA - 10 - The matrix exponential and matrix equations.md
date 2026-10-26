@@ -1,20 +1,40 @@
 ---
 title: "LA 10 - The matrix exponential and matrix equations"
 permalink: /la/10/
-nav_order: 10
+nav_order: 20
 ---
 
 # LA 10 - The matrix exponential and matrix equations
 
-**Goal:** compute the matrix exponential `e^A`, use it to solve a linear system of differential
-equations, and solve the linear matrix equations of control theory — Sylvester's and Lyapunov's —
-by turning them into ordinary linear systems.
+**Goal:** compute the matrix exponential `eᴬ`, use it to solve a linear system of differential
+equations `y' = Ay`, and solve the matrix equations of Sylvester and Lyapunov by turning them
+into ordinary linear systems, the second one to decide stability.
 
-**Reading.** Nicholson, *Linear Algebra with Applications*, chapter 3 (linear systems of
-differential equations).  This lesson's examples are its own.  The course **DE** refers here for
-linear systems.
+**Before you start**
 
-**You will use:** `expm`, `exp`, `inv`, `ode`, `solve`, `kron` and `transpose`.
+- **Prerequisites:** [LA 07A](../07a/) for diagonalisation, [LA 07B](../07b/) for the Jordan
+  form, and [LA 08B](../08b/) for positive definite matrices. The derivative of `eᵃᵗ` is assumed.
+- **Study first:** Nicholson, *Linear Algebra with Applications*,
+  [3.7, An Application to Systems of Differential Equations](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/03%3A_Determinants_and_Diagonalization/3.07%3A_An_Application_to_Systems_of_Differential_Equations),
+  which solves `y' = Ay` by diagonalising `A`.
+- **Alternatives:** Kuttler, *A First Course in Linear Algebra*,
+  [7.3](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/07%3A_Spectral_Theory/7.03%3A_Applications_of_Spectral_Theory),
+  subsection "The Matrix Exponential", which defines `eᴬ` where Nicholson does not. Austin has no
+  section on the matrix exponential; his
+  [section 4.4, Dynamical systems](https://understandinglinearalgebra.org/sec-dynamical.html),
+  treats the discrete analogue `xₖ₊₁ = Axₖ`.
+- **Time:** three sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall
+  and the mixed practice.
+
+The course **DE** builds on this lesson for linear systems of differential equations.
+
+**You will use:**
+[`expm`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#matrix-exponential---a-single-matrix-not-a-row),
+[`exp`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions) and the
+constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants),
+[`ode`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#ordinary-differential-equations),
+[`kron`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron),
+and [`solve` with a matrix unknown](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---matrix-equation).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
@@ -23,119 +43,425 @@ import it.grypho.scala.leonardo.docs.Lesson
 val lesson = Lesson()
 ```
 
+## Warm-up
+
+Answer on paper before opening the answers.
+
+1. What are the singular values of `[[2, 0], [0, -5]]`?
+2. A matrix has singular values `10` and `0.01`. What is its condition number?
+3. `A = PDP⁻¹` with `D = diag(-2, 1)`: write `A⁵` with `P` and `D`. And for
+   `J = [[3, 1], [0, 3]] = 3I + N`, what is `N²`?
+
+<details markdown="1">
+<summary>Answers</summary>
+
+1. `5` and `2`: the absolute values of the diagonal entries, largest first (LA 09A).
+2. `1000`, the largest singular value over the smallest (LA 09B).
+3. `A⁵ = PD⁵P⁻¹` with `D⁵ = diag(-32, 1)`, because the inner `P⁻¹P` cancel (LA 07A). `N` is
+   `[[0, 1], [0, 0]]`, and `N² = 0` (LA 07B).
+
+</details>
+
+To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
+
+## Introduction
+
+Springs, circuits, populations and chemical reactions change continuously, and near a resting
+state many obey a linear system `y' = Ay`: the rate of change of the state is a matrix times the
+state. For one equation `y' = ay` the answer is `y(t) = eᵃᵗy(0)`. The **matrix exponential**
+makes the same formula work for a whole system. Then come equations whose unknown is a matrix,
+and one of them, Lyapunov's, tells whether every motion of `y' = Ay` dies out.
+
+Think of a remote control with a fast-forward button. `A` is the rule that says how the state
+moves right now; `e^(At)` is the button that skips ahead `t` seconds, `y(t) = e^(At)y(0)`. And
+sometimes you want to know how the film ends without pressing play at all: will the swing come
+to rest? The Lyapunov equation answers that with one linear system and one definiteness test.
+
+![Two panels. Left: a child on a swing, and an adult pointing a remote control labelled e to the A t, saying: A says how it moves now; this button skips ahead t seconds. Right: a friend asks whether the swing will ever stop, and the adult answers: no need to press play; if the Lyapunov X is positive definite, it will.](LA%20-%2010%20-%20Comic.svg)
+
+The lesson has three cycles: **the matrix exponential**, **linear systems of differential
+equations**, and **matrix equations**.
+
 ## The matrix exponential
 
-The exponential series `eˣ = 1 + x + x²/2! + …` makes sense for a square matrix:
-`e^A = I + A + A²/2! + A³/3! + …`.  For a diagonal matrix it exponentiates the diagonal, and for a
-**nilpotent** one, whose powers vanish from some point on, the series stops:
+**Read:** Kuttler, [7.3](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/07%3A_Spectral_Theory/7.03%3A_Applications_of_Spectral_Theory),
+subsection "The Matrix Exponential": Nicholson, the primary book here, does not define `eᴬ`.
+Study it before going on.
+
+**Key idea.**
+
+- `eᴬ = I + A + A²/2! + A³/3! + …`, a series that converges for every square matrix.
+- A diagonal matrix exponentiates its diagonal. If `A = PDP⁻¹`, then `eᴬ = PeᴰP⁻¹` (LA 07A).
+- If `N` is **nilpotent**, `Nᵏ = 0` from some `k` on, the series stops:
+  `eᴺ = I + N + … + Nᵏ⁻¹/(k-1)!`.
+- `e^(A+B) = eᴬeᴮ` when `AB = BA`, and not in general. A Jordan block `J = λI + N` qualifies,
+  since `λI` commutes with everything: `eᴶ = e^λ·eᴺ`.
+- `expm` answers in decimals even in exact mode
+  ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). It is not `A ^ n`, which is
+  repeated multiplication.
+- The usual trap: `eᴬ` is not `e` raised to each entry. For `N = [[0, 1], [0, 0]]` that would
+  give `[[1, e], [1, 1]]`, while `eᴺ = [[1, 1], [0, 1]]`.
+
+**Worked example.** First switch on the two settings this course uses throughout: exact
+arithmetic ([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)) and the stacked
+matrix display ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
 
 ```scala mdoc:passthrough
-lesson.show("exact on", "expm([[1, 0], [0, 2]])", "exp(2)", "N := [[0, 1], [0, 0]]", "N * N", "expm(N)")
+lesson.show("exact on", "pretty on")
 ```
 
-`N² = 0`, so `e^N = I + N`.  `expm` computes the series by **scaling and squaring**, in floating
-point, which is why its answers are decimals.
+*Predict* `eᴬ` for `diag(1, 2)` and for the nilpotent `N = [[0, 1], [0, 0]]`:
 
-## Through diagonalisation and the Jordan form
+```scala mdoc:passthrough
+lesson.show("expm([[1, 0], [0, 2]])", "exp(2)", "N := [[0, 1], [0, 0]]", "N * N", "expm(N)")
+```
 
-If `A = PDP⁻¹` then `Aᵏ = PDᵏP⁻¹` term by term, so `e^A = P e^D P⁻¹` (lesson 07).  The matrix of
-lesson 07 has eigenvalues `-2` and `1`:
+The diagonal becomes `e` and `e²`, which `exp(2)` confirms. `N² = 0`, so `eᴺ = I + N`; `expm`
+prints it in decimals, and its note offers the exact `[[1, 1], [0, 1]]`.
+
+`A = [[-5, 6], [-3, 4]]` has the eigenvalues `-2` and `1`, with eigenvectors `(2, 1)` and
+`(1, 1)`, the columns of `P`. *Predict* whether `PeᴰP⁻¹` and `expm(A)` agree:
 
 ```scala mdoc:passthrough
 lesson.show("A := [[-5, 6], [-3, 4]]", "P := [[2, 1], [1, 1]]",
             "P * [[exp(-2), 0], [0, exp(1)]] * inv(P)", "expm(A)")
 ```
 
-For a Jordan block `J = λI + N` the two parts commute, so `e^J = e^λ · e^N = e^λ(I + N)`:
+They agree to every printed digit. For a Jordan block the shortcut is `e^λ(I + N)`, here
+`e²(I + N)`:
 
 ```scala mdoc:passthrough
 lesson.show("J := [[2, 1], [0, 2]]", "expm(J)", "exp(2) * [[1, 1], [0, 1]]")
 ```
 
-The rule `e^(A+B) = e^A e^B` needs `A` and `B` to commute.  Without it, it fails:
+The entries agree. The `0.0` in the first answer beside the `0` in the second only marks an entry
+computed in floating point against an exact one
+([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)).
+
+Without commuting, the product rule fails. *Predict* whether `N` and `F = [[0, 0], [1, 0]]`
+commute, and compare `e^(N+F)` with `eᴺeᶠ`:
 
 ```scala mdoc:passthrough
-lesson.show("E := [[0, 1], [0, 0]]", "F := [[0, 0], [1, 0]]", "E * F == F * E",
-            "expm(E + F) == expm(E) * expm(F)")
+lesson.show("F := [[0, 0], [1, 0]]", "N * F == F * N", "expm(N + F)", "expm(N) * expm(F)")
 ```
+
+`e^(N+F)` has `cosh 1 ≈ 1.54308` on its diagonal and `sinh 1 ≈ 1.1752` off it, while
+`eᴺeᶠ = [[2, 1], [1, 1]]`. They differ in the first digit, so this is no rounding effect.
+
+**Your turn.**
+
+1. *By hand, then check.* Compute `eᴶ` for the `3 × 3` Jordan block
+   `J3 = [[-1, 1, 0], [0, -1, 1], [0, 0, -1]]`.
+2. *With the tool.* `B = [[1, 2], [2, 1]]` has the eigenvalues `3` and `-1`, with eigenvectors
+   `(1, 1)` and `(1, -1)`. Compute `eᴮ` as `PeᴰP⁻¹` and compare it with `expm(B)`.
+3. *Explain why.* Why is `eᴬ` invertible for every square `A`, with inverse `e⁻ᴬ`? Check it
+   on `B`.
+
+The link under this block opens the REPL with `J3` and `B` defined:
+
+```scala mdoc:passthrough
+lesson.show("J3 := [[-1, 1, 0], [0, -1, 1], [0, 0, -1]]", "B := [[1, 2], [2, 1]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** `eᴶ = e⁻¹·[[1, 1, 1/2], [0, 1, 1], [0, 0, 1]]`. Write `J3 = -I + N` with
+`N = [[0, 1, 0], [0, 0, 1], [0, 0, 0]]`. Then `N²` has a single `1` in the corner and `N³ = 0`,
+so `eᴺ = I + N + N²/2`:
+
+```scala mdoc:passthrough
+lesson.show("expm(J3)", "exp(-1) * [[1, 1, 1/2], [0, 1, 1], [0, 0, 1]]",
+            "expm(J3) == exp(-1) * [[1, 1, 1/2], [0, 1, 1], [0, 0, 1]]")
+```
+
+**2.** Both give `(1/2)·[[e³ + e⁻¹, e³ - e⁻¹], [e³ - e⁻¹, e³ + e⁻¹]]`, about
+`[[10.22671, 9.85883], [9.85883, 10.22671]]`. `P2` holds the given eigenvectors as columns:
+
+```scala mdoc:passthrough
+lesson.show("P2 := [[1, 1], [1, -1]]", "P2 * [[exp(3), 0], [0, exp(-1)]] * inv(P2)", "expm(B)",
+            "expm(B) == P2 * [[exp(3), 0], [0, exp(-1)]] * inv(P2)")
+```
+
+**3.** `A` and `-A` commute, so `eᴬe⁻ᴬ = e^(A-A) = e⁰ = I`. The check holds within the display
+precision ([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)):
+
+```scala mdoc:passthrough
+lesson.show("expm(B) * expm(-B) == eye(2)")
+```
+
+</details>
 
 ## Linear systems of differential equations
 
-The system `y' = Ay` with `y(0) = y₀` has the solution `y(t) = e^(At) y₀`, because the derivative of
-the series `e^(At)` is `A e^(At)`.  The oscillator `x'' = -x` is the system `y = (x, x')` with
-`A = [[0, 1], [-1, 0]]`; starting from `x = 1, x' = 0`, after a quarter period `x` is `0` and `x'`
-is `-1`:
+**Read:** Nicholson,
+[3.7](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/03%3A_Determinants_and_Diagonalization/3.07%3A_An_Application_to_Systems_of_Differential_Equations).
+Study it before going on.
+
+**Key idea.**
+
+- `y' = Ay` with `y(0) = y₀` has exactly one solution, `y(t) = e^(At)y₀`, because the derivative
+  of `e^(At)` is `Ae^(At)`.
+- If `A = PDP⁻¹`, this is Nicholson's Theorem 3.7.2:
+  `y(t) = c₁e^(λ₁t)x₁ + … + cₙe^(λₙt)xₙ`, with the eigenvectors `xᵢ` and `c = P⁻¹y₀`.
+- Each eigenvalue gives a mode `e^(λt)`: a negative real part decays, a positive one grows, an
+  imaginary part oscillates. Every solution tends to `0` exactly when every eigenvalue has a
+  negative real part; `A` is then called **stable**.
+- A second-order equation becomes a system: `x'' = -x` is `y' = Ay` for `y = (x, x')`.
+- `ode(A*y, y, t, 0, y0, T)` gives `y(T)`. For a constant `A` and a column `y0` it computes the
+  same `e^(AT)y₀`, so agreeing with `expm` checks nothing; check against a closed form instead.
+
+**Worked example.** The oscillator `x'' = -x` is the system with `R = [[0, 1], [-1, 0]]`.
+Starting from `x = 1`, `x' = 0`, the solution is `x = cos t`, `x' = -sin t`. *Predict* the state
+after a quarter period, `t = π/2`:
 
 ```scala mdoc:passthrough
 lesson.show("R := [[0, 1], [-1, 0]]", "expm(R * pi/2) * [[1], [0]]",
             "ode(R * y, y, t, 0, [[1], [0]], pi/2)")
 ```
 
-`ode` solves the same system: with a column as the initial value it uses the matrix exponential.
+Both give `(0, -1)`, with a note offering the exact values; `ode` is the shorthand, and it ran the
+same exponential. The independent check is the closed form, here at `t = 1`:
+
+```scala mdoc:passthrough
+lesson.show("expm(R) * [[1], [0]]", "[[cos(1)], [-sin(1)]]", "expm(R) * [[1], [0]] == [[cos(1)], [-sin(1)]]")
+```
+
+**Your turn.**
+
+1. *By hand, then check.* Solve `y' = Gy` with `G = [[-2, 1], [1, -2]]` and `y(0) = (1, 0)` from
+   the eigenvectors of `G`, and evaluate at `t = 1`.
+2. *With the tool.* The damped oscillator `x'' + 2x' + 2x = 0` starts at `x = 1`, `x' = 0`. Write
+   it as a system, find its eigenvalues, and compute the state at `t = 5` with `expm` and with
+   `ode`. Check against the closed form `x = e⁻ᵗ(cos t + sin t)`, `x' = -2e⁻ᵗ sin t`.
+3. *Explain why.* The solutions of `y' = Gy` die out; those of `y' = Ry` never do. Why? Check that
+   `|y(10)| = |y(0)|` for `R`.
+
+The link under this block opens the REPL with `G` and the matrix `D2` of exercise 2 defined:
+
+```scala mdoc:passthrough
+lesson.show("G := [[-2, 1], [1, -2]]", "D2 := [[0, 1], [-2, -2]]")
+```
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** `y(t) = (1/2)e⁻ᵗ(1, 1) + (1/2)e⁻³ᵗ(1, -1)`, which is about `(0.20883, 0.15905)` at `t = 1`.
+`G` has the eigenvalue `-1` with eigenvector `(1, 1)` and `-3` with `(1, -1)`, and
+`(1, 0) = (1/2)(1, 1) + (1/2)(1, -1)`. The last line types the closed form:
+
+```scala mdoc:passthrough
+lesson.show("eigen(G)", "expm(G) * [[1], [0]]", "[[(exp(-1) + exp(-3))/2], [(exp(-1) - exp(-3))/2]]")
+```
+
+**2.** The state at `t = 5` is about `(-0.0045, 0.0129)`: the oscillation is dying out. With
+`y = (x, x')`, `x'' = -2x - 2x'` gives `D2 = [[0, 1], [-2, -2]]`, whose eigenvalues are `-1 ± i`:
+the real part `-1` decays, the imaginary part oscillates. The three routes agree:
+
+```scala mdoc:passthrough
+lesson.show("eigen(D2)", "expm(5 * D2) * [[1], [0]]", "ode(D2 * y, y, t, 0, [[1], [0]], 5)",
+            "[[exp(-5)*(cos(5) + sin(5))], [-2*exp(-5)*sin(5)]]")
+```
+
+**3.** `G` has the eigenvalues `-1` and `-3`, both negative, so `G` is stable. `R` has `±i`, with
+real part `0`: `e^(Rt)` is a rotation, which keeps lengths, so the oscillator swings forever:
+
+```scala mdoc:passthrough
+lesson.show("eigen(R)", "norm(expm(10 * R) * [[1], [0]])")
+```
+
+</details>
 
 ## Matrix equations
 
-A **Sylvester equation** `AX + XB = C` is linear in the unknown matrix `X`.  Stacking the columns of
-`X` into one vector, `vec(AX + XB) = (I ⊗ A + Bᵀ ⊗ I) vec(X)`, an ordinary system with a
-**Kronecker product** for its matrix.  `solve` takes the equation as written:
+**Read:** none of the base texts treats matrix equations. The key idea below is self-contained:
+it needs only linear systems and definiteness (LA 08B).
+
+**Key idea.**
+
+- A **Sylvester equation** `AX + XB = C` is linear in the unknown matrix `X`. Stack the columns of
+  `X` into one vector `vec(X)`: then `vec(AX + XB) = (I ⊗ A + Bᵀ ⊗ I)·vec(X)`, an ordinary system
+  `K·vec(X) = vec(C)`. `⊗` is the **Kronecker product**: `kron(A, B)` is the block matrix with
+  blocks `aᵢⱼB`.
+- `K` is invertible exactly when no eigenvalue of `A` plus an eigenvalue of `B` gives `0`; the
+  solution is then unique.
+- The **Lyapunov equation** `AX + XAᵀ = -Q` is the case `B = Aᵀ`. For a positive definite `Q`
+  (say `I`), `A` is stable exactly when the solution `X` is positive definite. Stability is then
+  decided by one linear system and one definiteness test.
+- `solve(A * X + X * B = C, X)` does the stacking, answers exactly for exact data, and binds its
+  answer to `X` ([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)), so `unset X` comes
+  before the next equation.
+- The usual trap: `AX + XB` is not `(A + B)X`. Matrix products do not commute, which is why the
+  Kronecker matrix is needed.
+
+**Worked example.** *Predict* `X` for diagonal `A2` and `B2`: each equation then involves one
+entry of `X` only.
 
 ```scala mdoc:passthrough
 lesson.show("A2 := [[1, 0], [0, 2]]", "B2 := [[3, 0], [0, 4]]", "C2 := [[4, 5], [6, 6]]",
             "solve(A2 * X + X * B2 = C2, X)", "kron(eye(2), A2) + kron(transpose(B2), eye(2))")
 ```
 
-The Kronecker matrix is diagonal here, so each entry is `Cᵢⱼ/(aᵢ + bⱼ)`.  The answer is exact, and
-`solve` binds it to `X`, which is why `X` is unset before the next equation.
+The Kronecker matrix is diagonal here, so each entry is `Cᵢⱼ/(aᵢ + bⱼ)`, where `aᵢ` and `bⱼ` are
+the diagonal entries of `A2` and `B2`: for instance `6/(2 + 3) = 6/5`. The same answer comes from
+the ordinary system, with `vec(C2) = (4, 6, 5, 6)`, the columns of `C2` stacked. The echo of `K2`
+is its formula ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
 
-The **Lyapunov equation** `AX + XAᵀ = -Q` decides stability: for a stable `A` (eigenvalues with
-negative real parts) and a positive definite `Q`, its solution is positive definite.
+```scala mdoc:passthrough
+lesson.show("K2 := kron(eye(2), A2) + kron(transpose(B2), eye(2))", "inv(K2) * [[4], [6], [5], [6]]")
+```
+
+Read two by two, the four entries are the columns of the `X` that `solve` found.
+
+Now a Lyapunov equation for `L = [[-1, 1], [0, -2]]`. *Predict* whether its solution is positive
+definite:
 
 ```scala mdoc:passthrough
 lesson.show("unset X", "L := [[-1, 1], [0, -2]]", "eigen(L)",
             "solve(L * X + X * transpose(L) = -eye(2), X)", "eigen(X)")
 ```
 
-`L` is stable, its eigenvalues `-2` and `-1`, and the solution has two positive eigenvalues.
+`L` is stable, with the eigenvalues `-2` and `-1`, and the exact solution has two positive
+eigenvalues: it is positive definite, as the criterion requires.
 
-## Exercises
+**Your turn.**
 
-1. Compute `e^A` for `A = [[1, 1], [0, 1]]` and compare with `e·[[1, 1], [0, 1]]`.
-2. Solve `y' = [[-2, 1], [1, -2]] y` with `y(0) = (1, 0)` at `t = 1`, by `expm` and by `ode`.
-3. Solve `AX + XB = C` for `A = [[2, 0], [0, 3]]`, `B = [[1, 1], [0, 1]]` and `C = [[3, 5], [4, 9]]`.
-4. Solve the Lyapunov equation `AX + XAᵀ = -I` for `A = [[-2, 0], [0, -3]]`.
+1. *By hand, then check.* Solve `AX + XB = C` for `A = [[2, 0], [0, 3]]`, `B = [[1, 1], [0, 1]]`
+   and `C = [[3, 5], [4, 9]]`, one column of `X` at a time.
+2. *With the tool.* Decide whether `A4 = [[0, 1], [-2, -3]]` is stable with a Lyapunov equation
+   and a definiteness test, then confirm with its eigenvalues.
+3. *Explain why.* For `A = [[1, 0], [0, -2]]` the Lyapunov solution with `Q = I` has a negative
+   diagonal entry. What does that say about `A`, and why?
+
+The link under this block opens the REPL with the matrices of exercises 1 and 2 defined:
+
+```scala mdoc:passthrough
+lesson.show("A3 := [[2, 0], [0, 3]]", "B3 := [[1, 1], [0, 1]]", "C3 := [[3, 5], [4, 9]]",
+            "A4 := [[0, 1], [-2, -3]]")
+```
 
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.**
+**1.** `X = [[1, 4/3], [1, 2]]`. The first column of `B` is `(1, 0)`, so the first column of `XB`
+is the first column `x₁` of `X`, and `(A + I)x₁ = (3, 4)` gives `x₁ = (1, 1)`. The second column of
+`XB` is `x₁ + x₂`, so `(A + I)x₂ = (5, 9) - x₁ = (4, 8)` gives `x₂ = (4/3, 2)`.
 
 ```scala mdoc:passthrough
-lesson.show("expm([[1, 1], [0, 1]])", "exp(1) * [[1, 1], [0, 1]]")
+lesson.show("unset X", "solve(A3 * X + X * B3 = C3, X)")
 ```
 
-**2.**
+**2.** `A4` is stable. The solution `X = [[1, -1/2], [-1/2, 1/2]]` has two positive eigenvalues,
+`(3 ± √5)/4`, so it is positive definite; the eigenvalues of `A4`, `-1` and `-2`, confirm it.
 
 ```scala mdoc:passthrough
-lesson.show("G := [[-2, 1], [1, -2]]", "eigen(G)", "expm(G) * [[1], [0]]",
-            "ode(G * y, y, t, 0, [[1], [0]], 1)")
+lesson.show("unset X", "solve(A4 * X + X * transpose(A4) = -eye(2), X)", "eigen(X)", "eigen(A4)")
 ```
 
-**3.**
+**3.** `A` is not stable. The solution is `X = diag(-1/2, 1/4)`, and `e₁ᵀXe₁ = -1/2 < 0`, so `X`
+is not positive definite; by the criterion `A` cannot be stable. Indeed its eigenvalue `1` gives
+the growing mode `eᵗ`.
 
 ```scala mdoc:passthrough
-lesson.show("unset X", "solve([[2, 0], [0, 3]] * X + X * [[1, 1], [0, 1]] = [[3, 5], [4, 9]], X)")
-```
-
-**4.**
-
-```scala mdoc:passthrough
-lesson.show("unset X", "solve([[-2, 0], [0, -3]] * X + X * transpose([[-2, 0], [0, -3]]) = -eye(2), X)")
+lesson.show("unset X", "solve([[1, 0], [0, -2]] * X + X * transpose([[1, 0], [0, -2]]) = -eye(2), X)")
 ```
 
 </details>
 
+## Recall
+
+Close this page and write down, without looking:
+
+1. the definition of `eᴬ` and two ways to compute it;
+2. when `e^(A+B) = eᴬeᴮ`;
+3. the solution of `y' = Ay`, and when every solution dies out;
+4. how a Sylvester equation becomes an ordinary linear system;
+5. the Lyapunov test for stability.
+
+<details markdown="1">
+<summary>Compare with</summary>
+
+1. `eᴬ = I + A + A²/2! + …`. Through a diagonalisation, `eᴬ = PeᴰP⁻¹`; for a Jordan block
+   `λI + N`, `e^λ` times the finite series of `N`.
+2. When `A` and `B` commute; in general only then.
+3. `y(t) = e^(At)y(0)`. Every solution tends to `0` exactly when every eigenvalue of `A` has a
+   negative real part.
+4. Stack the columns of `X`: `(I ⊗ A + Bᵀ ⊗ I)·vec(X) = vec(C)`.
+5. Solve `AX + XAᵀ = -I`: `A` is stable exactly when the solution is positive definite.
+
+</details>
+
+## Mixed practice
+
+1. Check that `det(eᴮ) = e^(trace B)` for `B = [[1, 2], [2, 1]]`, and say why it holds for any
+   diagonalisable matrix.
+2. Solve `y' = Ay` for `A = [[-5, 6], [-3, 4]]` from `y(0) = (1, 1)`. Why is the answer so
+   simple? (LA 07A.)
+3. What are the eigenvalues of `eᴮ` for `B = [[1, 2], [2, 1]]`? (LA 06A.)
+4. Which matrices `X` commute with `[[1, 1], [0, 1]]`? Write `AX - XA = 0` entry by entry, and
+   check one answer. Why is there no single solution here?
+
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
+numbers are small.
+
+<details markdown="1">
+<summary>Solutions</summary>
+
+**1.** Both are `e² ≈ 7.38906`, since `trace B = 2`. The eigenvalues of `eᴮ` are `e^λᵢ`, and
+the determinant is their product, `e^(λ₁ + λ₂) = e^(trace B)`.
+
+```scala mdoc:passthrough
+lesson.show("det(expm([[1, 2], [2, 1]]))", "exp(trace([[1, 2], [2, 1]]))")
+```
+
+**2.** `y(t) = eᵗ(1, 1)`, about `(2.71828, 2.71828)` at `t = 1`. `(1, 1)` is an eigenvector of `A`
+with eigenvalue `1`, so the solution stays on its line and only grows by `eᵗ`:
+
+```scala mdoc:passthrough
+lesson.show("expm([[-5, 6], [-3, 4]]) * [[1], [1]]")
+```
+
+**3.** `e³ ≈ 20.08554` and `e⁻¹ ≈ 0.36788`: `eᴮ = PeᴰP⁻¹` has the same eigenvectors as `B`
+and the eigenvalues `e^λ`.
+
+```scala mdoc:passthrough
+lesson.show("eigen(expm([[1, 2], [2, 1]]))")
+```
+
+**4.** Exactly the matrices `[[a, b], [0, a]]`, for any `a` and `b`. With `X = [[p, q], [r, s]]`,
+`AX - XA = [[r, s - p], [0, -r]]`, so `r = 0` and `s = p`. Written as `AX + X(-A) = 0`, this is a
+Sylvester equation whose Kronecker matrix is singular, because the eigenvalue `1` of `A` plus the
+eigenvalue `-1` of `-A` gives `0`: there is a whole family of solutions, not one. One member
+checks out:
+
+```scala mdoc:passthrough
+lesson.show("Z := [[2, 5], [0, 2]]", "[[1, 1], [0, 1]] * Z == Z * [[1, 1], [0, 1]]")
+```
+
+</details>
+
+## More practice
+
+Nicholson's
+[3.7 exercises](https://math.libretexts.org/Bookshelves/Linear_Algebra/Linear_Algebra_with_Applications_(Nicholson)/03%3A_Determinants_and_Diagonalization/3.07%3A_An_Application_to_Systems_of_Differential_Equations/3.7E%3A_An_Application_to_Systems_of_Differential_Equations_Exercises);
+Nicholson's Example 3.7.2, checked with `expm`; and Kuttler's exercises 51 to 53 of
+[7.E](https://math.libretexts.org/Bookshelves/Linear_Algebra/A_First_Course_in_Linear_Algebra_(Kuttler)/07%3A_Spectral_Theory/7.E%3A_Exercises),
+which ask for `e^(At)`.
+
+## Next
+
+This is the last lesson of LA. The course **DE** takes up linear systems of differential
+equations from here.
+
 ## Sources and licence
 
-The examples and exercises are this course's own; Nicholson's chapter 3 is cited as a reading only.
+The matrix `A = [[-5, 6], [-3, 4]]` of the first cycle and of mixed practice 2 is the one of
+Austin, *Understanding Linear Algebra* (CC BY 4.0,
+[understandinglinearalgebra.org](https://understandinglinearalgebra.org/)), Example 4.3.7.
+**Changes:** here it is exponentiated, which the book does not do. The other examples and the
+exercises are this course's own. Nicholson, *Linear Algebra with Applications*
+(CC BY-NC-SA), section 3.7, and Kuttler, *A First Course in Linear Algebra* (CC BY 4.0),
+section 7.3, are cited as readings, and no passage of either is reproduced. The comic is the
+course's own, set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -35,7 +35,7 @@ with the chapters they follow.
 
 Every lesson has the same shape: short cycles of reading, a key idea, a worked example and
 exercises, opened by a warm-up and closed by a recall. [How to study with these
-courses](0%20-%20How%20to%20study.md) explains why, and how to get the most from it.
+courses](01%20-%20How%20to%20study.md) explains why, and how to get the most from it.
 
 You need nothing installed. Every lesson runs in the browser REPL:
 
@@ -170,7 +170,8 @@ There are three entry points that need nothing before them:
 
 You can skip a recommended prerequisite whenever you already know its material. The table above
 shows what each course draws on, so you can decide. The courses are being written one at a
-time, starting with **LA**, so check each course's folder for the lessons published so far.
+time, starting with **LA**, then **CA** and **BL**, so check each course's folder for the
+lessons published so far.
 
 ## Background reading
 
