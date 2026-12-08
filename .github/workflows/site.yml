@@ -1,0 +1,63 @@
+name: Course site
+
+# Builds the course site on every push and pull request (D_0035): the helper's and the site tools'
+# suites, every transcript of every page run against the pinned Leonardo release (mdoc), the link
+# check, and the Jekyll build. Nothing is deployed from here; the deploy to grypho.it/courses/ is
+# D_0036, a job after this one.
+#
+# Every action is pinned to a commit, with the commits Leonardo's own workflows use.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: sbt
+
+      - name: Set up sbt
+        uses: sbt/setup-sbt@b113b960ba361e87e08ce02a390d51871b7ee459 # v1.5.13
+
+      - name: Test, render every page against the pinned Leonardo, check every link
+        # `site` stages the course folders, runs mdoc over them, moves each lesson's comic
+        # beside its page and fails on a broken link. A transcript that no longer compiles fails
+        # here too, which is the guarantee the published release pin exists for.
+        run: sbt test site
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: site
+
+      - name: Build the site with Jekyll
+        working-directory: site
+        # The source is mdoc's output, never the course folders (see site/Gemfile).
+        run: bundle exec jekyll build --source ../target/mdoc --destination ../target/site --config _config.yml --trace
+        env:
+          JEKYLL_ENV: production
+
+      - name: Upload the built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: course-site-${{ github.sha }}
+          path: target/site

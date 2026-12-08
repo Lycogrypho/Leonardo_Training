@@ -1,3 +1,9 @@
+---
+title: "NM - Numerical Methods"
+permalink: /nm/
+parent: "Dynamics"
+nav_order: 1
+---
 # NM - Numerical Methods: preliminary syllabus
 
 ## Purpose

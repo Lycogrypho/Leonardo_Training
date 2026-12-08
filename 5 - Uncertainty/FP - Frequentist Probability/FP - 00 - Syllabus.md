@@ -1,3 +1,9 @@
+---
+title: "FP - Frequentist Probability"
+permalink: /fp/
+parent: "Uncertainty"
+nav_order: 1
+---
 # FP - Frequentist Probability: preliminary syllabus
 
 ## Purpose

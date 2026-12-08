@@ -2,6 +2,8 @@
 title: "LA 09A - Singular values and the four subspaces"
 permalink: /la/09a/
 nav_order: 18
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 09A - Singular values and the four subspaces
@@ -33,7 +35,7 @@ from LA 04B, which Leonardo computes from the same decomposition.
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -74,7 +76,9 @@ result again (that is `U`). The circle becomes an ellipse. The stretch factors a
 **singular values**. A stretch of zero flattens one direction away completely, and the
 directions flattened away are the null space.
 
-![Two panels. Left: a cook at a table shows a round dough turned, then rolled into an ellipse, then turned again, with the labels V transpose, Sigma and U under the three steps, and says: turn it, stretch it, turn it again. Right: a customer asks what happens if the second stretch is zero, and the cook, holding a long thin breadstick, answers that then you get a breadstick, because one direction is gone.](LA%20-%2009A%20-%20Comic.svg)
+![In a pizzeria kitchen three pieces of dough lie in a row on a marble counter: a ball with a thumbprint, the same ball given a quarter turn, and the dough rolled out into a long oval. The pizza maker holds up a single thin breadstick to a doubtful customer. The caption reads: Turn it, stretch it, turn it again, you get pizza. Stretch one way by zero and you get a breadstick.](LA%20-%2009A_1%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 09A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **singular values and the decomposition**, then **rank and the four
 subspaces**, where the three sizes of SVD (full, reduced and Leonardo's economy form) come in.
@@ -200,6 +204,11 @@ subsections 7.4.3 and 7.4.4. Study them before going on.
 - The usual trap: the null space lives in the last columns of `V` of the **full** decomposition.
   The economy `V` of a wide matrix stops short of them.
 
+A singular value of zero is a stretch turned all the way down: the direction `vᵢ` it acts on is
+flattened to nothing, so it lies in the null space, and the rank drops by one.
+
+![A DJ in sunglasses and headphones, in a T-shirt that reads Every matrix is a remix, works two turntables with a machine between them labelled Sigma, whose orange clamps stretch a record and whose two dials are labelled sigma 1 and sigma 2. A crowd cheers on the right. On the left a worried apprentice works a smaller copy of the same rig. The caption reads: Two decks, one stretch. That's the whole set. But... Hey, who dropped the bass into the null space?](LA%20-%2009A_2%20-%20Comic.png)
+
 **Worked example.** Austin's Example 7.4.7 is a `2 × 3` matrix. *Predict* its rank, and how many
 columns of the full `V` span its null space:
 
@@ -216,13 +225,13 @@ subspaces:
 - `Nul(B)` is spanned by the third column of the full `VF`, a multiple of `(2, 1, -2)`.
 
 `nullspace` returns the same line, with a note offering the exact fractions
-`(2/3, 1/3, -2/3)`, and the last line checks `(2, 1, -2)` exactly. The economy `VB` has only two
+`(-2/3, -1/3, 2/3)`, and the last line checks `(2, 1, -2)` exactly. The economy `VB` has only two
 columns: the null space is not in it.
 
 When the rank is smaller than `min(m, n)`, economy and reduced part ways. Austin's
 Exercise 7.5.8.3 builds the rank-one matrix `uvᵀ` from `u = (2, -3)` and `v = (2, 0, 1)`.
-*Predict* how many singular values `svd` shows. The echo of `P :=` repeats the formula, and
-typing `P` shows the matrix ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
+*Predict* how many singular values `svd` shows. The right side of `P :=` holds no names,
+so its echo is already the matrix ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
 
 ```scala mdoc:passthrough
 lesson.show("P := [[2], [-3]] * [[2, 0, 1]]", "P", "rank(P)", "U, S, V := svd(P)",
@@ -369,7 +378,8 @@ Examples 7.4.4, 7.4.5 and 7.4.7, Activity 7.4.6, Theorems 7.4.8 and 7.4.13, Prop
 7.4.12 and 7.4.15, Exercises 7.4.6.1, 7.4.6.2(b) and (c), 7.4.6.5, 7.4.6.9 and 7.4.6.10(d), and
 Exercise 7.5.8.3. **Changes:** the computations are done with Leonardo where the book uses Sage,
 the prose is this course's own, and exercise 7.4.6.5 also asks for `Nul(Aᵀ)`; no passage of the
-book is reproduced. The warm-up, mixed practice 2 and 4, and the comic are the course's own; the
-comic is set in Comic Neue (SIL Open Font License 1.1).
+book is reproduced. The warm-up and mixed practice 2 and 4 are the course's own. The two pictures
+were made with an image generator from the course's own prompts; the stick-figure alternative of
+the first is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -2,6 +2,8 @@
 title: "LA 07A - Diagonalisation and powers"
 permalink: /la/07a/
 nav_order: 14
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 07A - Diagonalisation and powers
@@ -30,14 +32,14 @@ not, and use the factorisation to compute its powers and the long run of a Marko
   introduction, the recall and the mixed practice.
 
 **You will use:** no command new to the course. The central ones are
-[`eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index),
+[`eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index),
 named with a tuple assignment `V, E := eig(A)`, and
 [`inv` and the power `^`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -77,7 +79,9 @@ language of the eigenvectors (its coordinates along them), `D` stretches each co
 translates the result back. To apply `A` a hundred times there is no need to translate at every
 step: translate once, stretch a hundred times, translate back once.
 
-![Two panels. Left: a clerk under a tall pile of paper multiplies A by A by A and sighs that only 97 products are left. Right: an interpreter beside three trays labelled P inverse, D and P says: translate once, stretch 100 times, translate back once.](LA%20-%2007A%20-%20Comic.svg)
+![On the left, a weary clerk at a desk writes A times A times A beneath a towering stack of paper tagged A to the power 100. On the right, a calm clerk stands behind a counter with three wire trays labelled P inverse, D and P, a sheet on its way from the first to the second, under a sign that reads A to the power 100 while you wait. The caption reads: Why multiply a hundred times? Translate into eigenvectors once, stretch, and translate back.](LA%20-%2007A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 07A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **diagonalisation**, which builds `P` and `D` and says when they
 exist, and **powers and the long run**, which uses them, with Markov chains as the application.
@@ -123,8 +127,7 @@ lesson.show("A := [[-5, 6], [-3, 4]]", "expand det(A - lambda*eye(2))",
             "A * P == P * D", "P * D * inv(P) == A")
 ```
 
-Leonardo writes the characteristic polynomial `λ² + λ - 2` with all its brackets
-([R2](https://lycogrypho.github.io/Leonardo/lessons/r2.html)). It factors as `(λ + 2)(λ - 1)`,
+The characteristic polynomial is `λ² + λ - 2`. It factors as `(λ + 2)(λ - 1)`,
 so the eigenvalues are `-2` and `1`. The first column of `P`, `(2, 1)`, is an eigenvector for
 `-2`, the first diagonal entry of `D`; the second column, `(1, 1)`, goes with `1`. Both checks
 are exact. (The inverse of this `P` is the warm-up's third answer.)
@@ -138,8 +141,8 @@ every decomposition it answers in decimals even in exact mode
 lesson.show("V, E := eig(A)", "A * V == V * E")
 ```
 
-The columns of `V` are `(1, 1)` and `(2, 1)` scaled to length 1, each in the column of its
-eigenvalue on the diagonal of `E`. The order `eig` chooses is its own, and the sign of each
+The columns of `V` are `(2, 1)` and `(1, 1)` scaled to length 1, each in the column of its
+eigenvalue on the diagonal of `E`. Here `eig` chose the order of `P`, but the order is its own, and the sign of each
 column is arbitrary: any order and any non-zero multiples give a valid `P`, as long as `P` and
 `D` stay in step. On decimal results `==` holds within the display precision
 ([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)), so the last check is not an exact
@@ -249,9 +252,7 @@ lesson.show("M := [[6, -4], [8, -6]]", "Q := [[1, 1], [1, 2]]", "M * Q == Q * [[
 ```
 
 `2¹⁰ = (-2)¹⁰ = 1024`, so `D¹⁰ = 1024·I` and `M¹⁰ = Q(1024·I)Q⁻¹ = 1024·I`. The factorised form
-stays exact. `M^10` gives the same matrix in decimals, because `^` on a matrix still answers in
-decimals in exact mode ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). The
-payoff is that any power costs the same two products: `D¹¹ = 1024·D`, so `M¹¹ = 1024·M`, as the
+stays exact, and so does `M^10`, which gives the same matrix. The payoff is that any power costs the same two products: `D¹¹ = 1024·D`, so `M¹¹ = 1024·M`, as the
 last line checks. Every even power of `M` is a multiple of `I`, and every odd power a multiple of
 `M`.
 
@@ -295,8 +296,9 @@ lesson.show("P1 := [[2, 2], [1, -1]]", "D1 := [[3, 0], [0, -1]]",
 
 **1.** `A = [[1, 4], [1, 1]]` and `A⁴ = [[41, 80], [20, 41]]`. By hand,
 `P⁻¹ = ¼·[[1, 2], [1, -2]]` (LA 03A) and `D⁴ = diag(81, 1)`. A definition with names on the right
-stores the formula and echoes it ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)),
-so the line after it shows the value:
+stores the formula and echoes it with its value below
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); the line after it shows the value
+alone:
 
 ```scala mdoc:passthrough
 lesson.show("A1 := P1 * D1 * inv(P1)", "A1", "P1 * [[81, 0], [0, 1]] * inv(P1)",
@@ -428,6 +430,7 @@ Examples 4.3.7, 4.3.8, 4.3.10 and 4.3.14, Activities 4.3.11(e), 4.5.3 and 4.5.6,
 computations are done with Leonardo where the book uses Sage, Activity 4.3.11(e) and Exercise
 4.3.6.4(e) are recast as the questions above, and the prose is this course's own; no passage of
 the book is reproduced. The warm-up and mixed practice exercises 3 and 4 are the course's own.
-The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+The picture was made with an image generator from the course's own prompt; its stick-figure
+alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

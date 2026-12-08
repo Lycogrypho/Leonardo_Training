@@ -2,6 +2,8 @@
 title: "LA 06A - Eigenvalues and eigenspaces"
 permalink: /la/06a/
 nav_order: 12
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 06A - Eigenvalues and eigenspaces
@@ -24,17 +26,17 @@ characteristic equation and the null space of `A - λI`, and check them with `ei
   the mixed practice.
 
 **You will use:**
-[`eigen` and `eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index),
+[`eigen` and `eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index),
 with [`det`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations),
 [`expand`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands) and
-[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---single-equation) from
+[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation) from
 LA 03B, and [`rank`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values) with
 [`size`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations) from LA 04B.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -72,7 +74,9 @@ stretching the sheet. Afterwards most arrows point somewhere new. The few that s
 line, longer, shorter or reversed, are the eigenvectors, and how much each one was stretched is
 its eigenvalue.
 
-![Two panels. Left: two stick figures hold a rubber sheet with two arrows drawn on it, one level and one steep, and one says: stretch it sideways, every point twice as far across. Right: the sheet is twice as wide; the level arrow is twice as long on the same line, the steep one leans over and complains that it got turned, and the figure pulling the sheet says: this arrow kept its line, twice as long, an eigenvector, eigenvalue 2. The caption reads: a matrix stretches the plane like a rubber sheet; most arrows turn, an eigenvector only gets longer, shorter or flipped on its own line, and its eigenvalue is the stretch factor.](LA%20-%2006A%20-%20Comic.svg)
+![A worker in overalls strains to stretch a pale rubber sheet nailed to a wall along its left edge. Most of the grey arrows drawn on the sheet have been dragged to new angles, one with a dashed outline where it used to point, while a bold black arrow along the bottom lies on the same horizontal line as before, only longer. An inspector with a clipboard points at the arrows in surprise. The caption reads: Most arrows got turned. This one changed size but not direction: an eigenvector!](LA%20-%2006A_1%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 06A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **eigenvectors and the characteristic equation**, which finds the
 possible stretch factors, then **eigenspaces and multiplicity**, which finds the arrows that go
@@ -117,6 +121,10 @@ lesson.show("A := [[7, 6], [6, -2]]", "v := [[2], [1]]", "w := [[-1], [2]]",
 
 `v` is stretched by 10, and `w` is flipped and stretched by 5: their eigenvalues are `10` and
 `-5`. `(1, 0)` goes to `(7, 6)`, which is not a multiple of it, so it is not an eigenvector.
+
+A negative eigenvalue is that flip: the arrow keeps its line and turns the other way round.
+
+![At a fair whose sign reads Eigen-Fair: Same Line, Any Length!, three children in T-shirts with an arrow on them stand before three funhouse mirrors. The first mirror, labelled lambda x = 2, lambda y = 0, shows a boy twice as wide, his sideways arrow twice as long. The second, labelled lambda x = 0.5, lambda y = 2, shows a girl tall and thin, her upward arrow twice as long. The third, labelled lambda x = 0, lambda y = -1, shows a boy upside down, his upward arrow now pointing down along the same line. The caption reads: Negative eigenvalues can turn an arrow the other way around.](LA%20-%2006A_2%20-%20Comic.png)
 
 The products only check a guess. To find the eigenvalues, solve the characteristic equation.
 Austin's Example 4.2.3 takes `B = [[-4, 4], [-12, 10]]`. *Predict* the degree of `det(B - λI)`.
@@ -407,7 +415,8 @@ exercises 1(a), 1(d) and 2 of section 4.2. **Changes:** the computations are don
 where the book uses Sage, eigenspace dimensions are read from the rank, Example 4.2.7's basis
 vector `(1/2, 1)` is scaled to `(1, 2)`, and the prose is this course's own; no passage of the
 book is reproduced. The warm-up, the row-reduction question of the first cycle's exercise 3, and
-mixed practice 1 and 3 are the course's own. The stick-figure comic is the course's own, set in
-Comic Neue (SIL Open Font License 1.1).
+mixed practice 1 and 3 are the course's own. The two pictures were made with an image generator
+from the course's own prompts; the stick-figure alternative of the first is set in Comic Neue
+(SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -2,6 +2,8 @@
 title: "LA 07B - Rotation-scaling and the Jordan form"
 permalink: /la/07b/
 nav_order: 15
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 07B - Rotation-scaling and the Jordan form
@@ -29,15 +31,13 @@ missing eigenvector, and read from that form what the matrix and its powers do.
   introduction, the recall and the mixed practice.
 
 **You will use:**
-[`jordan`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index),
-which returns the row `[[P, J]]`, and
-[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron)
-to set two columns side by side.
+[`jordan`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index),
+which returns the row `[[P, J]]`.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -76,7 +76,9 @@ eigenvectors. When the customer is one eigenvector short, no diagonal cut will c
 tailor's closest fit keeps the eigenvalues on the diagonal and adds one stitch, a `1` just above
 it, for each missing eigenvector.
 
-![Two panels in a tailor's shop. Left: a customer labelled B stands in a jacket that will not close, under a sign that reads diagonal suits, and the tailor says: one eigenvector short, sir, no diagonal cut will close. Right: the tailor shows a jacket on a rack whose tag holds the matrix 2, 1; 0, 2 with the 1 circled, and says: then try our Jordan cut, one stitch above the diagonal. The customer says: it fits!](LA%20-%2007B%20-%20Comic.svg)
+![In a tailor's shop under a sign that reads DIAGONAL SUITS, a stout customer in a T-shirt marked B wears a jacket that will not close. The smiling tailor, a tape measure round his neck, holds up another jacket whose tag shows the matrix 2, 1; 0, 2, with the 1 circled in red. The caption reads: One eigenvector short, sir. The diagonal won't close, but our Jordan cut has a single stitch above it.](LA%20-%2007B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 07B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **complex eigenvalues**, where the closest fit is a rotation and a
 scaling, and **the Jordan form**, the closest fit when eigenvectors are missing.
@@ -178,7 +180,7 @@ lesson.show("eigen(G)", "PG := [[2, 0], [1, 1]]", "CG := [[1, -2], [2, 1]]",
 **3.** The iterates spiral into the origin. `H` is already of the form `C`, with `a = 0` and
 `b = 0.8`: its eigenvalues are `±0.8i`, so each step turns the vector a quarter turn and
 multiplies its length by `r = 0.8`. Two quarter turns are a half turn, which is why `H·H` is
-`-0.64·I`. After 20 steps the length is `0.8²⁰`, about `0.0115`; `^` answers in decimals:
+`-0.64·I`. After 20 steps the length is `0.8²⁰`, about `0.0115`, which Leonardo prints as a decimal:
 
 ```scala mdoc:passthrough
 lesson.show("H * H", "H^20 * [[1], [0]]")
@@ -226,9 +228,8 @@ lesson.show("B := [[0, 4], [-1, 4]]", "v1 := [[2], [1]]", "(B - 2*eye(2)) * v1 =
 ```
 
 `b = 0` gives `v₂ = (-1, 0)`. `hcat` sets `v₁` and `v₂` side by side; a definition with names on
-the right stores the formula and echoes it
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), so the next line shows its value,
-`[[2, -1], [1, 0]]`. The last check is exact: `B` is similar to a single Jordan block.
+the right stores the formula and echoes it with its value, `[[2, -1], [1, 0]]`, below
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); the next line shows the value alone. The last check is exact: `B` is similar to a single Jordan block.
 
 `jordan` computes the same form. Like the other decompositions it returns a row, here
 `[[P, J]]`, which a tuple assignment names at once
@@ -415,7 +416,8 @@ long run only; the prose is this course's own, and no passage of the book is rep
 Nicholson, *Linear Algebra with Applications* (Lyryx, CC BY-NC-SA), is cited as the reading for
 the Jordan form, and nothing of it is adapted here; Hefferon and Axler are cited as readings only.
 The Jordan-form cycle's construction of `v₂`, exercise 3 of that cycle, the warm-up and mixed
-practice exercises 3 and 4 are the course's own. The comic is the course's own, set in Comic Neue
-(SIL Open Font License 1.1).
+practice exercises 3 and 4 are the course's own. The picture was made with an image generator
+from the course's own prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font
+License 1.1).
 
 *Checked against the next Leonardo release.*

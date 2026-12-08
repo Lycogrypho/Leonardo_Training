@@ -2,6 +2,8 @@
 title: "LA 01C - The dot and cross products"
 permalink: /la/01c/
 nav_order: 3
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 01C - The dot and cross products
@@ -33,14 +35,14 @@ cross product.
 **You will use:**
 [`dot`, `norm` and `cross`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms),
 [`acos` and `sin`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions),
-the constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants), and
-[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---single-equation) for one
+[`round`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#integer-parts), the constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants), and
+[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation) for one
 equation in one unknown.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -78,7 +80,9 @@ straight up, at a right angle to the path, and none of it does. The dot product 
 that: how much of one vector goes along another. When the answer is zero, the two are
 orthogonal.
 
-![Two panels. Left: a stick figure pulls a sled along the ground and says: pulling along the path, all of my pull counts. Right: the figure pulls the sled's rope straight up, at a right angle to the ground, and says: pulling at a right angle, it does not move forward at all.](LA%20-%2001C%20-%20Comic.svg)
+![Two people in winter coats pull loaded sleds across a snowy field. On the left, a red-faced man pulls his rope straight up, at a right angle marked beside it, and his sled stays put. On the right, a woman pulls her rope low, along the path, and her sled glides forward. The caption reads: Only the part of the pull along the path counts. Pull at a right angle, and the dot product is zero.](LA%20-%2001C%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 01C - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **the dot product, length and angle**, and then **the cross product**,
 which builds, in ℝ³, a vector orthogonal to two given ones.
@@ -98,7 +102,8 @@ subsections 6.1.1 and 6.1.2. Study them before going on.
 - `v` and `w` are **orthogonal** when `v·w = 0` (Austin, Definition 6.1.9).
 - `vᵀw` (a row times a column, [LA 01B](../01b/)) holds the same sum, but as a `1 × 1` matrix.
 - The usual trap: a length is often a square root, such as `√13`, and no fraction is equal to it.
-  Exact arithmetic cannot keep it exact, so it comes back as a decimal.
+  Exact mode keeps it as a root, but an angle computed from it with `acos` comes back as a
+  decimal.
 
 **Worked example.** First switch on the two settings this course uses throughout: exact
 arithmetic, so that a fraction you type stays a fraction
@@ -121,18 +126,19 @@ lesson.show("dot([[2], [-3]], [[4], [1]])", "transpose([[2], [-3]]) * [[4], [1]]
 `1 × 1` matrix, which does not add to a number; that is why the course uses `dot`.
 
 Length and angle, on Austin's Activity 6.1.7 with `v = (3, 2)` and `w = (-1, 3)`. `norm` is the
-length, and `acos` answers in radians, so `180/pi` converts the angle to degrees. *Predict* `v·v`
-and whether the angle is acute.
+length, and `acos` answers in radians; `180/pi` converts the angle to degrees, and `round` gives
+the nearest whole degree. *Predict* `v·v` and whether the angle is acute.
 
 ```scala mdoc:passthrough
 lesson.show("v := [[3], [2]]", "w := [[-1], [3]]", "dot(v, v)", "norm(v)",
-            "acos(dot(v, w)/(norm(v)*norm(w))) * 180/pi")
+            "acos(dot(v, w)/(norm(v)*norm(w)))",
+            "round(acos(dot(v, w)/(norm(v)*norm(w))) * 180/pi)")
 ```
 
-`v·v = 13`, so `|v| = √13`. It prints as a decimal, `3.60555`, even in exact mode: an irrational
-number is computed to a working precision and shown as a decimal
-([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and so is every result computed
-from it, such as the angle, about 75 degrees. It is acute, as `v·w = 3 > 0` said in advance.
+`v·v = 13`, so `|v| = √13`, which exact mode keeps as a root
+([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). `acos` answers a decimal,
+`1.30454` radians, which is `75` degrees to the nearest degree. It is acute, as `v·w = 3 > 0` said
+in advance.
 
 Orthogonality turns into an equation. For which `k` is `(6, k)` orthogonal to `w`? `solve`
 answers one equation in one unknown:
@@ -176,10 +182,11 @@ lesson.show("dot(p, p)", "dot(p, q)", "dot(p, r)", "dot(q, r)", "norm(p)",
 ```
 
 **2.** The angle is 120 degrees, obtuse, as `g·h = -3 < 0` predicts. Both lengths are `√6`, so
-`cos θ = -3/6 = -1/2`. The angle is computed from decimal lengths, so it prints as a decimal.
+`cos θ = -3/6 = -1/2`, and `θ = 2π/3`. `acos` answers it as a decimal, `2.0944` radians.
 
 ```scala mdoc:passthrough
-lesson.show("dot(g, h)", "acos(dot(g, h)/(norm(g)*norm(h))) * 180/pi")
+lesson.show("dot(g, h)", "acos(dot(g, h)/(norm(g)*norm(h)))",
+            "round(acos(dot(g, h)/(norm(g)*norm(h))) * 180/pi)")
 ```
 
 **3.** `v·v = v₁² + … + vₘ²` is a sum of squares, so it is never negative, and it is zero only when
@@ -221,8 +228,8 @@ lesson.show("cross([[1], [0], [0]], [[0], [1], [0]])", "cross([[0], [1], [0]], [
 `(1, 0, 0) × (0, 1, 0)` is `(0, 0, 1)`, the right-hand rule, and exchanging the factors reverses
 the result. For two vectors of the course's own, `a = (1, 2, 0)` and `b = (0, 1, 3)`, the next
 block checks orthogonality and compares `|a × b|` with `|a||b| sin θ`. Since `n := cross(a, b)`
-has names on its right side, it stores the formula and echoes it
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); typing `n` shows the value.
+has names on its right side, it stores the formula and echoes it with its current value below
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); typing `n` shows the value alone.
 
 ```scala mdoc:passthrough
 lesson.show("a := [[1], [2], [0]]", "b := [[0], [1], [3]]", "n := cross(a, b)", "n",
@@ -230,8 +237,8 @@ lesson.show("a := [[1], [2], [0]]", "b := [[0], [1], [3]]", "n := cross(a, b)", 
             "norm(a)*norm(b)*sin(acos(dot(a, b)/(norm(a)*norm(b))))")
 ```
 
-`a × b = (6, -3, 1)`, orthogonal to `a` and to `b`. Its length, `√46`, prints as a decimal, and
-agrees with `|a||b| sin θ` to every digit shown.
+`a × b = (6, -3, 1)`, orthogonal to `a` and to `b`. Its length is `√46 ≈ 6.78233`, and
+`|a||b| sin θ`, which goes through `acos` and so prints as a decimal, agrees to every digit shown.
 
 **Your turn.**
 
@@ -331,7 +338,7 @@ lesson.show("x := [[1], [2], [2]]", "transpose(x) * x", "dot(x, x)", "norm(x)")
 lesson.show("T := [[0, -1], [1, 0]]", "T * [[3], [4]]", "dot([[3], [4]], T * [[3], [4]])", "norm(T * [[3], [4]])")
 ```
 
-**4.** The area is `√54/2`, about `3.674`: half the parallelogram spanned by two sides. From the
+**4.** The area is `√54/2 = 3√6/2`, about `3.674`: half the parallelogram spanned by two sides. From the
 first vertex, the sides are `(-1, 0, 2)` and `(4, -1, -1)`, and their cross product is
 `(2, 7, 1)`, of length `√54`.
 
@@ -364,6 +371,7 @@ Lyryx): Examples 4.7.4, 4.9.1, 4.9.2 and 4.9.3. **Changes:** the computations ar
 Leonardo where Austin uses Sage, the questions about orthogonal pairs, unit vectors and `v·v` are
 the course's own, and the prose is this course's own; no passage of either book is reproduced.
 The warm-up, the vectors `a` and `b` of the cross-product example, and mixed practice 1 and 2 are
-the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+the course's own. The picture was made with an image generator from the course's own prompt; its
+stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

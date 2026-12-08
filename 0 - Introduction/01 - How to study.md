@@ -1,6 +1,7 @@
 ---
 title: "How to study with these courses"
 permalink: /how-to-study/
+nav_order: 2
 ---
 
 # How to study with these courses

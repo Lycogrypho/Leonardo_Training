@@ -1,3 +1,9 @@
+---
+title: "BP - Bayesian Probability"
+permalink: /bp/
+parent: "Uncertainty"
+nav_order: 3
+---
 # BP - Bayesian Probability: preliminary syllabus
 
 ## Purpose

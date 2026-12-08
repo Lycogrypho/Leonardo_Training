@@ -2,6 +2,8 @@
 title: "LA 03A - The inverse of a matrix"
 permalink: /la/03a/
 nav_order: 6
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 03A - The inverse of a matrix
@@ -26,13 +28,13 @@ solve every system with that matrix at once.
   the mixed practice.
 
 **You will use:** [`inv`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations), and
-[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron)
+[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron)
 from LA 02A to put the identity beside a matrix.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -68,7 +70,9 @@ off the shoes first, then the socks. Matrices work the same way: the undo of a p
 reverse order. And some actions have no undo at all: a matrix that squashes the whole plane onto
 one line cannot be reversed, because many vectors land on the same point.
 
-![Two panels. Left: a stick figure with socks labelled B and shoes labelled A says that to undo, the shoes come off first, then the socks, beside the formula (AB) inverse equals B inverse times A inverse. Right: a square goes into a machine labelled C and comes out as a flat line; the customer asks for the undo, and the clerk answers that C squashed the square onto a line, so there is no undo.](LA%20-%2003A%20-%20Comic.svg)
+![A man in a bathrobe sits on the edge of his bed taking off his shoes, tagged A, over socks marked B. A framed embroidery on the wall reads (AB) inverse equals B inverse times A inverse. A hat tagged C lies on the floor. The caption reads: Shoes off first, then the socks. The hat, I am afraid, has no undo.](LA%20-%2003A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 03A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **the inverse undoes a matrix**, where you find inverses by
 elimination and meet matrices that have none, then **solving with an inverse**.
@@ -378,7 +382,8 @@ Definition 3.1.2 and Propositions 3.1.6, 3.1.7, 3.1.8 and 3.1.10 are cited. **Ch
 computations are done with Leonardo where the book uses Sage, the elimination of Example 3.1.5 is
 written with elementary matrices, and the prose is this course's own; no passage of the book is
 reproduced. The warm-up, the matrices `[[1, 2], [3, 4]]`, `N`, `G1`, `G2` and `H`, the matrix
-with two equal columns, and the mixed practice are the course's own. The stick-figure picture is
-the course's own, set in Comic Neue (SIL Open Font License 1.1).
+with two equal columns, and the mixed practice are the course's own. The picture was made with an
+image generator from the course's own prompt; its stick-figure alternative is set in Comic Neue
+(SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -2,6 +2,8 @@
 title: "LA 10 - The matrix exponential and matrix equations"
 permalink: /la/10/
 nav_order: 20
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 10 - The matrix exponential and matrix equations
@@ -29,17 +31,17 @@ into ordinary linear systems, the second one to decide stability.
 The course **DE** builds on this lesson for linear systems of differential equations.
 
 **You will use:**
-[`expm`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#matrix-exponential---a-single-matrix-not-a-row),
+[`expm`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#matrix-exponential--a-single-matrix-not-a-row),
 [`exp`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions) and the
 constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants),
 [`ode`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#ordinary-differential-equations),
-[`kron`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron),
-and [`solve` with a matrix unknown](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---matrix-equation).
+[`kron`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron),
+and [`solve` with a matrix unknown](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--matrix-equation).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -77,7 +79,9 @@ moves right now; `e^(At)` is the button that skips ahead `t` seconds, `y(t) = e^
 sometimes you want to know how the film ends without pressing play at all: will the swing come
 to rest? The Lyapunov equation answers that with one linear system and one definiteness test.
 
-![Two panels. Left: a child on a swing, and an adult pointing a remote control labelled e to the A t, saying: A says how it moves now; this button skips ahead t seconds. Right: a friend asks whether the swing will ever stop, and the adult answers: no need to press play; if the Lyapunov X is positive definite, it will.](LA%20-%2010%20-%20Comic.svg)
+![In a park a child sits on a swing, and a man points a remote control at it. On a bench beside them a woman holds a notepad filled with numbers and stares in surprise. The caption reads: No need to press play: we can already tell the swing will stop.](LA%20-%2010%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 10 - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has three cycles: **the matrix exponential**, **linear systems of differential
 equations**, and **matrix equations**.
@@ -216,12 +220,11 @@ Starting from `x = 1`, `x' = 0`, the solution is `x = cos t`, `x' = -sin t`. *Pr
 after a quarter period, `t = π/2`:
 
 ```scala mdoc:passthrough
-lesson.show("R := [[0, 1], [-1, 0]]", "expm(R * pi/2) * [[1], [0]]",
-            "ode(R * y, y, t, 0, [[1], [0]], pi/2)")
+lesson.show("R := [[0, 1], [-1, 0]]", "ode(R * y, y, t, 0, [[1], [0]], pi/2)")
 ```
 
-Both give `(0, -1)`, with a note offering the exact values; `ode` is the shorthand, and it ran the
-same exponential. The independent check is the closed form, here at `t = 1`:
+`ode` gives `(0, -1)`, in decimals. It is the shorthand for `e^(Rt)y₀`, and it ran that same
+exponential, so the independent check is the closed form, here at `t = 1`:
 
 ```scala mdoc:passthrough
 lesson.show("expm(R) * [[1], [0]]", "[[cos(1)], [-sin(1)]]", "expm(R) * [[1], [0]] == [[cos(1)], [-sin(1)]]")
@@ -305,7 +308,7 @@ lesson.show("A2 := [[1, 0], [0, 2]]", "B2 := [[3, 0], [0, 4]]", "C2 := [[4, 5], 
 The Kronecker matrix is diagonal here, so each entry is `Cᵢⱼ/(aᵢ + bⱼ)`, where `aᵢ` and `bⱼ` are
 the diagonal entries of `A2` and `B2`: for instance `6/(2 + 3) = 6/5`. The same answer comes from
 the ordinary system, with `vec(C2) = (4, 6, 5, 6)`, the columns of `C2` stacked. The echo of `K2`
-is its formula ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
+shows its formula and then its value ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
 
 ```scala mdoc:passthrough
 lesson.show("K2 := kron(eye(2), A2) + kron(transpose(B2), eye(2))", "inv(K2) * [[4], [6], [5], [6]]")
@@ -461,7 +464,8 @@ Austin, *Understanding Linear Algebra* (CC BY 4.0,
 **Changes:** here it is exponentiated, which the book does not do. The other examples and the
 exercises are this course's own. Nicholson, *Linear Algebra with Applications*
 (CC BY-NC-SA), section 3.7, and Kuttler, *A First Course in Linear Algebra* (CC BY 4.0),
-section 7.3, are cited as readings, and no passage of either is reproduced. The comic is the
-course's own, set in Comic Neue (SIL Open Font License 1.1).
+section 7.3, are cited as readings, and no passage of either is reproduced. The picture was
+made with an image generator from the course's own prompt; its stick-figure alternative is set in
+Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

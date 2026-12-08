@@ -1,3 +1,9 @@
+---
+title: "CT - Control Theory"
+permalink: /ct/
+parent: "Signals and Control"
+nav_order: 2
+---
 # CT - Control Theory: preliminary syllabus
 
 ## Purpose

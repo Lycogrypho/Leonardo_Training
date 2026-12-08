@@ -1,3 +1,8 @@
+---
+title: "DL - Developing Leonardo"
+permalink: /dl/
+nav_order: 8
+---
 # DL - Developing Leonardo: preliminary syllabus
 
 ## Purpose

@@ -1,3 +1,9 @@
+---
+title: "FL - Fuzzy Logic"
+permalink: /fl/
+parent: "Reasoning"
+nav_order: 3
+---
 # FL - Fuzzy Logic: preliminary syllabus
 
 ## Purpose

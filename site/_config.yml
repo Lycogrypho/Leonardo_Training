@@ -1,0 +1,57 @@
+# Jekyll configuration for the course site (D_0035).
+#
+# It drives Just the Docs over mdoc's OUTPUT, target/mdoc, never over the course folders: the
+# transcripts must run and their mdoc fences go before kramdown sees them. From site/, after
+# `sbt site`:
+#
+#   bundle exec jekyll build --source ../target/mdoc --destination ../target/site --config _config.yml
+
+title: Leonardo courses
+description: "Free mathematics courses that use Leonardo, a computer algebra system in Scala, as the instrument."
+
+# Served at grypho.it/courses/ (DesignNotes, "Delivery"). A move to a subdomain changes both
+# keys, and needs a 301 redirect from /courses/, because shared run links carry absolute URLs.
+url: "https://grypho.it"
+baseurl: "/courses"
+
+# Pinned to a commit, as Leonardo pins it: the theme's scripts run on this site's origin, and
+# unpinned they would be fetched from the theme's default branch on every build. This is the
+# commit Leonardo's docs/_config.yml names; move the two together.
+remote_theme: just-the-docs/just-the-docs@2ed4c0af735e95af5c0dcf7a605b07d903005b4e # v0.12.0
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-seo-tag
+  # The theme's layouts use `{% include_cached %}`; see the Gemfile.
+  - jekyll-include-cache
+
+# A link to a source page, `[How to study](01%20-%20How%20to%20study.md)`, becomes that page's
+# permalink. The introduction links its sibling this way; lessons link permalinks directly.
+relative_links:
+  enabled: true
+  collections: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+search_enabled: true
+heading_anchors: true
+
+# The navigation is built from each page's front matter: the introduction and the study guide,
+# then one page per specialization with its courses as children, and each course's lessons
+# under its syllabus. DL sits outside the specializations, as in the introduction.
+
+aux_links:
+  # Absolute: the app is not part of what mdoc and Jekyll build. It becomes /courses/app/ when
+  # the deploy co-hosts the pinned release's app (D_0036).
+  "Browser REPL":
+    - "https://lycogrypho.github.io/Leonardo/app/"
+  "Leonardo's manual":
+    - "https://lycogrypho.github.io/Leonardo/"
+  "grypho.it":
+    - "https://grypho.it/"
+aux_links_new_tab: false

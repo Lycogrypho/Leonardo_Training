@@ -1,3 +1,8 @@
+---
+title: "Introduction"
+permalink: /
+nav_order: 1
+---
 # Introduction to the Leonardo courses
 
 These are free courses in mathematics, with Leonardo as the instrument rather than the subject.
@@ -6,8 +11,9 @@ in Scala, does the algebra and the arithmetic so that the lesson can spend its t
 problem. A course has done its job when you have learned the mathematics and barely noticed the
 tool.
 
-This page describes every course, says what each one assumes and which book it reads, and helps
-you choose where to start.
+This page introduces the specializations and their courses, says what each one assumes, and
+helps you choose where to start. Each specialization's own page describes its courses and the
+books they read.
 
 ## Who the courses are for
 
@@ -30,7 +36,7 @@ examples, and goes further where computation helps: a parameter swept across its
 where the textbook's shortcut fails, or an answer checked from a second direction. A course with
 no suitable open textbook stands on its own; **NM** is the first such course.
 
-Every textbook named below is free to read online. Each course's syllabus lists its lessons
+Every textbook the courses name is free to read online. Each course's syllabus lists its lessons
 with the chapters they follow.
 
 Every lesson has the same shape: short cycles of reading, a key idea, a worked example and
@@ -65,98 +71,19 @@ another.
 A sixth course, **DL** Developing Leonardo, sits outside the specializations. It is for
 programmers who want to change the library, and it assumes Scala rather than mathematics.
 
-### 1 - Foundations
+Each specialization has a page of its own that describes its courses, their content and the
+books they follow.
 
-**LA - Linear Algebra.** Matrices as the language of linear systems: elimination, determinants
-and inverses, rank and null space, orthogonality and least squares, eigenvalues and
-diagonalisation, definiteness and the Cholesky factor, and the singular value decomposition. It
-ends with the matrix exponential and matrix equations. Exact rational arithmetic lets a hand
-computation be checked exactly, not just to a tolerance. It follows Austin, *Understanding Linear
-Algebra*, with Kuttler's *A First Course in Linear Algebra* and Nicholson's *Linear Algebra with
-Applications* for alternative presentations, the Jordan form and the matrix exponential.
-
-**CA - Calculus.** Limits, derivatives and their applications, integration and its techniques,
-sequences and power series, then several variables: partial derivatives, optimisation with
-Lagrange multipliers, multiple integrals, and vector calculus. **CA is a course for verification
-and review, not a first course in calculus.** Its reader has done the work by hand and uses the
-computer to check an answer, to explore what changes as a parameter moves, and to reach examples
-too long to do on paper. It follows OpenStax *Calculus*, volumes 1 to 3 (Strang and Herman).
-
-### 2 - Dynamics
-
-**NM - Numerical Methods: what floating point does to your answers.** Rounding, cancellation and
-conditioning, and why the textbook formula is often the badly conditioned one. It covers stable
-alternatives, exact rational arithmetic as a reference, interval arithmetic with guaranteed
-bounds, root finding, numerical integration, and the accuracy of differential-equation steppers.
-This is the one subject where nobody learns by doing the arithmetic by hand, so the computer
-shortcuts nothing. The course has no base textbook; its recommended reading is MIT's *Math,
-Numerics, and Programming* (Yano, Penn, Konidaris and Patera), with the numerical sections of
-OpenStax *Calculus*.
-
-**DE - Differential Equations.** First-order initial-value problems (separable, logistic and
-linear), then second-order linear equations and their applications to oscillation and circuits,
-the Laplace-transform method, linear systems solved exactly through the matrix exponential, and
-nonlinear systems in the phase plane, solved numerically with each answer checked by step
-doubling. Partial differential equations, series solutions and stiff problems are outside its
-scope. It follows OpenStax *Calculus* volume 2, chapter 4, and volume 3, chapter 7, with
-Hallauer, *Introduction to Linear Time-Invariant Dynamic Systems*, for the Laplace method, and
-Woolf et al., *Chemical Process Dynamics and Controls*, for systems.
-
-### 3 - Signals and Control
-
-**ST - Signal Theory.** Continuous-time signals and systems: Fourier series, the Fourier and
-Laplace transforms with their inverses, transfer functions, and frequency response read from
-Bode and Nyquist diagrams. Then sampling, the one-sided z-transform, difference equations, and
-discrete-time Fourier analysis: the discrete Fourier transform, convolution and the DTFT. It
-follows Baraniuk et al., *Signals and Systems*, with Iqbal (below) for Bode and Nyquist diagrams
-and for discretisation.
-
-**CT - Control Theory.** Transfer functions and their interconnection, poles, zeros and
-stability, step and impulse responses, steady-state error, PID structures, the root locus, and
-Bode and Nyquist analysis. It moves on to sampled-data control, state space, pole placement, LQR
-and the Kalman filter, and closes with MPC prediction matrices and ARX system identification.
-This is the subject the library covers most fully. It follows Iqbal, *Introduction to Control
-Systems*.
-
-### 4 - Reasoning
-
-The three courses are one idea, generalised twice. Inside Leonardo the three logics share a
-single set of rules, and the boolean tables are the graded ones restricted to true and false. So
-the path can show, course by course, which laws survive each step.
-
-**BL - Binary Logic.** Connectives, truth tables, equivalence and the algebraic laws,
-simplification, normal forms, validity and satisfiability, and bits and gates. It follows
-chapter 3 of Lehman, Leighton and Meyer, *Mathematics for Computer Science*.
-
-**TL - Ternary Logic.** Kleene's three-valued logic with `unknown`: which classical laws fail,
-why the excluded middle is the first casualty, and the symmetric `{-1, 0, 1}` encoding with its
-link to balanced ternary.
-
-**FL - Fuzzy Logic.** Truth as a degree in `[0, 1]`: membership curves, hedges, the min-max,
-product and Łukasiewicz families of connectives, and defuzzification.
-
-No open textbook covers TL or FL at this level, so their base texts are still being chosen.
-
-### 5 - Uncertainty
-
-A fuzzy membership degree is not a degree of belief, so probability lives here, apart from
-Reasoning.
-
-**FP - Frequentist Probability.** Probability rules and conditional probability, discrete
-distributions (binomial, Poisson, geometric, hypergeometric), continuous distributions (uniform,
-exponential, normal), expectation and variance, and the central limit theorem with reproducible
-random sampling. It follows OpenStax *Introductory
-Statistics 2e* (Illowsky and Dean), chapters 3 to 7.
-
-**SI - Statistical Inference.** Descriptive statistics (centre, spread, quartiles), confidence
-intervals, one-sample and two-sample tests, chi-squared tests, analysis of variance, and simple
-and multiple regression. It follows OpenStax *Introductory Statistics 2e*, chapters 2 and 8 to
-13, with chapter 13 of OpenStax *Introductory Business Statistics 2e* for multiple regression.
-
-**BP - Bayesian Probability.** Bayes' theorem over a finite set of hypotheses, computed exactly,
-and conjugate updating for the Beta-Binomial, Gamma-Poisson and Normal-Normal (known variance)
-pairs. BP covers conjugate and discrete inference; general posteriors and Monte Carlo sampling
-are outside its scope. Its base textbook is still being chosen.
+- **[1 - Foundations](foundations/)**: linear algebra and calculus, the language of matrices and
+  the language of change that most other paths rely on.
+- **[2 - Dynamics](dynamics/)**: how systems change in time, and what floating point does to
+  the numbers that describe them.
+- **[3 - Signals and Control](signals-and-control/)**: signals and systems in time and in
+  frequency, then making a system behave by feedback.
+- **[4 - Reasoning](reasoning/)**: logic as an algebra that can be computed, from two truth
+  values to three and then to a whole interval of degrees.
+- **[5 - Uncertainty](uncertainty/)**: chance and data, from probability models to conclusions
+  drawn from samples and beliefs updated by evidence.
 
 ## Choosing where to start
 
@@ -196,7 +123,7 @@ Open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/) and type any
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE PAGE: the transcript below runs against a real REPL
 // session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 

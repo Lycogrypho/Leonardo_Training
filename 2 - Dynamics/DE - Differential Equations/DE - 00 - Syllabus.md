@@ -1,3 +1,9 @@
+---
+title: "DE - Differential Equations"
+permalink: /de/
+parent: "Dynamics"
+nav_order: 2
+---
 # DE - Differential Equations: preliminary syllabus
 
 ## Purpose

@@ -2,6 +2,8 @@
 title: "LA 05B - Gram-Schmidt and least squares"
 permalink: /la/05b/
 nav_order: 11
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 05B - Gram-Schmidt and least squares
@@ -29,7 +31,7 @@ least-squares solution of a system that has no solution, a line of best fit incl
   fifteen for the warm-up, the recall and the mixed practice.
 
 **You will use:**
-[`qr`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index),
+[`qr`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index),
 [`regress`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#descriptive-statistics-and-inference)
 and [`cond`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values), with
 [`inv`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations) for the normal
@@ -38,7 +40,7 @@ equations.
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -77,7 +79,9 @@ Think of the column space as a road and of `b` as a house in a field beside it. 
 the footpath to the door meets the road at a right angle: the leftover `b - A·x̂` is orthogonal
 to the column space, and that right angle is the equation that finds `x̂`.
 
-![Two panels. Left: a car drives on a road labelled Col(A); a house labelled b stands in the field beside it, and a voice from the car says that Ax = b has no solution because the house is not on the road. Right: the car is parked at the point of the road nearest the house, a dashed footpath runs from the road to the door with a right-angle mark, and the driver says they park where the path to the door meets the road at a right angle.](LA%20-%2005B%20-%20Comic.svg)
+![A car stands on a road beside a sign that reads Col(A). In the field beyond, a house flying a flag marked b sits away from the road, and a footpath runs from its door straight to a parking box painted on the road. A man with a map stands by the car while the driver leans out of the window. The caption reads: The map says no road reaches the house, so we park in Ax, where the walk to b is shortest.](LA%20-%2005B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 05B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **Gram-Schmidt and the QR factorisation**, then **least squares**. A
 last section shows why, in decimals, the normal equations are the wrong road.
@@ -111,8 +115,9 @@ lesson.show("exact on", "pretty on")
 ```
 
 Austin's Example 6.4.6 starts from a basis `v₁, v₂, v₃` of ℝ³. A definition with names on the
-right stores the formula and echoes it, so the block types `w2` and `w3` to see their values
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)). *Predict* the three dot products
+right stores the formula and echoes it with its current value below
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); the block then types `w2` and `w3`
+to show the values alone. *Predict* the three dot products
 of the new vectors before you open it.
 
 ```scala mdoc:passthrough
@@ -435,7 +440,8 @@ done with Leonardo where the book uses Sage; exercise 1 of section 6.5 asks here
 equations, where the book asks for an orthogonal basis; the line of best fit is written
 `y = k + m·t`; and the prose is this course's own. No passage of the book is reproduced. The
 warm-up, the "explain why" exercise on `regress`, the example with nearly parallel columns, and
-mixed practice 1 and 4 are the course's own. The picture is the course's own, set in Comic Neue
-(SIL Open Font License 1.1).
+mixed practice 1 and 4 are the course's own. The picture was made with an image generator from
+the course's own prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License
+1.1).
 
 *Checked against the next Leonardo release.*

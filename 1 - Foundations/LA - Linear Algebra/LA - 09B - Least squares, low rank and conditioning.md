@@ -2,6 +2,8 @@
 title: "LA 09B - Least squares, low rank and conditioning"
 permalink: /la/09b/
 nav_order: 19
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 09B - Least squares, low rank and conditioning
@@ -34,7 +36,7 @@ matrix and [`cond`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singul
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -75,7 +77,9 @@ space, keep the loud channels and drop the quiet ones (the low-rank approximatio
 ratio of the loudest to the quietest volume says how loud the quiet channel's hiss becomes when
 you undo the mix (the condition number).
 
-![Two panels. Left: a sound engineer at a mixing desk with three sliders labelled sigma 1, sigma 2 and sigma 3, the first high, the last almost at the bottom, says: to save space, I mute the whisper. Right: an assistant says: to undo the mix, just divide by every volume; the engineer answers: then the whisper's hiss comes back a thousand times louder.](LA%20-%2009B%20-%20Comic.svg)
+![A sound engineer in headphones sits at a large mixing desk and winces as a loudspeaker, its woofer turned into a huge screaming mouth, blasts music notes at him and blows his hair back. The caption reads: To undo the mix, he divided by every volume, including the whisper.](LA%20-%2009B_1%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 09B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has three short cycles: **least squares and the pseudoinverse**, **the best low-rank
 approximation**, and **the condition number**.
@@ -200,10 +204,15 @@ subsections 7.5.3 and 7.5.5. Study them before going on.
 - The usual trap: "loudest" means largest `σ`, not the largest entry of `A`, and singular values
   carry no sign.
 
+On the mixing desk, `Aₖ` keeps the `k` loudest channels and drops the rest, and the error is the
+loudest channel dropped.
+
+![On a concert stage, players in top hats tagged sigma 1, sigma 2 and sigma 3, a tuba and two violins, play in the spotlight beside a cellist, and a wide ribbon of music flows out over the hall. Three small players tagged with the last sigmas, carrying a triangle and two flutes, tiptoe off into the wings. In the audience a bearded man with a monocle gives a thumbs-up. The caption reads: Drop the quiet channels and the music barely changes.](LA%20-%2009B_2%20-%20Comic.png)
+
 **Worked example.** Austin's Activity 7.5.4 builds a `4 × 4` matrix `M` from its factors: the
 orthogonal matrices `U` and `V` of the book, named `H` and `W` here, and the singular values
-`500`, `100`, `20` and `4`. Each echo repeats the formula it stores
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)). `h1` and `w1` are the first
+`500`, `100`, `20` and `4`. From `M` on, each right side holds names, so each echo shows the
+formula it stores and then its value ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)). `h1` and `w1` are the first
 columns, so `M1` keeps the loudest channel. *Predict* `norm(M - M1)` and `norm(M)`:
 
 ```scala mdoc:passthrough
@@ -272,7 +281,7 @@ exercise 8 of subsection 7.5.8. Study it before going on.
 - The usual trap: a small determinant is not the warning. Scaling `A` changes `det(A)` but not
   `cond(A)`.
 
-**Worked example.** Austin's Exercise 7.5.8.8 takes `C = [[1.0001, 1], [1, 1]]`; the two
+**Worked example.** Austin's Exercise 7.5.8.8 takes `C = [[1.0001, 1], [1, 1]]`, there called `A`; the two
 right-hand sides below are the lesson's own. In exact mode a decimal you type is read as the
 fraction it is ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), so `inv(C)` stays
 exact while `cond` answers in decimals. *Predict* how far the solution moves when `b` changes by
@@ -286,7 +295,7 @@ A change of `10⁻⁴` in two entries of `b` moves the solution from `(1, 1)` to
 `(-1, 30001/10000)`, that is `(-1, 3.0001)`. The condition number, about `40002`, is the
 warning. Measured, the amplification of the relative change nearly reaches it, because `b` lies
 almost along `u₁` and the change almost along `u₂`, the worst case. The echoes of `x1` and `x2`
-are formulas ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
+show the formula and then its value ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)):
 
 ```scala mdoc:passthrough
 lesson.show("b1 := [[2.0001], [2]]", "b2 := [[2], [2.0001]]", "x1 := inv(C) * b1", "x2 := inv(C) * b2",
@@ -302,8 +311,8 @@ lesson.show("b1 := [[2.0001], [2]]", "b2 := [[2], [2.0001]]", "x1 := inv(C) * b1
 3. *Explain why.* Compare `det(C)` with `det(1000 * C)`, and `cond(C)` with `cond(1000 * C)`.
    Which one measures how trustworthy the solutions are?
 
-The link under this block opens the REPL with the singular vectors of `C` defined (each echo is
-the formula):
+The link under this block opens the REPL with the singular vectors of `C` defined (the echoes of `u1`
+and `u2` show the formula and then its value):
 
 ```scala mdoc:passthrough
 lesson.show("UC, SC, VC := svd(C)", "u1 := submatrix(UC, 1, 2, 1, 1)", "u2 := submatrix(UC, 1, 2, 2, 2)")
@@ -425,7 +434,9 @@ and Exercises 7.4.6.3 and 7.4.6.8. **Changes:** the computations are done with L
 book uses Sage, and the prose is this course's own; the right-hand sides `(2.0001, 2)` and
 `(2, 2.0001)` used with Exercise 7.5.8.8's matrix are the lesson's own (the book builds its
 right-hand sides from singular vectors); no passage of the book is reproduced. The warm-up, the
-exercises on `D`, on `[[3, 0], [0, -4]]` and on `[[4, 0], [0, 0.01]]`, mixed practice 3 and the
-comic are the course's own; the comic is set in Comic Neue (SIL Open Font License 1.1).
+exercises on `D`, on `[[3, 0], [0, -4]]` and on `[[4, 0], [0, 0.01]]`, and mixed practice 3 are
+the course's own. The two pictures were made with an image generator from the course's own
+prompts; the stick-figure alternative of the first is set in Comic Neue (SIL Open Font License
+1.1).
 
 *Checked against the next Leonardo release.*

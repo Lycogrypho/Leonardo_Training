@@ -2,6 +2,8 @@
 title: "LA 03B - Determinants"
 permalink: /la/03b/
 nav_order: 7
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 03B - Determinants
@@ -29,14 +31,14 @@ and by cofactor expansion, and use it to decide whether a matrix is invertible.
 
 **You will use:** [`det`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations),
 [`expand`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands),
-[`blkdiag`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron),
-and [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---single-equation)
+[`blkdiag`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron),
+and [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation)
 from LA 01C, here to find the values of a letter that make a determinant zero.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -71,7 +73,9 @@ parallelogram; the determinant is the zoom factor for area. A minus sign means t
 mirrored. At zero the copy is flat, a segment or a point, and no copier can rebuild the original
 from it: that is why a matrix with determinant zero has no inverse.
 
-![Two panels. Left: a unit square goes into a copier labelled A and comes out as a slanted parallelogram of area 6; the caption box says that copier A, the matrix [[2, 2], [0, 3]], prints every area six times larger. Right: a square goes into a copier labelled C whose display reads det 0, and comes out as a flat line; the customer asks to have the square back, and the clerk answers that from a line, at det 0, there is no way back.](LA%20-%2003B%20-%20Comic.svg)
+![At a copy-shop counter a clerk spreads his hands apologetically to a customer. Her copy lies on the counter: a blank sheet with a single line across it. The copier's dial is labelled det, and a note pinned to the wall reads: det 6, six times the area; det -1, mirror copy. The caption reads: Your copy came out at zero, madam. No machine can make a square out of a line.](LA%20-%2003B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 03B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has three short cycles: **what the determinant measures**, **determinants by
 elimination**, and **cofactor expansion**, which also handles a matrix with a letter in it.
@@ -467,7 +471,8 @@ and, from section 3.1, Activity 3.1.4 and Example 3.1.14; Definition 3.4.4 and P
 where the book uses Sage, the row operations of Activity 3.4.14 are applied as matrices, and the
 prose is this course's own; no passage of the book is reproduced. The warm-up, `W`, the matrix
 `[[1, k], [k, 4]]`, the diagonal matrices of the checks, the first mixed-practice exercise and the
-sums of identities are the course's own. The stick-figure picture is the course's own, set in
-Comic Neue (SIL Open Font License 1.1).
+sums of identities are the course's own. The picture was made with an image generator from the
+course's own prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License
+1.1).
 
 *Checked against the next Leonardo release.*

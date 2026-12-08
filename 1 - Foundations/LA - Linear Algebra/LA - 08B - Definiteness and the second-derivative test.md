@@ -2,6 +2,8 @@
 title: "LA 08B - Definiteness and the second-derivative test"
 permalink: /la/08b/
 nav_order: 17
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 08B - Definiteness and the second-derivative test
@@ -26,7 +28,7 @@ stationary points of a function of two variables.
   the mixed practice.
 
 **You will use:** the Cholesky factor
-[`chol`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#cholesky-factor---a-single-matrix-not-a-row),
+[`chol`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#cholesky-factor--a-single-matrix-not-a-row),
 [`hessian`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-calculus),
 [`stationary` and `convex`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#optimization),
 and, as before, [`det`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations).
@@ -34,7 +36,7 @@ and, as before, [`det`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#op
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -74,7 +76,9 @@ in some directions and falls in others, it is a saddle, and the marble rolls off
 indefinite. If it is flat along some direction, a trough, the marble can drift along the bottom,
 and the second derivatives alone cannot say what lies further along.
 
-![Three panels, each with a marble and a stick figure. In the first, the marble sits at the bottom of a bowl, and the figure says it is uphill every way, a minimum. In the second, the marble rolls off the side of a saddle, and the figure says it is up this way and down that way, a saddle. In the third, the marble lies in a long flat trough, and the figure says that along the bottom it is flat, so the test cannot tell. The caption reads: at a stationary point the eigenvalues of the Hessian give the shape; all positive, a bowl; mixed signs, a saddle; a zero, a flat direction the test cannot judge.](LA%20-%2008B%20-%20Comic.svg)
+![In a riding school's tack room an instructor points at a horse's saddle on a stand, with a marble rolling off its side. On the table below, another marble rests at the bottom of a white bowl. Children watch. The caption reads: In the bowl, uphill every way. On the saddle, up front to back and down side to side. Guess which one is a minimum.](LA%20-%2008B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 08B - Comic.svg, the stick-figure version of the same metaphor, which also shows the flat trough. -->
 
 The lesson has two cycles: **definiteness**, read from eigenvalues and tested with the Cholesky
 factor, then **the second-derivative test**, with convexity as its global cousin.
@@ -120,9 +124,9 @@ lesson.show("G := [[4, 2], [2, 5]]", "eigen(G)", "L := chol(G)", "L", "L * trans
 
 `G` has two positive eigenvalues, printed as decimals because they are irrational
 ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), so it is positive definite. A
-definition whose right side has names echoes its formula
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), so `L := chol(G)` looks just like
-a refusal; the next line shows the factor itself, `[[2, 0], [1, 2]]`, and the product checks
+definition whose right side has names echoes its formula and then its value
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), so `L := chol(G)` shows the factor
+`[[2, 0], [1, 2]]` below the formula, and the product checks
 `G = LLᵀ`. `B` has eigenvalues `3` and `-1`, so it is indefinite despite its positive entries:
 `q(1, -1) = -2`. Its `chol` comes back as the call itself, Leonardo's way of declining
 ([R4](https://lycogrypho.github.io/Leonardo/lessons/r4.html)).
@@ -213,9 +217,7 @@ lesson.show("f := 2*x^3 - 6*x*y + 3*y^2", "stationary(f, x, y)", "hessian(f, x, 
             "eigen([[12, -6], [-6, 6]])", "det([[12, -6], [-6, 6]])", "det([[0, -6], [-6, 6]])")
 ```
 
-The stationary points are `(0, 0)` and `(1, 1)`; if some coordinates print as decimals such as
-`1.0`, they are the exact values ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)).
-The Hessian is `[[12x, -6], [-6, 6]]`. At `(1, 1)` it is `[[12, -6], [-6, 6]]`, with two positive
+The stationary points are `(0, 0)` and `(1, 1)`. The Hessian is `[[12x, -6], [-6, 6]]`. At `(1, 1)` it is `[[12, -6], [-6, 6]]`, with two positive
 eigenvalues and determinant `36`: positive definite, so `(1, 1)` is a local minimum. At `(0, 0)`
 it is `[[0, -6], [-6, 6]]`, whose determinant `-36` is negative, so its eigenvalues have opposite
 signs: a saddle. Leonardo's note under `stationary` gives the same two verdicts. The minimum is
@@ -319,7 +321,8 @@ numbers are small.
 
 **1.** It is negative definite: `a₁₁ = -3 < 0` and `det = 6 - 1 = 5 > 0`, so both eigenvalues are
 negative. `chol` declines it, and accepts its negative `[[3, -1], [-1, 2]]`, which is positive
-definite; that factor has square roots on its diagonal, so it prints in decimals.
+definite; that factor has square roots on its diagonal, `√3` and `√15/3`, which exact mode keeps
+as roots.
 
 ```scala mdoc:passthrough
 lesson.show("eigen([[-3, 1], [1, -2]])", "chol([[-3, 1], [1, -2]])", "chol([[3, -1], [-1, 2]])")
@@ -379,6 +382,7 @@ with Leonardo where the book uses Sage; definiteness is also tested with the Cho
 and convexity with `convex`, which the book does not cover; Exercise 7.2.5.9(b)'s function is
 renamed `g`; and the prose is this course's own. No passage of the book is reproduced. The
 matrix `G`, the warm-up, the remaining exercises and the mixed practice are the course's own. The
-stick-figure picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+picture was made with an image generator from the course's own prompt; its stick-figure
+alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

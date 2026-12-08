@@ -2,6 +2,8 @@
 title: "LA 02A - Linear systems and elimination"
 permalink: /la/02a/
 nav_order: 4
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 02A - Linear systems and elimination
@@ -33,19 +35,19 @@ read from the eliminated system whether it has one solution, infinitely many or 
   introduction and the recall.
 
 **You will use:**
-[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron)
+[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron)
 to put a column beside a matrix,
-[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---single-equation) for one
+[`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation) for one
 equation in one unknown,
 [`unset`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands),
 [`rank`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values), and, from
 LA 01A,
-[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem---linear-systems).
+[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem--linear-systems).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -88,7 +90,9 @@ Three endings are possible. Every unknown is pinned down: one solution. A statem
 `0 = 0`: that witness only repeated the others, and some unknown stays free. A statement
 collapses to `0 = -1`: the stories contradict each other, and there is no solution.
 
-![Three panels with a stick-figure detective in a hat, holding a magnifying glass, beside a small board. In the first the board ends with -3z = 6 and the detective says: x = 2, y = 1, z = -2, case closed, one answer. In the second the board reads 0 = 0, y free, and the detective says: row 3 reads 0 = 0, it just repeats the rest. In the third the board reads 0 = -1, no solution, and the detective says: row 3 reads 0 = -1, their stories clash.](LA%20-%2002A%20-%20Comic.svg)
+![A detective in a deerstalker hat, with a pipe and a magnifying glass, studies a blackboard that reads x + 2 = 5, then 0 = 0, then 0 = -1, the last circled in red. Below it three witnesses in flat caps sit on a bench and eye each other; one points at his neighbour. The caption reads: Gentlemen, after the third elimination your stories add up to 0 = -1. There is no solution.](LA%20-%2002A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 02A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **elimination as matrix multiplication**, which solves a system, then
 **one solution, infinitely many, or none**, which reads the eliminated system.
@@ -457,7 +461,7 @@ Propositions 1.4.5 and 1.4.6, and Principle 1.4.8. **Changes:** the computations
 Leonardo where the book uses Sage, the row operations of the worked examples are this course's
 own, and the prose is this course's own; no passage of the book is reproduced. The warm-up, the
 exercises on `G`, the explain-why exercises, the system of "Where the habit fails" and the mixed
-practice are the course's own. The stick-figure picture is the course's own, set in Comic Neue
-(SIL Open Font License 1.1).
+practice are the course's own. The picture was made with an image generator from the course's
+own prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -1,3 +1,10 @@
+---
+title: "LA - Linear Algebra"
+permalink: /la/
+parent: "Foundations"
+nav_order: 1
+has_children: true
+---
 # LA - Linear Algebra: preliminary syllabus
 
 ## Purpose

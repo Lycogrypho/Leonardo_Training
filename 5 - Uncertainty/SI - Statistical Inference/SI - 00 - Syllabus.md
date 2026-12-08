@@ -1,3 +1,9 @@
+---
+title: "SI - Statistical Inference"
+permalink: /si/
+parent: "Uncertainty"
+nav_order: 2
+---
 # SI - Statistical Inference: preliminary syllabus
 
 ## Purpose

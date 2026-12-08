@@ -2,6 +2,8 @@
 title: "LA 04B - Column space, null space and rank"
 permalink: /la/04b/
 nav_order: 9
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 04B - Column space, null space and rank
@@ -38,7 +40,7 @@ not new, but it is central.
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -78,7 +80,9 @@ combinations deliver nothing at all: those inputs form the null space. Each butt
 pivot column, which adds a new kind of product, or a free one, which only adds another way of
 getting what the others already give, and so another way of getting nothing.
 
-![Two panels. Left: a customer stands at a vending machine labelled A with five buttons, x1 to x5, and asks why five buttons give only two kinds of drink. Right: he presses a combination of buttons and the outlet delivers only 0, while the attendant says there are three ways to get nothing at all. The caption reads: two pivot columns give the rank, three free ones give the nullity, and 2 + 3 = 5 columns.](LA%20-%2004B%20-%20Comic.svg)
+![A customer presses the buttons of a vending machine labelled A. It has five buttons, numbered 1 to 5, but only two kinds of can on display, and its outlet holds a card that reads 0. A station attendant leaning on a mop looks on. The caption reads: Five buttons, sir, two kinds of drink: three ways to get nothing at all.](LA%20-%2004B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 04B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **the column space and the rank**, then **the null space, and rank
 plus nullity**.
@@ -130,9 +134,9 @@ lesson.show("v1 := submatrix(A, 1, 3, 1, 1)", "v1", "v2 := submatrix(A, 1, 3, 2,
             "submatrix(A, 1, 3, 5, 5) == -2*v2")
 ```
 
-When its right side holds names, `:=` stores the formula and echoes it rather than its value
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), so the name is typed again to show
-the column. `v1` and `v2` have rank 2, so they are independent and span the plane, and each of the
+When its right side holds names, `:=` stores the formula and echoes it with its current value below
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)); typing the name again shows the
+column alone. `v1` and `v2` have rank 2, so they are independent and span the plane, and each of the
 other columns is the combination predicted.
 
 **Your turn.**
@@ -217,9 +221,7 @@ lesson.show("submatrix(A, 3, 3, 1, 5) == 2*submatrix(A, 1, 1, 1, 5) + submatrix(
 ```
 
 The first line confirms the row relation. Asked for `x1` and `x2`, `solveSystem` writes each pivot
-variable in terms of the free ones. `expand` multiplies out the products but leaves the division
-by 2 in place, and the answer carries all its brackets
-([R2](https://lycogrypho.github.io/Leonardo/lessons/r2.html)). Simplified, it reads
+variable in terms of the free ones, and `expand` multiplies out the products, so the answer reads
 `x1 = 2x3 + 3x4` and `x2 = -x3 - x4 + 2x5`.
 
 Setting one free variable to 1 and the others to 0, in turn, gives three solutions (Austin,
@@ -250,8 +252,8 @@ lesson.show("N := nullspace(A)", "size(N, 2)", "size(orth(A), 2)", "norm(A * N)"
 The dimensions are 3 and 2. `size` prints them as `3.0` and `2.0` because it answers in the kind
 of number its matrix holds, and these matrices hold decimals; the note beneath each, which offers
 `rationalize`, is not needed here. The `norm` of a matrix is the largest factor by which it
-stretches a vector, so `norm(A*N) = 0.0` says that `A·N` is the zero matrix up to rounding, as a
-basis of the null space must give. Rank plus nullity against the number of columns:
+stretches a vector, so `norm(A*N) = 0.0`, a decimal approximation as its note says, means that
+`A·N` is the zero matrix up to rounding, as a basis of the null space must give. Rank plus nullity against the number of columns:
 
 ```scala mdoc:passthrough
 lesson.show("size(A, 2)", "rank(A) + size(N, 2) == size(A, 2)")
@@ -400,7 +402,7 @@ of a reduced matrix, the dependencies among the columns are checked as matrix eq
 null vectors, and the prose is this course's own; no passage of the book is reproduced. The matrix
 `C` of mixed practice 2 is `B` of Activity 3.5.9 with its bottom-right entry changed from 0 to 1,
 as in [LA 04A](../04a/). The warm-up, exercise 3 of the second cycle and mixed practice 1, 2 and 4
-are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License
-1.1).
+are the course's own. The picture was made with an image generator from the course's own prompt;
+its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

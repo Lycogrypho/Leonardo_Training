@@ -1,3 +1,9 @@
+---
+title: "TL - Ternary Logic"
+permalink: /tl/
+parent: "Reasoning"
+nav_order: 2
+---
 # TL - Ternary Logic: preliminary syllabus
 
 ## Purpose

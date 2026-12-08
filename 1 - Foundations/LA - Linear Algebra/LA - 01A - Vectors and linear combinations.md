@@ -2,6 +2,8 @@
 title: "LA 01A - Vectors and linear combinations"
 permalink: /la/01a/
 nav_order: 1
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 01A - Vectors and linear combinations
@@ -33,15 +35,15 @@ that way, and read a matrix times a vector as such a sum of the matrix's columns
 **You will use:** matrix literals such as
 [`[[3], [1]]`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#literals), naming with
 [`:=`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#assignment),
-[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem---linear-systems),
-[`submatrix`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron),
+[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem--linear-systems),
+[`submatrix`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron),
 [`zeros` and `eye`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#constructors), and the
 comparison [`==`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#comparisons).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 

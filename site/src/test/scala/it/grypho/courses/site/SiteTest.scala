@@ -1,0 +1,101 @@
+package it.grypho.courses.site
+
+import java.nio.charset.StandardCharsets.UTF_8
+import java.nio.file.{Files, Path}
+import org.scalatest.LoneElement
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
+
+/** Pins the two site steps on a miniature of mdoc's output: a course folder with two lessons, a
+ *  comic, a prompt and the introduction. */
+class SiteTest extends AnyFlatSpec with Matchers with LoneElement:
+
+  private def page(title: String, permalink: String, body: String): String =
+    s"---\ntitle: \"$title\"\npermalink: $permalink\n---\n\n$body\n"
+
+  /** A fresh miniature site; `extra` adds or replaces files by relative path. */
+  private def site(extra: (String, String)*): Path =
+    val root = Files.createTempDirectory("site")
+    val files = Map(
+      "0 - Introduction/00 - Introduction.md" ->
+        page("Introduction", "/", "[How to study](01%20-%20How%20to%20study.md)"),
+      "0 - Introduction/01 - How to study.md" -> page("How to study", "/how-to-study/", "Text."),
+      "1 - F/LA - L/LA - 01A - Vectors.md" ->
+        page("LA 01A", "/la/01a/", "![comic](LA%20-%2001A%20-%20Comic.svg)\n\n[next](../01b/) [study](../../how-to-study/)"),
+      "1 - F/LA - L/LA - 01A - Comic.svg" -> "<svg/>",
+      "1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "[back](../01a/#goal)"),
+      "1 - F/LA - L/LA - 01B - Comic.svg" -> "<svg/>"
+    ) ++ extra
+    files.foreach { (name, text) =>
+      val f = root.resolve(name)
+      Files.createDirectories(f.getParent)
+      Files.writeString(f, text, UTF_8)
+    }
+    root
+
+  private def assembled(root: Path): (Vector[String], Int) =
+    Supporting.place(root, Site.walk(root).filter(_.toString.endsWith(".md")).map(Page.read))
+    Links.offences(root)
+
+  "frontMatterOf" should "read flat keys and strip quotes" in {
+    Page.frontMatterOf(page("LA 01A - Vectors: a start", "/la/01a/", "x: y")) shouldBe
+      Map("title" -> "LA 01A - Vectors: a start", "permalink" -> "/la/01a/")
+  }
+
+  it should "find none on a page that does not open with it" in {
+    Page.frontMatterOf("# Title\n\n---\n") shouldBe Map.empty
+  }
+
+  "lessonOf" should "take the code and number, letter included" in {
+    Supporting.lessonOf("LA - 01A - Comic.svg") shouldBe Some("LA - 01A")
+    Supporting.lessonOf("LA - 10 - Comic.svg") shouldBe Some("LA - 10")
+    Supporting.lessonOf("LA - 06A_2 - Comic.png") shouldBe Some("LA - 06A")
+    Supporting.lessonOf("00 - Introduction.md") shouldBe None
+  }
+
+  "place" should "move each comic to its own lesson's permalink, and only there" in {
+    val root = site()
+    assembled(root)
+    Files.exists(root.resolve("la/01a/LA - 01A - Comic.svg")) shouldBe true
+    Files.exists(root.resolve("la/01b/LA - 01B - Comic.svg")) shouldBe true
+    Files.exists(root.resolve("1 - F/LA - L/LA - 01A - Comic.svg")) shouldBe false
+  }
+
+  "offences" should "accept a clean site" in {
+    assembled(site()) shouldBe ((Vector.empty, 4))
+  }
+
+  it should "refuse a link to a lesson that does not exist" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "[x](../02/)")))
+    found.loneElement should include("resolves to /la/02/")
+  }
+
+  it should "refuse a link that differs from the file only in case" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "![c](la%20-%2001b%20-%20comic.svg)")))
+    found.loneElement should include("broken link")
+  }
+
+  it should "refuse a site-absolute link, which would miss the base path" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "[x](/la/01a/)")))
+    found.loneElement should include("site-absolute")
+  }
+
+  it should "refuse a page without front matter, which Jekyll would publish as plain text" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 00 - Syllabus.md" -> "# LA\n"))
+    found.loneElement should include("no front matter")
+  }
+
+  it should "refuse two pages with one permalink" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01C - Dots.md" -> page("LA 01C", "/la/01b/", "Text.")))
+    found.loneElement should include("/la/01b/ is the permalink of")
+  }
+
+  it should "skip samples, anchors and absolute URLs" in {
+    val body = "[a](#goal) [b](https://example.org/x) <img src=\"https://e.org/i.png\">\n```text\n[c](nowhere/)\n```"
+    assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", body)))._1 shouldBe empty
+  }
+
+  "normalize" should "resolve dot segments and keep the trailing slash" in {
+    Links.normalize("/la/01a/../../how-to-study/") shouldBe "/how-to-study/"
+    Links.normalize("/la/./01a/x.svg") shouldBe "/la/01a/x.svg"
+  }

@@ -1,3 +1,9 @@
+---
+title: "ST - Signal Theory"
+permalink: /st/
+parent: "Signals and Control"
+nav_order: 1
+---
 # ST - Signal Theory: preliminary syllabus
 
 ## Purpose

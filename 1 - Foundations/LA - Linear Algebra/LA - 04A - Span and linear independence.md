@@ -2,6 +2,8 @@
 title: "LA 04A - Span and linear independence"
 permalink: /la/04a/
 nav_order: 8
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 04A - Span and linear independence
@@ -30,13 +32,13 @@ of ℝᵐ, and whether they are linearly independent, by counting pivots with `r
 **You will use:** no new command. Two met in [LA 02A](../02a/) carry this lesson:
 [`rank`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#singular-values), which counts the
 pivots of a matrix, and
-[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices---a-number-counts-as-a-1x1-block-in-hcatvcatblkdiagkron),
+[`hcat`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#block-matrices--a-number-counts-as-a-11-block-in-hcatvcatblkdiagkron),
 which sets matrices side by side.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -75,7 +77,9 @@ colour you can mix from the tins you own. A tin that you could have mixed yourse
 adds nothing to that range: the set is **linearly dependent**. A set with no such tin is
 **linearly independent**.
 
-![Two panels. Left: a salesman offers a painter a tin labelled u + v, calling it a new colour; the painter, holding tins labelled u and v, answers that he can already mix that. Right: the painter's wall shows the same range of colours with or without the new tin. The caption says that a tin mixed from the others adds nothing to the span, so the set is linearly dependent.](LA%20-%2004A%20-%20Comic.svg)
+![A painter in a paint-spattered coat stands before a wall painted in a smooth blend from blue to red, with two tins labelled u and v at his feet. At the door a salesman holds out a tin labelled u + v. The caption reads: Thank you, but I can mix that one myself. My wall looks the same with it or without it.](LA%20-%2004A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 04A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **the span of a set of vectors**, then **linear independence**.
 
@@ -237,8 +241,12 @@ square, there is also a pivot in every row, so its columns span ℝ³ and `C` is
 3. *Explain why.* For which `k` are `(2, 0, 1)`, `(4, -2, -1)` and `(0, 2, k)` dependent? Why
    does the same value of `k` decide whether they span ℝ³? (Austin, section 2.4, exercise 9.)
 
+This link opens the REPL with the data defined: the vectors of exercise 1 as `a1`, `a2` and `a3`,
+the matrix `M`, and the vectors of exercise 3 as the columns of `Mk`:
+
 ```scala mdoc:passthrough
-lesson.show("M := [[3, 2, 0], [-1, 0, -2], [2, 1, 1]]")
+lesson.prepare("a1 := [[1], [2], [0]]", "a2 := [[0], [1], [3]]", "a3 := [[1], [3], [3]]",
+               "M := [[3, 2, 0], [-1, 0, -2], [2, 1, 1]]", "Mk := [[2, 4, 0], [0, -2, 2], [1, -1, k]]")
 ```
 
 <details markdown="1">
@@ -373,7 +381,7 @@ Activity 2.4.10, exercises 9 and 10 of section 2.4, and the matrix `B` of Activi
 span is tested by comparing ranks, and the prose is this course's own; no passage of the book is
 reproduced. The matrix `C` is `B` with its bottom-right entry changed from 0 to 1, and is not in
 the book. The warm-up, exercise 3 of the first cycle, exercise 1 of the second and mixed practice
-1 to 3 are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font
-License 1.1).
+1 to 3 are the course's own. The picture was made with an image generator from the course's own
+prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

@@ -2,6 +2,8 @@
 title: "LA 06B - Complex eigenvalues, the trace and the power method"
 permalink: /la/06b/
 nav_order: 13
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 06B - Complex eigenvalues, the trace and the power method
@@ -38,7 +40,7 @@ from earlier lessons.
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -74,7 +76,9 @@ multiplication each team pulls with the size of its eigenvalue, so after ten ste
 eigenvalue `3` has pulled `3¹⁰ = 59049` times as hard as a team with eigenvalue `1`. The
 direction ends up belonging to the strongest team, unless two teams are equally strong.
 
-![Two panels of a tug-of-war over a rope with a flag in the middle. Left, step 1: a figure labelled lambda = 1 and a figure labelled lambda = 3 pull, and the second says: each step, I pull three times, you pull once. Right, step 10: the flag is almost at the lambda = 3 figure, and the lambda = 1 figure, dragged forward, says: 59049 to 1? I give up. The caption reads: multiply by A again and again; each eigenvector's share is multiplied by its eigenvalue at every step, so the largest eigenvalue in size takes over the direction, unless two are equally strong.](LA%20-%2006B%20-%20Comic.svg)
+![A tug-of-war on grass, with a flag tied to the middle of the rope. On the left a skinny boy with the number 1 on his vest is dragged forward, his heels ploughing furrows in the turf; on the right a muscular man with the number 3 leans back, grinning. A referee holds up a sign that reads STEP 10. The caption reads: Fifty-nine thousand and forty-nine to one. I think we know which way this vector is pointing.](LA%20-%2006B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 06B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **complex eigenvalues, the trace and the determinant**, then **the
 power method**, with a last look at the matrices where it never settles.
@@ -209,10 +213,7 @@ lesson.show("H := [[2, 1], [1, 2]]", "H * [[1], [0]]", "H^2 * [[1], [0]]", "H^3 
 ```
 
 The products are `(2, 1)`, `(5, 4)` and `(14, 13)`: the two entries draw closer in ratio, which
-is the direction turning towards `(1, 1)`. `H^2` and `H^3` answer in decimals even in exact mode,
-because the matrix power `^` computes in floating point
-([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)); the note under each answer offers
-the exact form.
+is the direction turning towards `(1, 1)`.
 
 Ten steps, then the direction and the quotient. `norm` gives the length, as in [LA 01C](../01c/):
 
@@ -220,8 +221,10 @@ Ten steps, then the direction and the quotient. `norm` gives the length, as in [
 lesson.show("x := H^10 * [[1], [0]]", "x / norm(x)", "dot(x, H * x) / dot(x, x)")
 ```
 
-In exact terms `H¹⁰x₀ = ½·3¹⁰v₁ - ½v₂ = (29525, 29524)`. Scaled to length 1, it is almost
-`(1, 1)/√2 ≈ (0.70711, 0.70711)`, and the quotient is `3`. At every step the `v₂` component was
+In exact terms `H¹⁰x₀ = ½·3¹⁰v₁ - ½v₂ = (29525, 29524)`. Scaled to length 1, it is
+`(29525, 29524)/√1743392201`, which exact mode keeps as a root: almost
+`(1, 1)/√2 ≈ (0.70711, 0.70711)`. The quotient is the fraction `5230176602/1743392201`, which is
+`3 - 1/1743392201`. At every step the `v₂` component was
 multiplied by `1/3` relative to the `v₁` component, so after ten steps it is `3¹⁰ = 59049` times
 smaller. Leonardo's own `eigen` refines the same idea: it uses the QR iteration, a power method
 that works on all the directions at once.
@@ -390,7 +393,8 @@ are done with Leonardo where the book uses Sage, the trace check and the quotien
 are added, the power method divides by the length where the book scales by the largest entry,
 and the prose is this course's own; no passage of the book is reproduced. The warm-up, the
 trace-and-determinant check on `B`, the second exercise of the first cycle (`Q`), and mixed
-practice 1, 2 and 4 are the course's own. The stick-figure comic is the course's own, set in
-Comic Neue (SIL Open Font License 1.1).
+practice 1, 2 and 4 are the course's own. The picture was made with an image generator from the
+course's own prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License
+1.1).
 
 *Checked against the next Leonardo release.*

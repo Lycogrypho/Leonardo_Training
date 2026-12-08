@@ -2,6 +2,8 @@
 title: "LA 08A - Symmetric matrices and quadratic forms"
 permalink: /la/08a/
 nav_order: 16
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 08A - Symmetric matrices and quadratic forms
@@ -31,12 +33,12 @@ largest and smallest values of its quadratic form on unit vectors off its eigenv
 **You will use:** no new command. The lesson leans on
 [`transpose`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations),
 [`dot`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms) and
-[`eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index).
+[`eig`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index).
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -75,7 +77,9 @@ table, the baker pulls only along two perpendicular lines, harder along one than
 other. Turn the dough so those lines match the table's edges, stretch along each, turn it back:
 that is `A = QDQᵀ`. In its own axes the stretch is diagonal.
 
-![Two panels. Left: a baker stands at a table with a round, tilted dough marked with two perpendicular arrows, and says that this dough only stretches along two perpendicular lines. Right: the dough has become an oval along the same arrows; an apprentice asks why the baker does not stretch it diagonally, and the baker answers that it is diagonal, in its own axes. The caption reads: a symmetric matrix stretches along perpendicular axes, its eigenvectors; turn to those axes, stretch, turn back: A = Q D Q transpose.](LA%20-%2008A%20-%20Comic.svg)
+![A beaming baker in a tall white hat stretches an oval of dough on a floured table, with two perpendicular lines marked across it along its long and short axes. A puzzled apprentice looks on. The caption reads: A diagonal stretch? It IS diagonal, son. In its own axes.](LA%20-%2008A_1%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 08A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **orthogonal diagonalisation**, the spectral theorem at work, then
 **quadratic forms**, the functions a symmetric matrix defines, and their extreme values.
@@ -101,6 +105,11 @@ The lesson has two cycles: **orthogonal diagonalisation**, the spectral theorem 
   `λᵢvᵢvᵢᵀ/(vᵢ·vᵢ)`. That form stays exact even when the lengths are square roots.
 - The usual trap: a diagonalisable matrix need not be orthogonally diagonalisable. Without
   symmetry the eigenvectors are not perpendicular, whatever their lengths.
+
+Read `A = QDQᵀ` applied to a vector from right to left, like a dance: `Qᵀ` turns to the
+eigenvector axes, `D` stretches along each by its eigenvalue, and `Q` turns back.
+
+![On a theatre stage one ballerina appears three times, to be read from right to left. On the right, above a chalk mark labelled Q transpose, she spins. In the middle she leaps in a split above two perpendicular chalk arrows labelled lambda 1 and lambda 2, her arms stretched wide. On the left, above a mark labelled Q, she spins back. In the front row a mathematician in glasses whispers to his neighbour. The caption reads: pirouette, stretch, pirouette back... ah, a classic spectral decomposition.](LA%20-%2008A_2%20-%20Comic.png)
 
 **Worked example.** First switch on the two settings this course uses throughout: exact
 arithmetic, so that a fraction you type stays a fraction
@@ -412,7 +421,8 @@ Definitions 7.1.6, 7.1.7 and 7.2.4, Theorems 7.1.11 and 7.2.13, and Proposition 
 becomes a worked example, with the orthogonal basis of the eigenspace built by a projection;
 the exact check through the column-by-row form `Σ λᵢvᵢvᵢᵀ/(vᵢ·vᵢ)` is the lesson's own; and the
 prose is this course's own. No passage of the book is reproduced. The warm-up and mixed practice
-2 are the course's own. The stick-figure picture is the course's own, set in Comic Neue (SIL Open
-Font License 1.1).
+2 are the course's own. The two pictures were made with an image generator from the course's own
+prompts; the stick-figure alternative of the first is set in Comic Neue (SIL Open Font License
+1.1).
 
 *Checked against the next Leonardo release.*

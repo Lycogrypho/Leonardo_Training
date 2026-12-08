@@ -1,0 +1,31 @@
+# Gemfile for the course site (Just the Docs), D_0035.
+#
+# Used by CI (ruby/setup-ruby with bundler-cache) and for a local preview, after `sbt site`:
+#
+#   cd site && bundle install
+#   bundle exec jekyll serve --source ../target/mdoc --config _config.yml
+#
+# then browse http://127.0.0.1:4000/courses/
+#
+# The source is ../target/mdoc, mdoc's OUTPUT, never the course folders: Jekyll would publish
+# the transcripts unexecuted, with their mdoc fences showing.
+#
+# THE LOCK IS COMMITTED and is Leonardo's own docs/Gemfile.lock, copied verbatim: the gems below
+# are exactly Leonardo's, and its lock was resolved on the Linux runner with every platform the
+# runner needs. Bundler refuses a lock that does not list the runner's platform, so a lock made
+# by `bundle lock` on Windows would break CI. Change the gems and the lock together, from a lock
+# resolved on Linux.
+
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.3"
+gem "jekyll-remote-theme", "~> 0.6"
+gem "jekyll-relative-links", "~> 0.9"
+gem "jekyll-seo-tag", "~> 2.9"
+
+# Required by the theme and easy to miss: Just the Docs uses the `{% include_cached %}` tag, and
+# `remote_theme` downloads the theme's files but never its gems.
+gem "jekyll-include-cache", "~> 0.3"
+
+# Windows / JRuby time-zone data (harmless elsewhere).
+gem "tzinfo-data", platforms: [:mingw, :x64_mingw, :mswin, :jruby]

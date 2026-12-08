@@ -1,0 +1,198 @@
+package it.grypho.courses.site
+
+import java.nio.charset.StandardCharsets.UTF_8
+import java.nio.file.{Files, Path, Paths, StandardCopyOption}
+import scala.jdk.CollectionConverters.*
+import scala.util.Using
+
+/** A page of mdoc's output, with the front matter Jekyll will read from it. */
+final case class Page(file: Path, frontMatter: Map[String, String]):
+
+  /** The URL the page is published at, if it states one. */
+  def permalink: Option[String] = frontMatter.get("permalink")
+
+object Page:
+
+  /** Reads a page's front matter. */
+  def read(file: Path): Page = Page(file, frontMatterOf(Files.readString(file, UTF_8)))
+
+  /** The `key: value` lines between the opening `---` and the next, quotes stripped; empty when
+   *  the text does not open with front matter. Only flat keys are read, which is all a course
+   *  page uses.
+   */
+  private[site] def frontMatterOf(text: String): Map[String, String] =
+    val lines = text.linesIterator.toVector
+    if !lines.headOption.exists(_.trim == "---") then Map.empty
+    else
+      lines.drop(1).takeWhile(_.trim != "---").flatMap { line =>
+        line.split(":", 2) match
+          case Array(key, value) if key.nonEmpty && !key.head.isWhitespace && !key.startsWith("#") =>
+            Some(key.trim -> value.trim.stripPrefix("\"").stripSuffix("\""))
+          case _ => None
+      }.toMap
+
+/** Moves each lesson's supporting files beside the page that shows them.
+ *
+ *  A lesson is edited at `1 - Foundations/LA - Linear Algebra/LA - 01A - <title>.md`, with its
+ *  comic beside it, and the comic is linked by its bare name so the author's preview finds it.
+ *  The page is published at its permalink, `/la/01a/`, where that bare name would 404. So every
+ *  file that shares the page's code and number (`LA - 01A - Comic.svg`, the naming rule of
+ *  CLAUDE.md) moves to the permalink's directory, and the same link works in both places.
+ */
+object Supporting:
+
+  /** `<CODE> - <NN>[letter][_variant] - <rest>`: a numbered variant (`LA - 06A_1 - Comic.png`)
+   *  is an alternative picture for the same lesson, and travels with it. */
+  private val LessonName = """^([A-Z]{2} - \d{2}[A-Z]?)(?:_\d+)? - .+""".r
+
+  /** The lesson a file name belongs to (`LA - 01A`), when it follows the naming rule. */
+  def lessonOf(name: String): Option[String] = name match
+    case LessonName(id) => Some(id)
+    case _              => None
+
+  /** Moves the supporting files of every page that has a permalink of its own.
+   *
+   *  @param root  mdoc's output directory
+   *  @param pages the pages under it
+   *  @return one line per file moved, from and to, relative to `root`
+   */
+  def place(root: Path, pages: Seq[Page]): Vector[String] =
+    pages.toVector.flatMap { page =>
+      val target = page.permalink.map(_.stripPrefix("/")).filter(_.nonEmpty)
+      (target, lessonOf(page.file.getFileName.toString)) match
+        case (Some(dir), Some(id)) =>
+          val siblings = Using.resource(Files.list(page.file.getParent))(_.iterator.asScala.toVector)
+          siblings
+            .filter(f => Files.isRegularFile(f) && !f.toString.endsWith(".md"))
+            .filter(f => lessonOf(f.getFileName.toString).contains(id))
+            .map { f =>
+              val to = root.resolve(dir).resolve(f.getFileName.toString)
+              Files.createDirectories(to.getParent)
+              Files.move(f, to, StandardCopyOption.REPLACE_EXISTING)
+              s"${Site.relative(root, f)} -> ${Site.relative(root, to)}"
+            }
+        case _ => Vector.empty
+    }
+
+/** Refuses a page or a link that the published site would get wrong.
+ *
+ *  It reads mdoc's output after [[Supporting.place]], so it sees the files where Jekyll will
+ *  publish them, and it resolves each link the way a browser will: against the page's URL, which
+ *  is its permalink, not its folder. Leonardo's `CheckDocLinks` resolves against the source tree,
+ *  which is right for its site and wrong for this one.
+ *
+ *  **Case counts.** The comparison is exact, as on the Linux server that serves the site, where
+ *  a link that differs only in case 404s even though Windows and macOS find the file.
+ *
+ *  What it ignores: absolute URLs, `mailto:`, bare anchors, mdoc variables, and anything inside a
+ *  fenced block, since a sample is not a link.
+ */
+object Links:
+
+  /** Markdown `](target)`, with an optional title, and HTML `src="…"` and `href="…"`. */
+  private val Targets = """\]\(([^)\s]+)(?:\s+"[^"]*")?\)|(?:src|href)="([^"\s]+)"""".r
+
+  private val Fence = """^\s*(?:```|~~~)""".r
+
+  private def external(target: String): Boolean =
+    target.startsWith("#") || target.startsWith("//") || target.startsWith("@") ||
+      target.matches("""^[a-zA-Z][a-zA-Z0-9+.-]*:.*""")
+
+  /** The link targets of a page's text, with fenced code skipped.
+   *
+   *  @return each target with the 1-based line it is on
+   */
+  private[site] def targetsOf(text: String): Vector[(String, Int)] =
+    text.linesIterator.zipWithIndex.foldLeft((Vector.empty[(String, Int)], false)) {
+      case ((acc, inFence), (line, i)) =>
+        if Fence.findFirstIn(line).isDefined then (acc, !inFence)
+        else if inFence then (acc, inFence)
+        else
+          val hits = Targets.findAllMatchIn(line).map(m => Option(m.group(1)).getOrElse(m.group(2)))
+          (acc ++ hits.filterNot(external).map(t => (t, i + 1)), inFence)
+    }._1
+
+  /** The URL Jekyll gives a page: its permalink, or its path with `.html` for `.md`. */
+  private[site] def urlOf(root: Path, page: Page): String =
+    page.permalink.getOrElse("/" + Site.relative(root, page.file).stripSuffix(".md") + ".html")
+
+  /** Percent-decoding of a URL path. `+` stays a plus: it is a space only in form encoding. */
+  private def decode(path: String): String =
+    java.net.URLDecoder.decode(path.replace("+", "%2B"), UTF_8)
+
+  /** `path` with its `.` and `..` segments resolved; a trailing slash is kept. */
+  private[site] def normalize(path: String): String =
+    val segments = path.split("/", -1).toVector
+    val kept = segments.foldLeft(Vector.empty[String]) {
+      case (acc, ".")  => acc
+      case (acc, "..") => if acc.size > 1 then acc.init else acc
+      case (acc, s)    => acc :+ s
+    }
+    kept.mkString("/").replaceAll("/{2,}", "/")
+
+  /** Every problem the published site would have, as one message each.
+   *
+   *  @param root mdoc's output directory, after [[Supporting.place]]
+   *  @return the findings, and how many pages were read
+   */
+  def offences(root: Path): (Vector[String], Int) =
+    val files  = Site.walk(root)
+    val pages  = files.filter(_.toString.endsWith(".md")).map(Page.read)
+    val urls   = pages.map(p => urlOf(root, p) -> p).toMap
+    val static = files.filterNot(_.toString.endsWith(".md")).map(f => "/" + Site.relative(root, f)).toSet
+    def where(page: Page, line: Int) = s"${Site.relative(root, page.file)}:$line"
+
+    val pageProblems = pages.flatMap { page =>
+      if page.frontMatter.isEmpty then
+        Vector(s"${where(page, 1)}: no front matter, so Jekyll would publish the page as plain text")
+      else
+        Vector("title", "permalink").filterNot(page.frontMatter.contains)
+          .map(key => s"${where(page, 1)}: no `$key` in the front matter")
+    }
+    val duplicates = pages.groupBy(p => urlOf(root, p)).collect {
+      case (url, ps) if ps.size > 1 => s"$url is the permalink of ${ps.map(p => Site.relative(root, p.file)).mkString(" and ")}"
+    }.toVector
+
+    val linkProblems = pages.flatMap { page =>
+      val url  = urlOf(root, page)
+      val base = url.take(url.lastIndexOf('/') + 1)
+      targetsOf(Files.readString(page.file, UTF_8)).flatMap { (target, line) =>
+        val path = decode(target.takeWhile(c => c != '#' && c != '?'))
+        if path.isEmpty then None
+        else if path.startsWith("/") then
+          Some(s"${where(page, line)}: '$target' is site-absolute, so it misses the site's base path; link relatively")
+        else if path.endsWith(".md") then
+          // jekyll-relative-links turns a link to a source page into that page's permalink.
+          val file = page.file.getParent.resolve(path).normalize
+          Option.when(!pages.exists(_.file == file))(s"${where(page, line)}: broken link '$target', no such page")
+        else
+          val resolved = normalize(base + path)
+          val found = urls.contains(resolved) || urls.contains(resolved + "/") || static.contains(resolved)
+          Option.when(!found)(s"${where(page, line)}: broken link '$target', which resolves to $resolved")
+      }
+    }
+    (pageProblems ++ duplicates ++ linkProblems, pages.size)
+
+object Site:
+
+  /** Every regular file under `root`. */
+  def walk(root: Path): Vector[Path] =
+    Using.resource(Files.walk(root))(_.iterator.asScala.filter(Files.isRegularFile(_)).toVector)
+
+  /** `file` relative to `root`, with forward slashes on every platform. */
+  def relative(root: Path, file: Path): String =
+    root.relativize(file).iterator.asScala.map(_.toString).mkString("/")
+
+/** Prepares mdoc's output for Jekyll, and fails when the site would publish a broken link.
+ *
+ *  @param args mdoc's output directory; `target/mdoc` when absent
+ */
+@main def assemble(args: String*): Unit =
+  val root  = Paths.get(args.headOption.getOrElse("target/mdoc")).toAbsolutePath.normalize
+  val pages = Site.walk(root).filter(_.toString.endsWith(".md")).map(Page.read)
+  val moved = Supporting.place(root, pages)
+  println(s"${moved.size} supporting file(s) moved beside their pages")
+  val (found, checked) = Links.offences(root)
+  found.foreach(println)
+  println(s"$checked page(s) checked, ${found.size} problem(s)")
+  if found.nonEmpty then sys.exit(1)

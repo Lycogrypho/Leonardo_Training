@@ -2,6 +2,8 @@
 title: "LA 05A - Orthogonal complements and projections"
 permalink: /la/05a/
 nav_order: 10
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 05A - Orthogonal complements and projections
@@ -28,13 +30,13 @@ the subspace plus a part orthogonal to it.
 **You will use:** no command new to the course. The lesson leans on
 [`transpose`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations) and
 [`dot`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms), with
-[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem---linear-systems)
+[`solveSystem`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solvesystem--linear-systems)
 and `rank` from earlier lessons.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -71,7 +73,9 @@ point of the floor closest to the stick's tip. The line that drops from the tip 
 shadow stands at a right angle to the floor. A pole that stands straight up casts no shadow at
 all: it lies in `W⊥`.
 
-![Two panels. Left: under a noon sun, a slanted stick labelled b stands on a floor labelled W, a dashed line drops from its tip to the end of its shadow, and a stick figure says that at noon the shadow is the point of the floor closest to the tip. Right: a man holds a pole straight up and it casts no shadow; a child says so, and the man answers that the pole stands at right angles to the floor, so it is in W-perp.](LA%20-%2005A%20-%20Comic.svg)
+![In a sunny town square at noon, a man holds a slanted pole tagged b over ground marked W in chalk. A chalk line drops straight down from the pole's tip to the end of its short shadow, with a right-angle mark. Beside him a boy holds a flagpole straight up, and it casts no shadow at all. The caption reads: At noon a shadow is as close to the tip as the ground can get. Stand up straight and you have none.](LA%20-%2005A%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 05A - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **the orthogonal complement**, then **orthogonal bases and
 projections**. A short last section shows the projection formula failing on a basis that is not
@@ -409,6 +413,7 @@ computations are done with Leonardo where the book uses Sage; projections are bu
 orthogonal basis, so they stay exact, where Example 6.3.20 normalises it; and the prose is this
 course's own. No passage of the book is reproduced. The warm-up, exercise 1 of the first cycle,
 the "explain why" exercises, the basis that is not orthogonal, and mixed practice 3 and 4 are the
-course's own. The picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+course's own. The picture was made with an image generator from the course's own prompt; its
+stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

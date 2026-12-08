@@ -2,6 +2,8 @@
 title: "LA 01B - Matrix products and the transpose"
 permalink: /la/01b/
 nav_order: 2
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 01B - Matrix products and the transpose
@@ -37,7 +39,7 @@ and [`transpose`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operatio
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -74,7 +76,9 @@ is putting on shoes, and `AB` means socks first, then shoes. Swap the steps and 
 same result. That is the habit from numbers that fails first: `2·3 = 3·2`, but `AB` and `BA` are
 rarely equal, and two more habits fail with it.
 
-![Two panels. Left: a stick figure stands proudly in socks and shoes and says: B first, then A: socks, then shoes. Right: the same figure has pulled its socks over its shoes and says: shoes, then socks; a friend points at its feet and says: same two steps, other order!](LA%20-%2001B%20-%20Comic.svg)
+![A man in a suit stands in a hallway with his briefcase, ready to leave, wearing his white underpants over his trousers. A colleague holding a coffee cup stares at him. The caption reads: You can get a better result, dear. Just mind the order of the operation.](LA%20-%2001B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 01B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles, **a matrix times a matrix** and **the transpose**, and then a look at
 **where the habits from numbers fail**.
@@ -412,7 +416,8 @@ Example 2.2.11, Activity 2.2.13 (parts 1 to 3 and 5 to 8), Example 6.2.9, Activi
 (part 1) and Activity 6.2.15 (parts 1, 2 and 4). **Changes:** the computations are done with
 Leonardo where the book uses Sage, the question about `AAᵀ` and the zero product with `D` are the
 course's own, and the prose is this course's own; no passage of the book is reproduced. The
-warm-up, the mixed practice and its matrices are the course's own. The comic is the course's own,
-set in Comic Neue (SIL Open Font License 1.1).
+warm-up, the mixed practice and its matrices are the course's own. The picture was made with an
+image generator from the course's own prompt; its stick-figure alternative is set in Comic Neue
+(SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*

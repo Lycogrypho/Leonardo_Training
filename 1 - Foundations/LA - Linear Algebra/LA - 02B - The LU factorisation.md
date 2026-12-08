@@ -2,6 +2,8 @@
 title: "LA 02B - The LU factorisation"
 permalink: /la/02b/
 nav_order: 5
+parent: "LA - Linear Algebra"
+grand_parent: "Foundations"
 ---
 
 # LA 02B - The LU factorisation
@@ -26,9 +28,9 @@ large.
 
 **You will use:**
 [`inv`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations), the inverse (LA 03A
-studies it), [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve---matrix-equation)
+studies it), [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--matrix-equation)
 with a vector as the unknown,
-[`lu`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions---result-is-a-1xn-row-use-atresult-1-k-to-index)
+[`lu`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#decompositions--result-is-a-1n-row-use-atresult-1-k-to-index)
 with the tuple assignment
 [`L, U, P := lu(A)`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#assignment), and
 [`exact off`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands).
@@ -36,7 +38,7 @@ with the tuple assignment
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
 // REPL session when the site is built, so each answer is the library's own.
-import it.grypho.scala.leonardo.docs.Lesson
+import it.grypho.courses.Lesson
 val lesson = Lesson()
 ```
 
@@ -75,7 +77,9 @@ Think of it as a season ticket. Eliminating `A` is the long queue at the ticket 
 once: the ticket it prints is the pair `L` and `U`. Each new right-hand side then goes through
 the gate quickly, with two triangular solves and no new elimination.
 
-![Two panels. In the first a stick figure leaves a ticket office whose sign reads ELIMINATION, pay once, holding up a ticket that reads L, U, and says: that took a while, but it works for every b. In the second the same figure walks through a row of turnstiles, each labelled new b, and says: same A, new b? L c = b, then U x = c, and I am through.](LA%20-%2002B%20-%20Comic.svg)
+![In a station hall, a long queue stretches to a ticket window under a sign that reads ELIMINATION. A cheerful man in a hat strides past the queue through a row of turnstiles, each marked b, holding up a ticket that reads LU. The caption reads: I queued once for this matrix. Every new b gets through in two quick steps.](LA%20-%2002B%20-%20Comic.png)
+
+<!-- Alternative picture: LA - 02B - Comic.svg, the stick-figure version of the same metaphor. -->
 
 The lesson has two cycles: **elimination records itself, `A = LU`**, done by hand with
 elementary matrices, then **`lu`, row exchanges and floating point**, where Leonardo computes the
@@ -408,7 +412,7 @@ computations are done with Leonardo where the book uses Sage; the elimination of
 matrix is this course's own; the small pivot is `10⁻²⁰` against 64-bit floating point, where
 the book has `10⁻⁴` against a three-digit computer; and the prose is this course's own. No
 passage of the book is reproduced. The warm-up, the explain-why exercises and the mixed practice
-are the course's own. The stick-figure picture is the course's own, set in Comic Neue (SIL Open
-Font License 1.1).
+are the course's own. The picture was made with an image generator from the course's own
+prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against the next Leonardo release.*
