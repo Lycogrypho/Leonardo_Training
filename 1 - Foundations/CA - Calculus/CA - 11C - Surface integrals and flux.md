@@ -34,11 +34,12 @@ iterated integral over the parameters.
 [`cross` and `norm`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms)
 on the tangent vectors,
 [`derive`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#differentiation) applied to a
-column, [`consolidate`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#assignment) to
+column and to check an antiderivative, [`consolidate`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#assignment) to
 store a computed normal,
 [`grad`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-calculus) for the normal
-to a level surface, and the iterated
-[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration).
+to a level surface, and
+[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration) for an
+inner antiderivative and for the last single integral.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
@@ -76,8 +77,8 @@ every integral along it became an ordinary integral in the parameter. This lesso
 for surfaces, one dimension up. A surface is a rectangle of parameters `(u, v)` bent into space;
 its two tangent vectors span a small parallelogram, and their cross product gives at once the
 normal direction and the area of that parallelogram. With it, an area, a mass on a curved sheet
-or the flow of a fluid through a membrane becomes a double integral in `u` and `v`, which
-Leonardo computes. The flux is the idea that the integral theorems of [CA 11D](../11d/) are about.
+or the flow of a fluid through a membrane becomes a double integral in `u` and `v`: you do the
+inner integral by hand, and Leonardo checks it and does the outer one. The flux is the idea that the integral theorems of [CA 11D](../11d/) are about.
 
 Think of a fishing net held in a river. How much water passes through it depends on how you hold
 it: face-on to the current, the whole stream goes through; turned edge-on, nothing does. Only the
@@ -215,8 +216,15 @@ subsections 3.3.1 to 3.3.4. Study them before going on.
   `dS = a² sin φ dθ dφ`.
 - To evaluate `ρ(x, y, z)` on the surface, bind `x`, `y` and `z` to the parametrisation with `:=`
   ([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)), and unset them afterwards.
-- `|T_u × T_v|` is a square root, which Leonardo leaves unsimplified, so its integrals are
-  numeric. The exact value comes from simplifying the length by hand.
+- The method: simplify `|T_u × T_v|` by hand (Leonardo leaves the square root as it is), do the
+  inner integral by hand and check its antiderivative with `derive(F, u) == integrand` (Leonardo
+  echoes the two sides, and you read that they agree), or get it from `integral(integrand, u)`;
+  then one `integral(g, v, a, b)` does the last single
+  integral, with constant factors such as `2π` outside it. A nested `integral` answers some of
+  these integrals, often as a decimal, and leaves others unevaluated.
+- On a rectangle of parameters the order is free: integrate first in the variable that leaves
+  the simplest last integral. An integrand that does not depend on `v` integrates over
+  `0 ≤ v ≤ 2π` to `2π` times itself.
 - The usual trap: forgetting the factor `|T_u × T_v|`. The parameters are not lengths on the
   surface.
 
@@ -231,11 +239,11 @@ lesson.show("S := [[a*sin(p)*cos(q)], [a*sin(p)*sin(q)], [a*cos(p)]]",
 
 The entries simplify, by hand, to `a² sin φ (sin φ cos θ, sin φ sin θ, cos φ)`: `a sin φ` times
 the point itself. Its length is `a² sin φ`, the `dS` above. *Predict* the area for `a = 2`.
-Leonardo integrates the unsimplified length numerically:
+The length does not depend on `θ`, so the inner integral over `θ` is `2π a² sin φ`, and one
+integral over `φ` is left:
 
 ```scala mdoc:passthrough
-lesson.show("a := 2", "integral(integral(norm(nS), p, 0, pi/2), q, 0, 2*pi)", "8*pi",
-            "unset a")
+lesson.show("a := 2", "2*pi*a^2*integral(sin(p), p, 0, pi/2)", "unset a")
 ```
 
 The area is `8π`, which is `2πa²` at `a = 2`, as in CLP: `∫₀^{2π} ∫₀^{π/2} a² sin φ dφ dθ`
@@ -243,17 +251,22 @@ is `2π · a² · 1`.
 
 CLP-4, Example 3.3.9 integrates `x²y²z²` over the cone `x² + y² = z²`, `0 ≤ z ≤ 1`. That is the
 cone of the first cycle, with `u` running from 0 to 1, and its normal `nK` is already defined.
-The three bindings put the integrand on the cone, and the last line is CLP's exact answer
-`π√2/32`:
+The three bindings put the integrand on the cone. By hand,
+`|nK| = √(u² cos²v + u² sin²v + u²) = √2 u`, so the integrand times `|nK|` is
+`√2 u⁷ cos²v sin²v`: a function of `u` times a function of `v`, and the double integral is `√2`
+times two single integrals.
 
 ```scala mdoc:passthrough
-lesson.show("x := u*cos(v)", "y := u*sin(v)", "z := u",
-            "integral(integral(x^2*y^2*z^2*norm(nK), u, 0, 1), v, 0, 2*pi)",
-            "unset x", "unset y", "unset z", "pi*2^(1/2)/32")
+lesson.show("x := u*cos(v)", "y := u*sin(v)", "z := u", "expand x^2*y^2*z^2",
+            "unset x", "unset y", "unset z",
+            "integral(u^7, u, 0, 1)", "integral(cos(v)^2*sin(v)^2, v, 0, 2*pi)",
+            "2^(1/2)/8*integral(cos(v)^2*sin(v)^2, v, 0, 2*pi) == pi*2^(1/2)/32")
 ```
 
-By hand, `|nK| = √(u² cos²v + u² sin²v + u²) = √2 u`, and the integral is
-`√2 ∫₀^{2π} cos²v sin²v dv ∫₀¹ u⁷ du = √2 · π/4 · 1/8`.
+The `v` integral comes back as the decimal `0.7854`, with a note. It is `π/4`:
+`cos²v sin²v = sin²2v/4 = (1 - cos 4v)/8`, and `cos 4v` integrates to 0 over a full turn. So the
+integral is `√2 · 1/8 · π/4 = π√2/32`, CLP's exact answer; the last line compares the two within
+the tolerance of `==` ([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)).
 
 **Your turn.**
 
@@ -274,21 +287,31 @@ lesson.prepare("P2 := [[2*u*cos(v)], [2*u*sin(v)], [4*u^2*cos(v)^2 + 8*u^2*sin(v
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** The area is `5√2π`. On the cone, `dS = √2 u du dv` (the worked example), and
-`√2 ∫₀^{2π} ∫₂³ u du dv = √2 · 2π · 5/2`. The first line below is Leonardo's integral, the second
-the exact value:
+**1.** The area is `5√2π`. On the cone, `dS = √2 u du dv` (the worked example). It does not
+depend on `v`, so the inner integral over `v` is `2π √2 u`, and
+`2π √2 ∫₂³ u du = 2π · √2 · 5/2`. The first line below is Leonardo's last integral, the second the
+exact value:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(norm(nK), u, 2, 3), v, 0, 2*pi)", "5*2^(1/2)*pi")
+lesson.show("2*pi*integral(2^(1/2)*u, u, 2, 3)", "5*2^(1/2)*pi")
 ```
 
-**2.** The area is about `53.585`, as APEX's `53.59`. The length of the normal is a square root
-of a sum of fourth powers of sines and cosines, with no closed-form antiderivative in sight, so
-this is a job for the numeric integral:
+**2.** The area is about `53.585`, as APEX's `53.59`. By hand, through the graph `z = x² + 2y²`:
+`f_x = 2x = 4u cos v`, `f_y = 4y = 8u sin v`, and `dx dy = 4u du dv` (polar coordinates of radius
+`2u`), so `|T_u × T_v| = 4u √(1 + c u²)` with `c = 16 cos²v + 64 sin²v = 16 + 48 sin²v`. The
+length is checked at the point `(u, v) = (1/2, 1)`, and Leonardo gives the antiderivative in `u`:
 
 ```scala mdoc:passthrough
 lesson.show("nP2 := consolidate(cross(derive(P2, u), derive(P2, v)))",
-            "integral(integral(norm(nP2), u, 0, 1), v, 0, 2*pi)")
+            "u := 1/2", "v := 1", "norm(nP2) == 2*(1 + 4*cos(1)^2 + 16*sin(1)^2)^(1/2)",
+            "unset u", "unset v", "integral(4*u*(1 + c*u^2)^(1/2), u)")
+```
+
+Between `u = 0` and `u = 1` that is `4((1 + c)^(3/2) - 1)/(3c)`. Its integral over `v` has no
+closed-form antiderivative in sight, so this is a job for the numeric integral:
+
+```scala mdoc:passthrough
+lesson.show("integral(4*((17 + 48*sin(v)^2)^(3/2) - 1)/(3*(16 + 48*sin(v)^2)), v, 0, 2*pi)")
 ```
 
 **3.** A surface is never smaller than its shadow. Each patch of the graph sits above a patch
@@ -339,23 +362,35 @@ as wanted. The bindings put `F` on the side; `expand` shows the integrand:
 
 ```scala mdoc:passthrough
 lesson.show("x := 3*cos(t)", "y := 3*sin(t)", "z := h", "expand dot(F, nC)",
-            "integral(integral(dot(F, nC), t, 0, 2*pi), h, 0, 5)",
-            "unset x", "unset y", "unset z", "90*pi")
+            "unset x", "unset y", "unset z")
 ```
 
-By hand: `9 cos²t + 9 sin²t` is 9, and the other two terms integrate to 0 over a full turn, so
-the side contributes `9 · 2π · 5 = 90π`, as in CLP. On the top, `z = 5` and `n̂ = k`, so
-`F · n̂ = x + 5`; in polar coordinates over the disc of radius 3 ([CA 10A](../10a/)):
+By hand: `9 cos²t + 9 sin²t` is 9, so the integrand is `9 + 9 sin t cos t + 3h sin t`. Its
+antiderivative in `t` is `9t + (9/2) sin²t - 3h cos t`; between 0 and 2π the last two terms come
+back to where they started, so the inner integral is `18π` at every height. `derive` checks the
+antiderivative (the two sides it echoes agree term by term), and the integral over the height
+does the rest:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral((r*cos(t) + 5)*r, r, 0, 3), t, 0, 2*pi)", "45*pi")
+lesson.show("derive(9*t + 9/2*sin(t)^2 - 3*h*cos(t), t) == 9 + 9*sin(t)*cos(t) + 3*h*sin(t)",
+            "18*pi*integral(1, h, 0, 5)")
 ```
 
-On the bottom, `z = 0` and `n̂ = -k`, so `F · n̂ = -x`, which integrates to 0 over the disc by
-symmetry:
+The side contributes `90π`, as in CLP. On the top, `z = 5` and `n̂ = k`, so `F · n̂ = x + 5`;
+in polar coordinates over the disc of radius 3 ([CA 10A](../10a/)) the integrand is
+`(r cos t + 5) r`. Take `t` first: the antiderivative `r² sin t + 5rt` gives `10πr` between 0
+and 2π, and one integral in `r` is left:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(-r*cos(t)*r, r, 0, 3), t, 0, 2*pi)")
+lesson.show("derive(r^2*sin(t) + 5*r*t, t) == (r*cos(t) + 5)*r", "10*pi*integral(r, r, 0, 3)")
+```
+
+That is `45π`. On the bottom, `z = 0` and `n̂ = -k`, so `F · n̂ = -x`, which integrates to 0
+over the disc by symmetry. In the same order, the antiderivative of `-r² cos t` in `t` is
+`-r² sin t`, which is 0 at both ends, so the inner integral is already 0 for every `r`:
+
+```scala mdoc:passthrough
+lesson.show("derive(-r^2*sin(t), t) == -r*cos(t)*r")
 ```
 
 The outward flux is `90π + 45π + 0 = 135π`.
@@ -395,13 +430,19 @@ lesson.show("integral(integral(2, y, 0, 2 - x), x, 0, 2)")
 
 ```scala mdoc:passthrough
 lesson.show("nE := consolidate(cross(derive(E, p), derive(E, q)))",
-            "x := 2*cos(q)*sin(p)", "y := 3*sin(q)*sin(p)", "z := cos(p)",
-            "integral(integral(dot(Fe, nE), p, 0, pi/2), q, 0, 2*pi)",
-            "unset x", "unset y", "unset z", "4*pi")
+            "x := 2*cos(q)*sin(p)", "y := 3*sin(q)*sin(p)", "z := cos(p)", "expand dot(Fe, nE)",
+            "unset x", "unset y", "unset z")
 ```
 
-CLP keeps only the term `6 sin φ cos²φ`: the others integrate to 0 over a full turn in `θ`, and
-`12π ∫₀^{π/2} sin φ cos²φ dφ = 4π`.
+Take `θ` first. The antiderivatives of `cos⁵θ` and `sin³θ`, which Leonardo gives below, are
+made of `sin θ` and `cos θ` alone, so they are the same at 0 and 2π and those terms contribute
+nothing. The last two terms add up to `6 sin φ cos²φ`, which does not depend on `θ`, so the
+inner integral is `12π sin φ cos²φ`, the one term CLP keeps:
+
+```scala mdoc:passthrough
+lesson.show("integral(cos(q)^5, q)", "integral(sin(q)^3, q)",
+            "12*pi*integral(sin(p)*cos(p)^2, p, 0, pi/2)")
+```
 
 **3.** Through the disc, `(0, 0, 1) · k = 1`, so the flux is the disc's area, `π`. Through the
 dome, the normal `T_u × T_v` has third entry `u`, so the integrand is `u` and the flux is `π`
@@ -437,13 +478,15 @@ lesson.show("U := [[sin(p)*cos(q)], [sin(p)*sin(q)], [cos(p)]]",
 `T_φ × T_θ` points outward and
 `T_θ × T_φ` inward. The outward flux of the position field
 `(x, y, z)` through the unit sphere is its area, `4π`, because on the sphere the field is the
-unit outward normal itself. With the other order the same computation gives `-4π`:
+unit outward normal itself. With the other order the same computation gives `-4π`. `simplify`
+reduces the two integrands to `sin³φ + cos²φ sin φ` and its opposite, that is `sin φ` and
+`-sin φ`, the same at every `θ`, so the inner integral over `θ` is `2π` times each:
 
 ```scala mdoc:passthrough
 lesson.show("x := sin(p)*cos(q)", "y := sin(p)*sin(q)", "z := cos(p)",
-            "integral(integral(dot([[x], [y], [z]], nOut), p, 0, pi), q, 0, 2*pi)",
-            "integral(integral(dot([[x], [y], [z]], nIn), p, 0, pi), q, 0, 2*pi)",
-            "unset x", "unset y", "unset z", "4*pi")
+            "simplify dot([[x], [y], [z]], nOut)", "simplify dot([[x], [y], [z]], nIn)",
+            "unset x", "unset y", "unset z",
+            "2*pi*integral(sin(p), p, 0, pi)", "2*pi*integral(-sin(p), p, 0, pi)")
 ```
 
 A surface integral `∬ ρ dS` uses `|T_u × T_v|` and never notices the order; a flux does. Before
@@ -493,13 +536,17 @@ numbers are small.
 <summary>Solutions</summary>
 
 **1.** The mass is `31/√6`, about `12.656`. The normal is `(4 - 4u, 2 - 2u, 2 - 2u)`, of length
-`2√6 (1 - u)`. In exact mode the last line comes back as the surd `31√6/6`, the same number:
+`2√6 (1 - u)`, which does not depend on `v`. The parameters run over a square, so take `v`
+first: Leonardo gives the antiderivative of the density in `v`, which between 0 and 1 is
+`u² - 6u + 7`, and one integral in `u` is left. In exact mode it comes back as the surd `31√6/6`, which is `31/√6`, as the
+last line shows:
 
 ```scala mdoc:passthrough
 lesson.show("T := [[u], [v*(2 - 2*u)], [3 - 2*u - v*(2 - 2*u)]]",
             "nT := consolidate(cross(derive(T, u), derive(T, v)))", "expand nT",
             "x := u", "y := v*(2 - 2*u)", "z := 3 - 2*u - v*(2 - 2*u)",
-            "integral(integral((x^2 + 5*y + z)*norm(nT), u, 0, 1), v, 0, 1)", "31/6^(1/2)")
+            "integral(x^2 + 5*y + z, v)",
+            "integral(2*6^(1/2)*(1 - u)*(u^2 - 6*u + 7), u, 0, 1)", "31/6^(1/2)")
 ```
 
 **2.** The flux is `5/3`. The bindings of exercise 1 still hold, so `F` is already on the
@@ -512,12 +559,15 @@ lesson.show("integral(integral(dot([[1], [x], [-y]], nT), u, 0, 1), v, 0, 1)",
 
 **3.** The area is `8π²`, about `78.957`. With `a` the angle around the small circle and `b` the
 angle around the axis, the torus is `((2 + cos a) cos b, (2 + cos a) sin b, sin a)`, and
-`|T_a × T_b| = 2 + cos a`, so the area is `2π · 2π · 2`:
+`|T_a × T_b| = 2 + cos a`, which does not depend on `b`, so the area is
+`2π ∫₀^{2π} (2 + cos a) da`. The antiderivative is `2a + sin a`, so the integral is `4π` and the
+area `2π · 4π`. Leonardo prints that definite integral as the decimal `12.56637`, without a note;
+it is `4π`:
 
 ```scala mdoc:passthrough
 lesson.show("Tor := [[(2 + cos(a))*cos(b)], [(2 + cos(a))*sin(b)], [sin(a)]]",
             "nTor := consolidate(cross(derive(Tor, a), derive(Tor, b)))",
-            "integral(integral(norm(nTor), a, 0, 2*pi), b, 0, 2*pi)", "8*pi^2")
+            "integral(2 + cos(a), a)", "integral(2 + cos(a), a, 0, 2*pi)")
 ```
 
 **4.** The flux is `0` and the work is `2π`. On the cylinder the outward normal is
@@ -562,4 +612,4 @@ computations are done with Leonardo, and the prose is this course's own; no pass
 book is reproduced. The warm-up, the remaining exercises and the solutions are the course's own.
 The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

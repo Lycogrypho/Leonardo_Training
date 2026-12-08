@@ -420,4 +420,4 @@ exercise 3 of the second cycle, "Where the habit fails" and mixed practice 3 are
 The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1). This lesson is
 shared under CC BY-NC-SA 4.0.
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

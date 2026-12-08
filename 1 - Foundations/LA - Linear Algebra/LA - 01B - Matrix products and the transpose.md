@@ -420,4 +420,4 @@ warm-up, the mixed practice and its matrices are the course's own. The picture w
 image generator from the course's own prompt; its stick-figure alternative is set in Comic Neue
 (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

@@ -374,4 +374,4 @@ The warm-up, the vectors `a` and `b` of the cross-product example, and mixed pra
 the course's own. The picture was made with an image generator from the course's own prompt; its
 stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

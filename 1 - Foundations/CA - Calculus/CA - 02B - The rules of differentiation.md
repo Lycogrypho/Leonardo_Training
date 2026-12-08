@@ -473,4 +473,4 @@ asked through the sign of the derivative; and the prose is this course's own. No
 book is reproduced. The warm-up, the exercise on `log`, and mixed practice 5 are the course's
 own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

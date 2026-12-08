@@ -16,7 +16,7 @@ ThisBuild / scalaVersion := "3.3.8"
  *  Raise it only after a full render against the new release reads clean, and change every
  *  page's "Checked against" line in the same commit: the line states this number.
  */
-val LeonardoPin = "3.8.3"
+val LeonardoPin = "3.9.0"
 
 /** The version this run renders against: the pin, unless a PREVIEW asks for another.
  *

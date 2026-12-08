@@ -384,4 +384,4 @@ the book. The warm-up, exercise 3 of the first cycle, exercise 1 of the second a
 1 to 3 are the course's own. The picture was made with an image generator from the course's own
 prompt; its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

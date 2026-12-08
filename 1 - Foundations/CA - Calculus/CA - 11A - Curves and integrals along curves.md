@@ -414,4 +414,4 @@ book is reproduced. The warm-up, the first cycle's "explain why" exercise and mi
 and 2 are the course's own. This lesson is shared under the same licence, CC BY-NC-SA 4.0. The
 picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

@@ -438,4 +438,4 @@ mixed practice exercises 3 to 5 are the course's own. The lesson is shared under
 licence, CC BY-NC-SA 4.0. The stick-figure picture is the course's own, set in Comic Neue (SIL
 Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

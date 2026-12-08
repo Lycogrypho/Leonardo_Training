@@ -75,7 +75,8 @@ region from its boundary, or the other way round: the flux out of a closed surfa
 divergence added up inside (the divergence theorem), and the work around a closed curve equals
 the flux of the curl through any surface the curve bounds (Stokes' theorem, and Green's theorem
 in the plane). Each side is an integral from [CA 10A](../10a/) to [CA 11C](../11c/), and Leonardo
-computes both. Fluid flow, electromagnetism and heat conduction are written in this language.
+computes or checks both. Fluid flow, electromagnetism and heat conduction are written in this
+language.
 
 Think of a field of sprinklers behind a fence. An inspector walks along the fence and measures
 all the water that leaves across it; the farmer, inside, adds up what each sprinkler gives. They
@@ -253,15 +254,20 @@ lesson.show("K := [[z*cos(t)], [z*sin(t)], [z]]", "nK := cross(derive(K, z), der
 ```
 
 At `(1, 0, 1)`, `(-1, 0, 1)` points up and toward the axis, into `V`. The outward normal is
-`-nK`:
+`-nK`. Leonardo leaves a nested `integral` like this one unevaluated, so the inner integral, over
+`t`, goes by hand, as in CLP: Leonardo expands the integrand, gives the antiderivative of its
+polynomial part, and does the last integral:
 
 ```scala mdoc:passthrough
-lesson.show("x := z*cos(t)", "y := z*sin(t)", "integral(integral(dot(G, -nK), t, 0, 2*pi), z, 1, 2)",
-            "unset x", "unset y", "14*pi")
+lesson.show("x := z*cos(t)", "y := z*sin(t)", "expand dot(G, -nK)",
+            "integral(2*z^2*cos(t)^2 + 4*z^2*sin(t)^2, t)", "pi*integral(6*z^2, z, 1, 2)",
+            "unset x", "unset y")
 ```
 
-Both sides give `14π`. The direct route had to integrate `e^{cos(z cos t)} z sin t`, which has no
-elementary antiderivative and vanishes only by symmetry; the theorem never met it.
+The term `z sin t e^{cos(z cos t)}` has no elementary antiderivative, but `t → 2π - t` changes its
+sign, so it integrates to 0 over a full turn. In the antiderivative of the rest the `sin t cos t`
+terms vanish at both ends, and `t = 2π` leaves `2z²π + 4z²π = 6πz²`. Both sides give `14π`; the
+theorem never met the exponential term, which the direct route removed only by symmetry.
 
 **Your turn.**
 
@@ -294,16 +300,18 @@ that of `π/2`.
 lesson.show("integral(integral(integral(r, z, 0, 1 - r^2), r, 0, 1), t, 0, 2*pi)")
 ```
 
-**2.** The flux is `8/3`, from one triple integral instead of six faces. `consolidate` stores
-the divergence, so that the integral, which binds `x`, `y` and `z` to numbers, substitutes into
-it:
+**2.** The flux is `8/3`, from one triple integral instead of six faces. The divergence is
+`2xy + 2z + 3x²z²`, with antiderivative `x²y + 2zx + x³z²` in `x`; from `x = -1` to `1` that
+gives `(y + 2z + z²) - (y - 2z - z²) = 4z + 2z²`. It does not depend on `y`, so `-1 ≤ y ≤ 1`
+doubles it, to `8z + 4z²`. `consolidate` stores the computed divergence, the second line checks
+the antiderivative, and the third does the last integral:
 
 ```scala mdoc:passthrough
 lesson.show("dH := consolidate(div(H, x, y, z))",
-            "integral(integral(integral(dH, x, -1, 1), y, -1, 1), z, -1, 1)")
+            "expand derive(x^2*y + 2*z*x + x^3*z^2, x) - dH", "integral(8*z + 4*z^2, z, -1, 1)")
 ```
 
-By hand: `2xy` and `2z` are odd, so they integrate to 0 over the cube, and
+Or by symmetry: `2xy` and `2z` are odd, so they integrate to 0 over the cube, and
 `∭ 3x²z² dV = 3 · 2/3 · 2 · 2/3 = 8/3`.
 
 **3.** The term `e^{cos y}` sits in the third component, which the divergence differentiates
@@ -456,18 +464,19 @@ lesson.show("Ps := [[x/(x^2 + y^2 + z^2)^(3/2)], [y/(x^2 + y^2 + z^2)^(3/2)], [z
 ```
 
 It is 0 there, and at every point except the origin. *Predict* the outward flux through the unit
-sphere, then compute it with the sphere's outward normal from [CA 11C](../11c/):
+sphere, then compute it with the sphere's outward normal from [CA 11C](../11c/). On the unit
+sphere `|r| = 1`, so `F` is the point `Sp` itself, the unit outward normal, and
+`F · nSp = Sp · nSp`:
 
 ```scala mdoc:passthrough
 lesson.show("Sp := [[sin(p)*cos(q)], [sin(p)*sin(q)], [cos(p)]]",
             "nSp := consolidate(cross(derive(Sp, p), derive(Sp, q)))",
-            "x := sin(p)*cos(q)", "y := sin(p)*sin(q)", "z := cos(p)",
-            "integral(integral(dot(Ps, nSp), p, 0, pi), q, 0, 2*pi)",
-            "unset x", "unset y", "unset z", "4*pi")
+            "simplify dot(Sp, nSp)", "2*pi*integral(sin(p), p, 0, pi)")
 ```
 
-The flux is `4π`, not 0. On the unit sphere `F` is the unit outward normal itself, so the flux is
-the sphere's area. The divergence theorem does not apply: `F` is undefined at the origin, inside
+`sin³p + cos²p sin p` is `sin p`. It does not depend on `q`, so the integral over `0 ≤ q ≤ 2π`
+multiplies it by `2π`, and the last line does the integral over `p`. The flux is `4π`, not 0: the
+sphere's area. The divergence theorem does not apply: `F` is undefined at the origin, inside
 `V`, and the theorem needs it smooth at every point. The `4π` is the spring at the origin, and
 every closed surface around the origin lets out the same `4π` (APEX, Example 15.7.6, finds it
 through a cube). In the plane, Green's theorem fails the same way for `(-y, x)/(x² + y²)` around
@@ -589,4 +598,4 @@ computations are done with Leonardo, and the prose is this course's own; no pass
 book is reproduced. The warm-up, the remaining exercises and the solutions are the course's own.
 The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

@@ -421,4 +421,4 @@ book is reproduced. The warm-up, the comparison of the arctangent series at `1/â
 and "Where the habit fails" are the course's own. The picture is the course's own, set in Comic
 Neue (SIL Open Font License 1.1). This lesson is shared under CC BY-NC-SA 4.0.
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

@@ -439,4 +439,4 @@ the course's own. The two pictures were made with an image generator from the co
 prompts; the stick-figure alternative of the first is set in Comic Neue (SIL Open Font License
 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

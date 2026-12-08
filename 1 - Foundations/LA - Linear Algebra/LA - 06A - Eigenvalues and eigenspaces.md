@@ -419,4 +419,4 @@ mixed practice 1 and 3 are the course's own. The two pictures were made with an 
 from the course's own prompts; the stick-figure alternative of the first is set in Comic Neue
 (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

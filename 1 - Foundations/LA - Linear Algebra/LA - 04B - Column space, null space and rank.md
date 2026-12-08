@@ -405,4 +405,4 @@ as in [LA 04A](../04a/). The warm-up, exercise 3 of the second cycle and mixed p
 are the course's own. The picture was made with an image generator from the course's own prompt;
 its stick-figure alternative is set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

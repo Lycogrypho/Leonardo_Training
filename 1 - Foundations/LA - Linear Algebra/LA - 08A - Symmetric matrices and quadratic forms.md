@@ -425,4 +425,4 @@ prose is this course's own. No passage of the book is reproduced. The warm-up an
 prompts; the stick-figure alternative of the first is set in Comic Neue (SIL Open Font License
 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

@@ -433,4 +433,4 @@ the book is reproduced. The warm-up and mixed practice exercises 3 and 4 are the
 The picture was made with an image generator from the course's own prompt; its stick-figure
 alternative is set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

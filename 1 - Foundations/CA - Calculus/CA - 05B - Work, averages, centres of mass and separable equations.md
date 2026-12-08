@@ -509,4 +509,4 @@ Example 2.1.4 and the parameter sweep of Example 2.2.11 are added, and the prose
 own; no passage of either book is reproduced. The warm-up, mixed-practice exercise 3 and the
 solutions are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

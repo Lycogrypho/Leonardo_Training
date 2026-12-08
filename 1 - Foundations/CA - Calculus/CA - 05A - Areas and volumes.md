@@ -422,4 +422,4 @@ Example 7.2.14 and exercise 13 of section 7.1 come from Hartman et al., *APEX Ca
 passage of either book is reproduced. The warm-up, the remaining exercises and the solutions are
 the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

@@ -416,4 +416,4 @@ passage of either book is reproduced. The warm-up, exercise 1 of the first cycle
 practice 1, 2 and 5 are the course's own. The comic is the course's own, set in Comic Neue
 (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

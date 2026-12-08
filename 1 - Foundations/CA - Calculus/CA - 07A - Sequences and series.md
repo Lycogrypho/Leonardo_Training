@@ -408,4 +408,4 @@ long partial sums; and the prose is this course's own. No passage of either book
 The warm-up, the first mixed-practice exercise and the walk metaphor are the course's own. The
 picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

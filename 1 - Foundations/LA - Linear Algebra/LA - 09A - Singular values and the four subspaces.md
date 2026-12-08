@@ -382,4 +382,4 @@ book is reproduced. The warm-up and mixed practice 2 and 4 are the course's own.
 were made with an image generator from the course's own prompts; the stick-figure alternative of
 the first is set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against the next Leonardo release.*
+*Checked against Leonardo 3.9.0.*

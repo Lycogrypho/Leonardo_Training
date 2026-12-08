@@ -415,4 +415,4 @@ course's own. No passage of either book is reproduced. As an adaptation of CLP, 
 shared under the same licence, CC BY-NC-SA 4.0. The warm-up and the example `∫₀¹ √x dx` are the
 course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

@@ -35,11 +35,13 @@ area of a surface.
 - **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
   fifteen for the warm-up, the recall and the mixed practice.
 
-**You will use:** the definite
-[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration)
-nested inside itself, with inner limits that depend on the outer variable;
-[`abs`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions) under a
-square root at the edge of a disc; and
+**You will use:** the indefinite
+[`integral(f, y)`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#indefinite-integration)
+for an inner antiderivative, the outer variable kept as a parameter; the definite
+[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration) for the
+last single integral, and nested inside itself where it answers;
+[`abs`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions) for an
+inner integral that leaves `|x|`; and
 [`derive`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#differentiation) from CA 09A,
 here for the area factor of a surface.
 
@@ -89,7 +91,7 @@ to its distance `r`: that factor is the `r` in `r dr dθ`.
 
 The lesson has three cycles: **iterated integrals and the order of integration**, **polar
 coordinates**, and **averages, centres of mass and surface area**. A last section shows where
-Leonardo declines a double integral: at the edge of a disc.
+the inner integral resists: at the edge of a disc.
 
 ## Iterated integrals and the order of integration
 
@@ -105,10 +107,13 @@ subsections 3.1.1 to 3.1.4. Study them before going on.
 - For a continuous `f` both orders give the same number (Fubini, CLP-3, Theorem 3.1.20).
   Choosing the order means choosing the easier inner integral, or the simpler description of
   the region.
-- In Leonardo the two integrals nest: `integral(integral(f, y, B, T), x, a, b)`. The inner limits
-  may contain the outer variable; the outer limits are numbers.
-- When Leonardo finds the antiderivatives, one integral at a time, the answer is exact in exact
-  mode; otherwise it is a decimal, with a note that says so.
+- In Leonardo, work as the book does: the inner integral by hand, its antiderivative given by
+  `integral(f, y)` (or checked with `derive`), the limits `B(x)` and `T(x)` put in by hand, and
+  the last single integral by `integral(g, x, a, b)`. The nested form
+  `integral(integral(f, y, B, T), x, a, b)` answers some iterated integrals and leaves others
+  unevaluated.
+- The last integral comes out exact or as a decimal. Compare a decimal with the value of your
+  own antiderivative at the limits.
 - The usual trap: the limits of the inner integral may depend on the outer variable, never the
   other way round.
 
@@ -131,9 +136,9 @@ lesson.show("integral(integral(y, y, 0, 1 - x), x, 0, 1)",
             "integral(integral(y, x, 0, 1 - y), y, 0, 1)")
 ```
 
-Both orders give `1/6`, exactly, because Leonardo goes the book's way, one antiderivative at a
-time. The inner antiderivative is `y²/2`, which from `0` to `1 - x` gives `(1 - x)²/2`; the outer
-one is `G = -(1 - x)³/6`, and `G(1) - G(0) = 0 - (-1/6) = 1/6`:
+Both orders give `1/6`, exactly. The book's way, one antiderivative at a time, is the method of
+this lesson, and Leonardo checks each step. The inner antiderivative is `y²/2`, which from `0`
+to `1 - x` gives `(1 - x)²/2`; the outer one is `G = -(1 - x)³/6`, and `G(1) - G(0) = 0 - (-1/6) = 1/6`:
 
 ```scala mdoc:passthrough
 lesson.show("integral(y, y)", "integral((1 - x)^2/2, x)", "integral((1 - x)^2/2, x, 0, 1)")
@@ -196,14 +201,15 @@ lesson.show("integral(integral(g, y, 0, 1 - x/2), x, 0, 2)",
 
 **3.** The value is `(1 - e⁻⁹)/2 ≈ 0.5`. As posed, the inner integral needs an antiderivative of
 `e^(-x²)`, and the only one is the error function. The region is the triangle
-`0 ≤ y ≤ x ≤ 3`, so in the other order `y` runs from 0 to `x`. The inner integral is then
-`x·e^(-x²)`, whose antiderivative `-e^(-x²)/2` is elementary. Leonardo integrates numerically, so
-it manages both orders; the order matters to the hand, not to the integrator:
+`0 ≤ y ≤ x ≤ 3`, so in the other order `y` runs from 0 to `x`. The integrand does not depend on
+`y`: its antiderivative in `y` is `e^(-x²)·y`, so the inner integral is `x·e^(-x²)`, whose
+antiderivative `-e^(-x²)/2` is elementary; from 0 to 3 it gives `(1 - e⁻⁹)/2`. Leonardo gives
+the same antiderivatives (the error function in decimals, with a note), and the nested integral
+in the reversed order agrees:
 
 ```scala mdoc:passthrough
-lesson.show("integral(exp(-x^2), x)", "integral(x*exp(-x^2), x)",
-            "integral(integral(k, x, y, 3), y, 0, 3)", "integral(integral(k, y, 0, x), x, 0, 3)",
-            "(1 - exp(-9))/2")
+lesson.show("integral(exp(-x^2), x)", "integral(k, y)", "integral(x*exp(-x^2), x)",
+            "integral(integral(k, y, 0, x), x, 0, 3)", "(1 - exp(-9))/2")
 ```
 
 </details>
@@ -245,29 +251,35 @@ its polar form:
 
 ```scala mdoc:passthrough
 lesson.show("w := y*(x^2 + y^2)^(1/2)", "integral(integral(w, y, 0, x), x, 0, 1)",
-            "x := r*cos(t)", "y := r*sin(t)", "w",
-            "integral(integral(w*r, r, 0, 1/cos(t)), t, 0, pi/4)", "unset x", "unset y",
-            "(2*2^(1/2) - 1)/12")
+            "x := r*cos(t)", "y := r*sin(t)", "w", "unset x", "unset y",
+            "integral(r^3*sin(t), r)", "integral(sin(t)/(4*cos(t)^4), t)",
+            "integral(sin(t)/(4*cos(t)^4), t, 0, pi/4)", "(2*2^(1/2) - 1)/12")
 ```
 
-Leonardo does not simplify `cos² + sin²` to 1, but a numeric integral does not need it: both
-forms give `0.15237`, the decimal of the book's `(2√2 - 1)/12`. In exact mode the last line keeps
-that value exact, rewritten as `√2/6 - 1/12`.
+Leonardo does not simplify `cos² + sin²` to 1. By hand the root is `r`, so `w·r` is
+`r³ sin θ`. Its antiderivative `r⁴ sin θ/4` at `r = 1/cos θ` is `sin θ/(4 cos⁴ θ)`, whose
+antiderivative Leonardo gives as `sec³ θ/12`; by hand, `(sec³(π/4) - sec³ 0)/12 = (2√2 - 1)/12`.
+The last integral prints `0.15237`, as the Cartesian form does, the decimal of the book's value;
+in exact mode the last line keeps that value exact, rewritten as `√2/6 - 1/12`.
 
 CLP-3, Example 3.2.14, finds the area inside the circle `r = 4 cos θ` and to the left of the line
 `x = 1`. They meet at `θ = ±π/3`. For the upper half, the line `r = 1/cos θ` bounds `r` up to
 `π/3`, and the circle bounds it from there to `π/2`. *Predict* the area of the rest of the disc,
-the cap to the right of the line, before you open the block.
+the cap to the right of the line, before you open the block. The inner antiderivative is
+`r²/2`, so the two inner integrals are `1/(2 cos² θ)` and `8 cos² θ`:
 
 ```scala mdoc:passthrough
-lesson.show("2*(integral(integral(r, r, 0, 1/cos(t)), t, 0, pi/3) + integral(integral(r, r, 0, 4*cos(t)), t, pi/3, pi/2))",
+lesson.show("integral(r, r)",
+            "2*(integral(1/(2*cos(t)^2), t, 0, pi/3) + integral(8*cos(t)^2, t, pi/3, pi/2))",
             "4*pi/3 - 3^(1/2)",
-            "4*pi - integral(integral(r, r, 1/cos(t), 4*cos(t)), t, -pi/3, pi/3)")
+            "4*pi - integral(8*cos(t)^2 - 1/(2*cos(t)^2), t, -pi/3, pi/3) == 4*pi/3 - 3^(1/2)")
 ```
 
-The area is `4π/3 - √3`. The last line checks it from the other side: the circle has radius 2,
-so the whole disc has area `4π`, and the cap to the right of the line is one region in polar
-coordinates, `r` from the line to the circle.
+The area is `4π/3 - √3 ≈ 2.45674`. By hand, the antiderivatives `tan θ/2` and
+`4θ + 2 sin 2θ` give `√3/2` and `2π/3 - √3`. The last line checks it from the other side: the
+circle has radius 2, so the whole disc has area `4π`, and the cap to the right of the line is one
+region in polar coordinates, `r` from the line to the circle, with inner integral
+`8 cos² θ - 1/(2 cos² θ)`.
 
 **Your turn.**
 
@@ -287,21 +299,26 @@ lesson.prepare("h := 4 - x - 2*y", "v := 4 - (x - 2)^2 - y^2")
 <summary>Solutions</summary>
 
 **1.** The integral is `4π`. The disc is symmetric about both axes, so `x` and `y` integrate to
-zero over it (CLP-3, Theorem 3.1.27), and the constant 4 gives four times the area `π`:
+zero over it (CLP-3, Theorem 3.1.27), and the constant 4 gives four times the area `π`. To check
+it, `h·r` is `4r - r² cos θ - 2r² sin θ` in polar coordinates; its antiderivative from 0 to 1
+gives `2 - cos θ/3 - 2 sin θ/3`, and that is the last integral:
 
 ```scala mdoc:passthrough
-lesson.show("x := r*cos(t)", "y := r*sin(t)", "integral(integral(h*r, r, 0, 1), t, 0, 2*pi)",
-            "unset x", "unset y", "4*pi")
+lesson.show("x := r*cos(t)", "y := r*sin(t)", "h*r", "unset x", "unset y",
+            "integral(4*r - r^2*cos(t) - 2*r^2*sin(t), r)",
+            "integral(2 - cos(t)/3 - 2*sin(t)/3, t, 0, 2*pi) == 4*pi")
 ```
 
 **2.** The integral is `11π/2`. Both circles pass through the origin and lie to the right of the
 `y` axis, so `θ` runs from `-π/2` to `π/2`, and `r` from the small circle to the large one. APEX
 lets `θ` run from 0 to `π` instead, where `r` is negative past `π/2`; the value is the same.
+Leonardo's antiderivative of `v·r` in `r` leaves the `r⁴` term as
+`(-cos(t)^2 - sin(t)^2)*r^4/4`, which is `-r⁴/4`, so the antiderivative is
+`4r³ cos θ/3 - r⁴/4`. From `2 cos θ` to `4 cos θ` it gives `(44/3) cos⁴ θ`:
 
 ```scala mdoc:passthrough
-lesson.show("x := r*cos(t)", "y := r*sin(t)",
-            "integral(integral(v*r, r, 2*cos(t), 4*cos(t)), t, -pi/2, pi/2)", "unset x", "unset y",
-            "11*pi/2")
+lesson.show("x := r*cos(t)", "y := r*sin(t)", "integral(v*r, r)", "unset x", "unset y",
+            "integral(44*cos(t)^4/3, t, -pi/2, pi/2) == 11*pi/2")
 ```
 
 **3.** It gives `2π`, twice the area of the unit disc, because the factor `r` is missing. Without
@@ -389,10 +406,10 @@ lesson.prepare("c := (x^2 + y^2)^(1/2)", "m := 2*x + 3*y")
 
 **1.** The moment is `4π`. The distance to the `x` axis is `|y|`, so the integrand is
 `y² = r² sin² θ`, times `r`. By hand, `∫₀² r³ dr = 4` and `∫₀^2π sin² θ dθ = π`. The book's
-formula is `πa⁴/4`:
+formula is `πa⁴/4`. Leonardo gives the inner antiderivative, which at `r = 2` is `4 sin² θ`:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral((r*sin(t))^2*r, r, 0, 2), t, 0, 2*pi)", "4*pi")
+lesson.show("integral((r*sin(t))^2*r, r)", "integral(4*sin(t)^2, t, 0, 2*pi) == 4*pi")
 ```
 
 **2.** The area is `√2·π`. Leonardo leaves the factor unsimplified, because it cancels no common
@@ -406,31 +423,41 @@ lesson.show("q := 1 + derive(c, x)^2 + derive(c, y)^2", "simplify q", "x := 3", 
 
 **3.** The integral of `2x + 3y` is `2x̄·A + 3ȳ·A`, by the definition of the centroid. The disc
 has centre `(1, 0)` and area `π`, so this is `2·1·π + 3·0·π = 2π`. In polar coordinates the
-circle is `r = 2 cos θ`, which checks it:
+circle is `r = 2 cos θ`, which checks it. There `m·r` is `2r² cos θ + 3r² sin θ`, whose
+antiderivative `(2 cos θ + 3 sin θ) r³/3` at `r = 2 cos θ` is `16 cos⁴ θ/3 + 8 sin θ cos³ θ`:
 
 ```scala mdoc:passthrough
-lesson.show("x := r*cos(t)", "y := r*sin(t)", "integral(integral(m*r, r, 0, 2*cos(t)), t, -pi/2, pi/2)",
-            "unset x", "unset y", "2*pi")
+lesson.show("x := r*cos(t)", "y := r*sin(t)", "m*r", "unset x", "unset y",
+            "integral(2*r^2*cos(t) + 3*r^2*sin(t), r)",
+            "integral(16*cos(t)^4/3 + 8*sin(t)*cos(t)^3, t, -pi/2, pi/2) == 2*pi")
 ```
 
 </details>
 
 ## Where the habit fails
 
-The habit: write the region as the book does, in whichever coordinates, and expect an answer.
-At the edge of a disc it fails. Take the hemisphere of the last cycle in Cartesian coordinates,
-`y` between `±√(1 - x²)`. *Predict* whether Leonardo answers.
+The habit: write the region as the book does, in whichever coordinates, and do the inner
+integral first. At the edge of a disc it fails. Take the hemisphere of the last cycle in
+Cartesian coordinates, `y` between `±√(1 - x²)`. *Predict* whether Leonardo finds the inner
+antiderivative.
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral((1 - x^2 - y^2)^(1/2), y, -((1 - x^2)^(1/2)), (1 - x^2)^(1/2)), x, -1, 0)",
-            "integral(integral(abs(1 - x^2 - y^2)^(1/2), y, -((1 - x^2)^(1/2)), (1 - x^2)^(1/2)), x, -1, 0)",
-            "pi/3")
+lesson.show("integral((1 - x^2 - y^2)^(1/2), y)", "integral((1 - y^2)^(1/2), y)",
+            "integral((1 - r^2)^(1/2)*r, r)")
 ```
 
-Both calls come back unevaluated, `abs(...)` under the root or not. On the circle `1 - x² - y²`
-is zero, the inner limits are square roots that vanish at `x = ±1`, and the height has a vertical
-tangent all along the edge. Polar coordinates, where the edge is simply `r = 1`, avoid the
-question: the average above came out at once.
+With `x` free, the inner antiderivative comes back unevaluated. On the slice `x = 0` Leonardo
+answers with arcsines: in Cartesian coordinates the inner integral needs a trigonometric
+substitution, and its limits are square roots that vanish at `x = ±1`. In polar coordinates the
+inner antiderivative is `-(1 - r²)^(3/2)/3`, and the edge is simply `r = 1`: the average above
+came out at once. By hand there is a shortcut: the slice at `x` is a half-disc of radius
+`√(1 - x²)`, so the inner integral is its area, `π(1 - x²)/2`, and one ordinary integral is left:
+
+```scala mdoc:passthrough
+lesson.show("pi/2*integral(1 - x^2, x, -1, 0)")
+```
+
+It is `π/2 · 2/3 = π/3`, the volume `V` of the last cycle.
 
 Square roots in the limits are not always a problem. CLP-3, Example 3.1.16, describes the region
 between `y = x²` and `y = x + 2`, the region of the warm-up, in both orders. In horizontal slices
@@ -453,7 +480,7 @@ Close this page and write down, without looking:
 1. how a double integral becomes an iterated one, and what decides the order;
 2. the area element in polar coordinates, and why it has an `r`;
 3. the formulas for an average, a centre of mass and the area of a surface `z = f(x, y)`;
-4. what Leonardo answers for an iterated integral, and when it declines.
+4. how Leonardo takes part in an iterated integral, and where the inner integral resists.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -466,9 +493,11 @@ Close this page and write down, without looking:
    origin are bigger.
 3. Average: `∬ f dA / ∬ dA`. Centre of mass: `x̄ = ∬ x ρ dA / ∬ ρ dA`, `ȳ` alike. Surface area:
    `∬ √(1 + f_x² + f_y²) dA`.
-4. An exact value when it finds every antiderivative, and otherwise a decimal with a note.
-   Where a square root vanishes on the boundary of the region, the call may come back
-   unevaluated: use polar coordinates.
+4. The inner integrals by hand, each antiderivative given by `integral(f, y)` or checked with
+   `derive`, and the last single integral by `integral`; a decimal is compared with the value of
+   your own antiderivative. The nested `integral` answers some iterated integrals and leaves
+   others unevaluated. Where a square root vanishes on the boundary of the region, the Cartesian
+   inner integral needs a trigonometric substitution: use polar coordinates.
 
 </details>
 
@@ -492,11 +521,14 @@ numbers are small.
 <summary>Solutions</summary>
 
 **1.** The volume is `2/9`. For each `x` between -1 and 1, `y` runs from 0 to `1 - x²`. The
-inner integral is `x²·(2/3)(1 - (x²)^(3/2))`, so `2x²/3 - 2|x|⁵/3`, and the outer one gives
-`4/9 - 2/9`:
+inner antiderivative is `-(2/3)x²(1 - y)^(3/2)`; from 0 to `1 - x²` it gives
+`x²·(2/3)(1 - (x²)^(3/2))`, so `2x²/3 - 2|x|⁵/3`, and the outer one gives `4/9 - 2/9`. With
+`abs` Leonardo prints a decimal and a note that points at `2/9`; the integrand is even, so it is
+also twice the integral from 0 to 1, where `|x| = x`, and that gives `2/9` exactly:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(x^2*(1 - y)^(1/2), y, 0, 1 - x^2), x, -1, 1)")
+lesson.show("integral(x^2*(1 - y)^(1/2), y)", "integral(2*x^2/3 - 2*abs(x)^5/3, x, -1, 1)",
+            "2*integral(2*x^2/3 - 2*x^5/3, x, 0, 1)")
 ```
 
 **2.** The integral is `(π/4)·ln 2`. In polar coordinates the integrand is `1/(r² + 1)`, times
@@ -508,10 +540,10 @@ lesson.show("integral(integral(r/(r^2 + 1), r, 0, 1), t, 0, pi/2)",
 ```
 
 **3.** The moment is `35π/16`. The squared distance to the axis is `x² + y² = r²`, so the
-integrand is `r² · r`:
+integrand is `r² · r`. Its antiderivative `r⁴/4` gives `(1 + cos θ)⁴/4` at the cardioid:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(r^3, r, 0, 1 + cos(t)), t, 0, 2*pi)", "35*pi/16")
+lesson.show("integral(r^3, r)", "integral((1 + cos(t))^4/4, t, 0, 2*pi) == 35*pi/16")
 ```
 
 **4.** The integral is `√π/2`: its square is `π/4`. The cut-off integral approaches `π/4`, and
@@ -557,4 +589,4 @@ book is reproduced. The warm-up, the exercise on the missing `r`, the check of E
 the complement, and the section on the edge of a disc are the course's own. The picture is the
 course's own, set in Comic Neue (SIL Open Font License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

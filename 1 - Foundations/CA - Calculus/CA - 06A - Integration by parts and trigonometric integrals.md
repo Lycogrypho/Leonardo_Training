@@ -427,4 +427,4 @@ book is reproduced. The warm-up, the exercise on `e^(2x)·sin(3x)` and mixed pra
 are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License
 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*

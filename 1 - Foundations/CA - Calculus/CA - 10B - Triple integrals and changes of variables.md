@@ -14,8 +14,8 @@ variables from its Jacobian determinant.
 
 **Before you start**
 
-- **Prerequisites:** [CA 10A](../10a/) (double integrals, polar coordinates, and Leonardo's
-  numeric answer at the edge of a disc), [CA 09A](../09a/) (partial derivatives) and
+- **Prerequisites:** [CA 10A](../10a/) (double integrals and polar coordinates),
+  [CA 09A](../09a/) (partial derivatives) and
   [LA 03B](../../la/03b/) (determinants).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-3 Multivariable Calculus*,
   [section 3.5, Triple integrals](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_3d_integrals.html);
@@ -38,9 +38,9 @@ variables from its Jacobian determinant.
 [`jacobian`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-calculus), the matrix
 of partial derivatives of a change of variables, and
 [`det`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#operations) from LA 03B for its
-determinant; the definite
-[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration)
-nested three deep; and
+determinant;
+[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#definite-integration),
+indefinite for the antiderivatives of the inner integrals and definite for the last one; and
 [`expand`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands) to tidy
 a determinant.
 
@@ -107,8 +107,10 @@ before going on.
 - There are six orders. In each, the outer limits are numbers, the middle limits may depend on
   the outer variable, and the inner limits on both.
 - `f = 1` gives the volume; a density gives the mass.
-- In Leonardo, three `integral` calls nest. The answer is exact when Leonardo finds every
-  antiderivative, and CA 10A's caution holds at a boundary that is a square root.
+- With Leonardo, work as the book does: the inner integrals by hand, each antiderivative given
+  by `integral(g, x)` or checked with `derive`, and the last single integral by
+  `integral(g, z, a, b)`. Some nested `integral` calls answer, as several below do; others come
+  back unevaluated.
 - The usual trap: when a boundary of the shadow changes partway, one order needs two pieces.
 
 **Worked example.** First switch on the two settings this course uses throughout: exact
@@ -124,36 +126,44 @@ lesson.show("exact on", "pretty on")
 
 CLP-3, Example 3.5.2, describes the solid bounded by the planes `x = 0`, `y = 0`, `z = 0`,
 `y = 4 - x` and the surface `z = 4 - x²` in two orders: `z` inside, then `y`, then `x`; and `y`
-inside, then `x`, then `z`. With `f = 1` both give its volume. *Predict* which of the two gives
-an exact value.
+inside, then `x`, then `z`. With `f = 1` both give its volume. *Predict* which of the two is
+less work by hand. The first order is one of the nested calls Leonardo answers:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(integral(1, z, 0, 4 - x^2), y, 0, 4 - x), x, 0, 2)",
-            "integral(integral(integral(1, y, 0, 4 - x), x, 0, (4 - z)^(1/2)), z, 0, 4)")
+lesson.show("integral(integral(integral(1, z, 0, 4 - x^2), y, 0, 4 - x), x, 0, 2)")
 ```
 
-The first order gives `52/3`. The second comes back unevaluated: its middle limit `√(4 - z)` is
-a square root that vanishes at `z = 4`, the edge where CA 10A found Leonardo declining. The first
-order is the book's. For each `x`, the two inner integrals give the area of a rectangle,
+By hand, for each `x` the two inner integrals give the area of a rectangle,
 `(4 - x)·(4 - x²)`, and the outer integral of that area is the volume:
 
 ```scala mdoc:passthrough
 lesson.show("integral((4 - x)*(4 - x^2), x)", "integral((4 - x)*(4 - x^2), x, 0, 2)")
 ```
 
-CLP-3, Example 3.5.1, finds the mass of the unit ball with density `|xyz|`. By symmetry it is
-eight times the mass of the first octant, where the density is `xyz`. *Predict* what Leonardo does
-with the book's limits, which are square roots that vanish on the sphere.
+In the second order the inner integral is `∫₀^(4-x) dy = 4 - x`. Its antiderivative `4x - x²/2`,
+taken from 0 to `√(4 - z)`, gives `4√(4 - z) - (4 - z)/2`, and the last integral runs over `z`:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(integral(x*y*z, x, 0, (1 - y^2 - z^2)^(1/2)), y, 0, (1 - z^2)^(1/2)), z, 0, 1)",
-            "8*integral(integral(integral(x*y*z, x, 0, abs(1 - y^2 - z^2)^(1/2)), y, 0, (1 - z^2)^(1/2)), z, 0, 1)")
+lesson.show("integral(4 - x, x)", "integral(4*(4 - z)^(1/2) - (4 - z)/2, z, 0, 4)")
 ```
 
-As in CA 10A, both calls come back unevaluated
-([R4](https://lycogrypho.github.io/Leonardo/lessons/r4.html)), `abs` under the root or not: the
-limits are square roots that vanish on the sphere. The book's answer is `1/6`; the mixed practice
-computes the same mass in spherical coordinates.
+Both orders give `52/3`. The first is the book's and the lighter: its limits are polynomials,
+while the second carries a square root to the end.
+
+CLP-3, Example 3.5.1, finds the mass of the unit ball with density `|xyz|`. By symmetry it is
+eight times the mass of the first octant, where the density is `xyz`. The book's limits are
+square roots that vanish on the sphere; *predict* what becomes of them once squared. The inner
+integral, `x²yz/2` from 0 to `√(1 - y² - z²)`, is `(z/2)((1 - z²)y - y³)`. The middle one, from
+0 to `√(1 - z²)`, is `(z/2)((1 - z²)²/2 - (1 - z²)²/4) = z(1 - z²)²/8`, and the factor 8
+cancels the 8:
+
+```scala mdoc:passthrough
+lesson.show("integral(x*y*z, x)", "integral((1 - z^2)*y - y^3, y)",
+            "integral(z*(1 - z^2)^2, z, 0, 1)")
+```
+
+The roots square away, and the mass is the book's `1/6`; the mixed practice computes it again in
+spherical coordinates.
 
 **Your turn.**
 
@@ -226,10 +236,12 @@ lesson.show("integral(integral(integral(1, x, 0, (2 - y)/2), z, 0, 2 - y), y, 0,
 **Worked example.** CLP-3, Example 3.6.4, finds the mass of the unit ball with density
 `x² + y² = r²`. In the first octant, for each height `z` the radius runs to `√(1 - z²)`, and the
 mass element is `r² · r dr dθ dz`. *Predict* whether the mass is more or less than half the
-ball's volume `4π/3`.
+ball's volume `4π/3`. The inner integral is `r⁴/4` at `√(1 - z²)`, that is `(1 - z²)²/4`; the
+`θ` integral multiplies it by `π/2`, and the factor 8 leaves `π(1 - z²)²`, with `π` kept
+outside the last integral:
 
 ```scala mdoc:passthrough
-lesson.show("8*integral(integral(integral(r^3, r, 0, (1 - z^2)^(1/2)), t, 0, pi/2), z, 0, 1)", "8*pi/15")
+lesson.show("integral(r^3, r)", "pi*integral((1 - z^2)^2, z, 0, 1)")
 ```
 
 The mass is `8π/15`, two fifths of the volume `4π/3`: over the unit ball the density `r²`
@@ -288,11 +300,17 @@ lesson.show("integral(integral(integral(p^2*sin(f), p, 0, 1), f, 0, pi), t, 0, 2
 
 **2.** The moment is `3/4`, the book's `(3/20)·M·(a² + 4h²)`. The cone is `0 ≤ r ≤ z`,
 `0 ≤ z ≤ 1`; its volume is `π/3`, so the density is `3/π`. The squared distance to the `y` axis
-is `x² + z² = r² cos² θ + z²`:
+is `x² + z² = r² cos² θ + z²`, so the integrand is `(3/π)(r³ cos² θ + z²r)`. The `r` integral,
+up to `r = z`, gives `(3/π) z⁴ (cos² θ/4 + 1/2)`. Over a full turn `cos² θ` integrates to `π`,
+so the `θ` integral is `5π/4`, and the last integrand is `15z⁴/4`:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(integral((r^2*cos(t)^2 + z^2)*3/pi*r, r, 0, z), t, 0, 2*pi), z, 0, 1)")
+lesson.show("integral(r^3*cos(t)^2 + z^2*r, r)", "integral(cos(t)^2/4 + 1/2, t, 0, 2*pi) == 5*pi/4",
+            "integral(15*z^4/4, z, 0, 1)")
 ```
+
+`==` confirms the `θ` integral to the working precision, not exactly: Leonardo computes it as
+a decimal.
 
 **3.** APEX's `φ` is a latitude, measured up from the `xy` plane, and CLP's is measured down from
 the `z` axis, so the APEX angle is `π/2` minus the CLP one. Then `sin` of the CLP angle is `cos` of
@@ -355,8 +373,8 @@ lesson.show("det(jacobian([[s], [t*(1 + s)]], s, t))", "integral(integral(y/(1 +
             "integral(integral(t*(1 + s), t, 1, 2), s, 0, 1)")
 ```
 
-The determinant is `1 + s`, which Leonardo writes with a factor `1` and a term `0`, and both
-integrals give the book's `9/4`.
+The determinant is `1 + s`, which Leonardo writes with a factor `1` and a term `0`. Both
+integrals print `2.25`, with a note that points at the book's `9/4`.
 
 **Your turn.**
 
@@ -445,7 +463,7 @@ Close this page and write down, without looking:
 ## Mixed practice
 
 1. A solid occupies `0 ≤ r ≤ 2`, `0 ≤ z ≤ √(4 - r²) + 3`, with density `x² + y² + z + 1`. Find
-   its mass, and compare the last digits with the book's `1318π/15`. (APEX, Example 14.7.6.)
+   its mass, and compare it with the book's `1318π/15`. (APEX, Example 14.7.6.)
 2. Find the area of the ellipse `x²/9 + y²/4 ≤ 1` through the change of variables
    `x = 3r cos θ`, `y = 2r sin θ`.
 3. Compute the mass of CLP-3, Example 3.5.1, the unit ball with density `|xyz|`, in spherical
@@ -460,14 +478,18 @@ Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
 <summary>Solutions</summary>
 
 **1.** The mass is `1318π/15 ≈ 276.04`. In cylindrical coordinates the density is `r² + z + 1`,
-times `r`. Leonardo's value agrees with the book's to five significant figures, not to the eight
-it prints: the upper limit `√(4 - r²)` has a square root that vanishes at `r = 2`, the edge of
-CA 10A.
+times `r`. The `z` integral, from its antiderivative below at `h = √(4 - r²) + 3`, with
+`h² = 13 - r² + 6√(4 - r²)`, leaves `r((r² + 4)√(4 - r²) + 5r²/2 + 19/2)`, and the `θ` integral
+is a factor `2π`. Leonardo gives the `r` integral as a decimal, with a note. The substitution
+`u = 4 - r²` turns its first part into `½ ∫₀⁴ (8 - u)√u du`, and the polynomial part is 29:
 
 ```scala mdoc:passthrough
-lesson.show("integral(integral(integral((r^2 + z + 1)*r, z, 0, (4 - r^2)^(1/2) + 3), r, 0, 2), t, 0, 2*pi)",
-            "1318*pi/15")
+lesson.show("integral((r^2 + z + 1)*r, z)",
+            "integral(r*((r^2 + 4)*(4 - r^2)^(1/2) + 5*r^2/2 + 19/2), r, 0, 2)",
+            "integral((8 - u)*u^(1/2), u, 0, 4)/2 + 29")
 ```
+
+The decimal is `659/15` to every digit it prints, and the mass is `2π · 659/15 = 1318π/15`.
 
 **2.** The area is `6π`. The determinant is `6r·cos² θ + 6r·sin² θ = 6r`, and the ellipse is
 `0 ≤ r ≤ 1`, `0 ≤ θ ≤ 2π`. In general the ellipse with semi-axes `a` and `b` has area `πab`:
@@ -479,10 +501,13 @@ lesson.show("simplify det(jacobian([[3*r*cos(t)], [2*r*sin(t)]], r, t))",
 ```
 
 **3.** The mass is `1/6` again. In spherical coordinates `xyz = ρ³ sin² φ cos φ sin θ cos θ`,
-times `ρ² sin φ`. The first octant has every limit a number, and no square root is in sight:
+times `ρ² sin φ`. In the first octant every limit is a number, so the integral splits into three
+single ones. From the antiderivatives below, `∫₀¹ ρ⁵ dρ = 1/6` and
+`∫₀^π/₂ sin³ φ cos φ dφ = 1/4`, and `8 · 1/6 · 1/4 = 1/3` multiplies the `θ` integral:
 
 ```scala mdoc:passthrough
-lesson.show("8*integral(integral(integral(p^5*sin(f)^3*cos(f)*sin(t)*cos(t), p, 0, 1), f, 0, pi/2), t, 0, pi/2)")
+lesson.show("integral(p^5, p)", "integral(sin(f)^3*cos(f), f)",
+            "integral(sin(t)*cos(t), t, 0, pi/2)/3")
 ```
 
 **4.** Both give `4.18879`, and `==` confirms each against `4π/3`. In the double integral the
@@ -529,4 +554,4 @@ ellipse, the comparison of the two volumes of the ball, and the section on the s
 Jacobian are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font
 License 1.1).
 
-*Checked against Leonardo 3.8.3.*
+*Checked against Leonardo 3.9.0.*
