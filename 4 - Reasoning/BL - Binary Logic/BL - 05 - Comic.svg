@@ -1,14 +1,15 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>A guest list and a list of bans</title>
-  <desc id='desc'>Two panels. Left: a stick-figure doorman at a club door holds a clipboard headed
-  guest list, with the lines p, q, r; p, q, not r; and p, not q, r; he tells a guest that one
-  matching line is enough to get in. Right: the same doorman points at a board headed banned, with
-  the lines p, not q, not r; not p, q, r; not p, q, not r; and more; a guest stands below it, and
-  the doorman says that whoever matches a line stays out. The caption says that the full DNF is a
-  guest list, one line for each true row; the full CNF is a list of bans, one clause for each
-  false row; and the two lists differ in length, never in who gets in.</desc>
+  <title id='title'>An allowlist and a blocklist</title>
+  <desc id='desc'>Two panels. Left: a stick-figure mail clerk beside a mailbox labelled inbox holds
+  a card headed allow, with the lines p, q, r; p, q, not r; and p, not q, r; an envelope waits
+  beside the clerk, who says that a message matching any one line gets through. Right: the same
+  clerk points at a board headed block, with the lines p, not q, not r; not p, q, r; not p, q,
+  not r; and more; an envelope lies below it, and the clerk says that a message matching a line
+  there stays out. The caption says that the full DNF is an allowlist, one line for each true
+  row; the full CNF is a blocklist, one clause for each false row; and the two lists differ in
+  length, never in which messages arrive.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -23,13 +24,13 @@
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: the guest list -->
+    <!-- PANEL 1: the allowlist -->
     <path d='M24,22 Q22,17 28,17 L246,18 Q252,18 252,24 L251,70 Q251,76 245,76 L150,76 L134,128 L130,76 L29,75 Q23,75 23,69 Z'/>
-    <!-- club door -->
-    <path d='M30,262 L31,118 L88,117 L89,262'/>
-    <circle cx='80' cy='192' r='3'/>
-    <path d='M28,96 L92,95 L92,112 L28,113 Z'/>
-    <!-- doorman, broad and still -->
+    <!-- mailbox on a post -->
+    <path d='M34,212 L86,212 L86,168 Q60,148 34,168 Z'/>
+    <path d='M44,184 L76,184'/>
+    <path d='M60,212 L60,262'/>
+    <!-- mail clerk, broad and still -->
     <circle cx='126' cy='146' r='12'/>
     <path d='M126,158 L127,210'/>
     <path d='M127,210 L114,262 M127,210 L140,261'/>
@@ -37,49 +38,47 @@
     <!-- clipboard -->
     <path d='M152,150 L246,149 L247,240 L153,241 Z'/>
     <path d='M188,146 L210,146 L210,154 L188,154 Z'/>
-    <!-- guest -->
-    <circle cx='286' cy='166' r='10'/>
-    <path d='M286,176 L285,218'/>
-    <path d='M285,218 L275,262 M285,218 L296,261'/>
-    <path d='M286,188 L270,202 M286,188 L300,203'/>
+    <!-- envelope waiting -->
+    <path d='M262,222 L308,222 L308,254 L262,254 Z'/>
+    <path d='M262,222 L285,240 L308,222'/>
 
-    <!-- PANEL 2: the list of bans -->
+    <!-- PANEL 2: the blocklist -->
     <path d='M338,22 Q336,17 342,17 L556,18 Q562,18 562,24 L561,70 Q561,76 555,76 L554,76 L578,130 L536,76 L343,75 Q337,75 337,69 Z'/>
-    <!-- club door -->
-    <path d='M344,262 L345,118 L400,117 L401,262'/>
-    <circle cx='392' cy='192' r='3'/>
-    <!-- board of bans on the wall -->
+    <!-- mailbox on a post -->
+    <path d='M346,212 L398,212 L398,168 Q372,148 346,168 Z'/>
+    <path d='M356,184 L388,184'/>
+    <path d='M372,212 L372,262'/>
+    <!-- blocklist board on the wall -->
     <path d='M412,90 L548,89 L549,178 L411,179 Z'/>
-    <!-- doorman, pointing at the board -->
+    <!-- mail clerk, pointing at the board -->
     <circle cx='584' cy='146' r='12'/>
     <path d='M584,158 L583,210'/>
     <path d='M583,210 L570,262 M583,210 L596,261'/>
     <path d='M584,170 L554,152 M584,170 L604,196'/>
-    <!-- guest under the board -->
-    <circle cx='478' cy='204' r='9'/>
-    <path d='M478,213 L478,240'/>
-    <path d='M478,240 L470,262 M478,240 L487,261'/>
-    <path d='M478,222 L466,234 M478,222 L490,234'/>
+    <!-- envelope under the board -->
+    <path d='M456,224 L500,224 L500,254 L456,254 Z'/>
+    <path d='M456,224 L478,241 L500,224'/>
   </g>
   <g font-size='14' text-anchor='middle'>
     <text x='137' y='42'>Match any one line</text>
-    <text x='137' y='62'>and you're in.</text>
-    <text x='60' y='109' font-size='12'>CLUB</text>
-    <text x='199' y='172' font-size='12'>GUEST LIST</text>
+    <text x='137' y='62'>and it gets through.</text>
+    <text x='60' y='204' font-size='11'>INBOX</text>
+    <text x='199' y='172' font-size='12'>ALLOW</text>
     <text x='199' y='194' font-size='12'>p, q, r</text>
     <text x='199' y='212' font-size='12'>p, q, not r</text>
     <text x='199' y='230' font-size='12'>p, not q, r</text>
     <text x='449' y='42'>Match a line here</text>
-    <text x='449' y='62'>and you stay out.</text>
-    <text x='480' y='108' font-size='12'>BANNED</text>
+    <text x='449' y='62'>and it stays out.</text>
+    <text x='372' y='204' font-size='11'>INBOX</text>
+    <text x='480' y='108' font-size='12'>BLOCK</text>
     <text x='480' y='128' font-size='12'>p, not q, not r</text>
     <text x='480' y='144' font-size='12'>not p, q, r</text>
     <text x='480' y='160' font-size='12'>not p, q, not r</text>
     <text x='480' y='174' font-size='12'>...</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>The full DNF is a guest list: one line for each true row, and matching any line gets you in.</text>
-    <text x='320' y='308'>The full CNF is a list of bans: one clause for each false row, and you must pass every one.</text>
-    <text x='320' y='326'>Same door, same crowd inside: the two lists differ in length, never in who gets in.</text>
+    <text x='320' y='290'>The full DNF is an allowlist: one line for each true row, and matching any line lets a message in.</text>
+    <text x='320' y='308'>The full CNF is a blocklist: one clause for each false row, and a message must pass every one.</text>
+    <text x='320' y='326'>Same filter, same inbox: the two lists differ in length, never in which messages arrive.</text>
   </g>
 </svg>

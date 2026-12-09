@@ -30,14 +30,14 @@ five-minute start.
   lessons 01 to 06. The lessons link it at section level. Its online edition carries no problems,
   so the exercises for further practice come from the two books below.
 - Doerr and Levasseur, [*Applied Discrete Structures*](https://discretemath.org/ads/index-ads.html)
-  (CC BY-NC-SA 3.0): the primary book for lesson 07 (sections 1.4, 13.6 and 13.7), and chapter 3,
+  (CC BY-NC-SA 3.0): the primary book for lessons 07A (sections 13.6 and 13.7) and 07B (section 1.4), and chapter 3,
   *Logic*, for alternative presentations and exercises.
 - Magnus, Button, Trueman and Zach, [*forall x: Calgary*](https://forallx.openlogicproject.org/)
   (CC BY 4.0), for alternative presentations and exercises on truth tables, the semantic concepts
   and normal forms.
 
 Cited as readings only: Penfield, *Information and Entropy* (MIT OpenCourseWare 6.050J, CC
-BY-NC-SA 4.0), sections 1.1, 1.2 and 2.6, for lesson 07; Wienand, *Computer Science from the
+BY-NC-SA 4.0), sections 1.1, 1.2 and 2.6, for lessons 07A and 07B; Wienand, *Computer Science from the
 Bottom Up* (CC BY-SA 3.0), chapter 2, on binary and hexadecimal; and OpenStax *Contemporary
 Mathematics*, chapter 2, an easier first reading for lessons 01 to 03 (it calls a tautology
 "valid").
@@ -54,7 +54,8 @@ Each lesson takes about an hour.
 | 04 | Simplification | MCS [3.4](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_%28Lehman_Leighton_and_Meyer%29/01%3A_Proofs/03%3A_Logical_Formulas/3.04%3A_The_Algebra_of_Propositions) | `simplify` and what it does on its own; the other steps by the laws, each checked by `equivalent` |
 | 05 | Normal forms | MCS [3.4](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_%28Lehman_Leighton_and_Meyer%29/01%3A_Proofs/03%3A_Logical_Formulas/3.04%3A_The_Algebra_of_Propositions) | `cnf`, `dnf`, each checked by `equivalent`; a disjunctive form read off a truth table |
 | 06 | Validity and satisfiability | MCS [3.3](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_%28Lehman_Leighton_and_Meyer%29/01%3A_Proofs/03%3A_Logical_Formulas/3.03%3A_Equivalence_and_Validity), [3.5](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_and_Computation_Fundamentals/Mathematics_for_Computer_Science_%28Lehman_Leighton_and_Meyer%29/01%3A_Proofs/03%3A_Logical_Formulas/3.05%3A_The_SAT_Problem) | validity and satisfiability read from a truth table; an argument as one implication; why a table doubles with every variable |
-| 07 | Bits, gates and number bases | ADS [1.4](https://discretemath.org/ads/s-binary_Representation_of_Positive_Integers.html), [13.6](https://discretemath.org/ads/s-boolean-expressions.html)-[13.7](https://discretemath.org/ads/s-logic-design.html) | the sixteen functions of two inputs, the half adder and the full adder from `xor` and `and`, NAND alone, `tobase` and the `0b` and `0x` literals |
+| 07A | Bits, gates and adders | ADS [13.6](https://discretemath.org/ads/s-boolean-expressions.html)-[13.7](https://discretemath.org/ads/s-logic-design.html) | the sixteen functions of two inputs, the half adder and the full adder from `xor` and `and`, NAND alone |
+| 07B | Binary numbers | ADS [1.4](https://discretemath.org/ads/s-binary_Representation_of_Positive_Integers.html) | `tobase` and the `0b` and `0x` literals |
 
 ## Outside the course
 

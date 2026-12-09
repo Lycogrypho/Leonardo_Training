@@ -69,16 +69,17 @@ shape that every formula can be brought to, so that formulas written very differ
 put side by side. There are two: an `or` of `and`-terms, the **disjunctive** form, and an `and`
 of `or`-terms, the **conjunctive** form. The first lists the ways the formula can be true. The
 second lists conditions that must all hold, which is the shape the satisfiability methods of
-[BL 06](../06/) start from. Read as a circuit of the gates of [BL 07](../07/), either form has
+[BL 06](../06/) start from. Read as a circuit of the gates of [BL 07A](../07a/), either form has
 just two layers: `and` gates feeding one `or` gate, or `or` gates feeding one `and` gate.
 
-Think of a formula as the door of a club, and of each row of its truth table as a guest who
-arrives with one particular choice of `true` and `false`. The full disjunctive form is a
-**guest list**: one line for each row that gets in, and a guest who matches any line enters. The
-full conjunctive form is a **list of bans**: one rule for each row that stays out, and a guest
-enters only if no rule stops them. The two lists differ in length, never in who ends up inside.
+Think of a formula as a mail filter, and of each row of its truth table as a message that
+arrives with one particular choice of `true` and `false`. The full disjunctive form is an
+**allowlist**: one line for each row that gets through, and a message that matches any line is
+delivered. The full conjunctive form is a **blocklist**: one rule for each row that stays out,
+and a message is delivered only if no rule stops it. The two lists differ in length, never in
+which messages reach the inbox.
 
-![Two panels. Left: a stick-figure doorman at a club door holds a clipboard headed guest list, with the lines p, q, r; p, q, not r; and p, not q, r; he tells a guest that one matching line is enough to get in. Right: the same doorman points at a board headed banned, with the lines p, not q, not r; not p, q, r; not p, q, not r; and more; a guest stands below it, and the doorman says that whoever matches a line stays out. The caption says that the full DNF is a guest list, one line for each true row; the full CNF is a list of bans, one clause for each false row; and the two lists differ in length, never in who gets in.](BL%20-%2005%20-%20Comic.svg)
+![Two panels. Left: a stick-figure mail clerk beside a mailbox labelled inbox holds a card headed allow, with the lines p, q, r; p, q, not r; and p, not q, r; an envelope waits beside the clerk, who says that a message matching any one line gets through. Right: the same clerk points at a board headed block, with the lines p, not q, not r; not p, q, r; not p, q, not r; and more; an envelope lies below it, and the clerk says that a message matching a line there stays out. The caption says that the full DNF is an allowlist, one line for each true row; the full CNF is a blocklist, one clause for each false row; and the two lists differ in length, never in which messages arrive.](BL%20-%2005%20-%20Comic.svg)
 
 The lesson has two cycles: **normal forms read off a truth table**, then **normal forms by the
 laws**, which `dnf` and `cnf` carry out. A last section shows that their answers are correct but
@@ -142,8 +143,8 @@ lesson.show("h := (p or q or r) and (p or q or not r) and (p or not q or r) and 
             "equivalent(f, h)")
 ```
 
-Three terms in one form, five in the other, and the same formula: the guest list and the list of
-bans of the same door.
+Three terms in one form, five in the other, and the same formula: the allowlist and the blocklist
+of the same filter.
 
 **Your turn.**
 

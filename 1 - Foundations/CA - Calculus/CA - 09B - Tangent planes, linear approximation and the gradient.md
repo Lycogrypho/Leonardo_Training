@@ -51,7 +51,7 @@ Answer on paper before opening the answers.
 
 1. For `f = x²y`, find `f_x` and `f_y` at `(1, 2)`.
 2. Estimate `√4.1` with the tangent line of `√x` at `x = 4`.
-3. Write the unit vector in the direction of `(3, 4)`, and compute its dot product with `(2, 1)`.
+3. Find the slope `dy/dx` of the circle `x² + y² = 25` at the point `(3, 4)`.
 
 <details markdown="1">
 <summary>Answers</summary>
@@ -59,8 +59,8 @@ Answer on paper before opening the answers.
 1. `f_x = 2xy = 4` and `f_y = x² = 1` (CA 09A).
 2. `2.025`: the tangent line is `2 + (x - 4)/4`, since the derivative `1/(2√x)` is `1/4` at `4`
    (CA 03B).
-3. `(3/5, 4/5)`, dividing by the length `5`; its dot product with `(2, 1)` is `6/5 + 4/5 = 2`
-   (LA 01C).
+3. `-3/4`: differentiating both sides gives `2x + 2y·dy/dx = 0`, so `dy/dx = -x/y`, which is
+   `-3/4` at `(3, 4)` (CA 02C).
 
 </details>
 

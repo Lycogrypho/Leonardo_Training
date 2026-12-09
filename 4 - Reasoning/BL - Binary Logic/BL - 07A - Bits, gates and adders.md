@@ -1,16 +1,15 @@
 ---
-title: "BL 07 - Bits, gates and number bases"
-permalink: /bl/07/
+title: "BL 07A - Bits, gates and adders"
+permalink: /bl/07a/
 nav_order: 7
 parent: "BL - Binary Logic"
 grand_parent: "Reasoning"
 ---
 
-# BL 07 - Bits, gates and number bases
+# BL 07A - Bits, gates and adders
 
-**Goal:** read a truth value as a bit, build a circuit that adds bits from `xor`, `and` and `or`,
-build the other connectives from NAND alone, and write a number in binary and add two binary
-numbers by hand.
+**Goal:** read a truth value as a bit, build the other connectives from NAND alone, and build a
+circuit that adds bits from `xor`, `and` and `or`.
 
 **Before you start**
 
@@ -18,7 +17,6 @@ numbers by hand.
   [BL 03](../03/), equivalence checked with `equivalent`, and on [BL 06](../06/), validity
   and satisfiability read from a table.
 - **Study first:** Doerr and Levasseur, *Applied Discrete Structures* (ADS),
-  [section 1.4, Binary Representation of Positive Integers](https://discretemath.org/ads/s-binary_Representation_of_Positive_Integers.html),
   [section 13.6, Boolean Expressions](https://discretemath.org/ads/s-boolean-expressions.html),
   [section 13.7, A Brief Introduction to Switching Theory and Logic Design](https://discretemath.org/ads/s-logic-design.html),
   and subsection 3.3.4, A Universal Operation, of
@@ -27,16 +25,12 @@ numbers by hand.
   [chapter 46, Functional completeness](https://forallx.openlogicproject.org/html/Ch46.html), for
   NAND and NOR. For the bit itself, Penfield, *Information and Entropy* (MIT OpenCourseWare
   6.050J), sections 1.1, 1.2 and 2.6.
-- **Time:** three sessions of about 25 minutes, and fifteen minutes for the warm-up, "Where the
-  habit fails", the recall and the mixed practice.
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
 
-**You will use:** the literals
-[`0b` and `0x`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#base-conversion),
-[`tobase`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#base-conversion),
-[`rationalize`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands), and
-[`floor` and `mod`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#integer-parts), all
-new; [`equivalent`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#connectives), as in
-[BL 03](../03/); and, as in every lesson of the course,
+**You will use:** no command new to the course.
+[`equivalent`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#connectives), as in
+[BL 03](../03/), says when two circuits are the same gate; and, as in every lesson of the course,
 [`truth`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#simplification--truth-tables),
 the [connectives](https://lycogrypho.github.io/Leonardo/cheatsheet.html#connectives), and
 [`:=` and `unset`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#assignment).
@@ -77,8 +71,8 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 Every formula of this course has been a function from truth values to a truth value. Write `1`
 for `true` and `0` for `false`, and the same formula is a function from bits to a bit: a
 **gate**. Wire gates together and you have a circuit, and a big enough circuit is a computer.
-This lesson builds the smallest useful one, a circuit that adds, and then writes numbers the way
-that circuit sees them: in binary.
+This lesson builds the smallest useful one, a circuit that adds; [BL 07B](../07b/) then writes
+numbers the way that circuit sees them: in binary.
 
 Think of a bit as a switch. Closed, current flows: `1`, `true`. Open, it does not: `0`, `false`.
 Two switches in a row light a lamp only when both are closed, which is `and`; side by side, when
@@ -86,11 +80,10 @@ either is, which is `or`. A circuit that adds two bits needs two lamps, because 
 two, and two in binary is `10`: the units lamp stays dark and the lamp for the next column, the
 **carry**, lights.
 
-![Two panels. Left: a stick figure points at a circuit with a battery, two switches in series labelled a and b, and a lamp; switch a is closed, switch b is open, and the lamp is dark. The figure says that b is open, so the lamp is dark: in series, that is a and b. Right: a box labelled half adder has two input switches, a = 1 and b = 1, and two lamps, sum and carry; the sum lamp is dark and the carry lamp is lit. One figure asks whether one plus one leaves the sum lamp dark; the other answers that the carry is lit, and 1 + 1 is 10 in binary.](BL%20-%2007%20-%20Comic.svg)
+![Two panels. Left: a stick figure points at a circuit with a battery, two switches in series labelled a and b, and a lamp; switch a is closed, switch b is open, and the lamp is dark. The figure says that b is open, so the lamp is dark: in series, that is a and b. Right: a box labelled half adder has two input switches, a = 1 and b = 1, and two lamps, sum and carry; the sum lamp is dark and the carry lamp is lit. One figure asks whether one plus one leaves the sum lamp dark; the other answers that the carry is lit, and 1 + 1 is 10 in binary.](BL%20-%2007A%20-%20Comic.svg)
 
-The lesson has three cycles: **bits and gates**, with the sixteen functions of two inputs and
-NAND, which builds all the others; **adding bits**, with the half adder and the full adder; and
-**binary numbers**, where the full adder adds two numbers column by column.
+The lesson has two cycles: **bits and gates**, with the sixteen functions of two inputs and
+NAND, which builds all the others; and **adding bits**, with the half adder and the full adder.
 
 ## Bits and gates
 
@@ -218,7 +211,8 @@ Study them before going on.
 - The full adder is two half adders and an `or`: the first adds `a` and `b`, the second adds
   `cin` to their sum, and either may produce the carry.
 - With three inputs, a table has `2³ = 8` rows.
-- The usual trap: `or` is not addition. It loses the carry (see "Where the habit fails").
+- The usual trap: `or` is not addition. On two `1`s it gives `1` and loses the carry, which the
+  `and` of the half adder keeps.
 
 **Worked example.** One plus one, through a half adder: bind both inputs to `true`, read the sum
 and the carry, and free the names again with `unset`
@@ -297,170 +291,42 @@ On the row with all three `true` they agree, because the sum digit of `3 = 11` i
 
 </details>
 
-## Binary numbers
-
-**Read:** ADS, [section 1.4](https://discretemath.org/ads/s-binary_Representation_of_Positive_Integers.html).
-Study it before going on.
-
-**Key idea.**
-
-- A row of bits is a number. The rightmost bit counts `1`, the next `2`, then `4`, `8`, and so on:
-  `101001` in binary is `32 + 8 + 1 = 41`.
-- To write `n` in binary, divide by `2` again and again. The remainders, read from the last to the
-  first, are the bits (ADS, Example 1.4.1 and Algorithm 1.4.2).
-- **Hexadecimal** is base 16, with the digits `0` to `9` and `A` to `F`. Each hexadecimal digit is
-  four bits, so a binary number converts by groups of four from the right.
-- Two binary numbers add column by column from the right, and each column is a full adder: its
-  carry out is the next column's carry in.
-- The usual trap: the digits alone do not say the number. `10` is ten in decimal, two in binary
-  and sixteen in hexadecimal.
-
-**Worked example.** ADS Example 1.4.1 converts `41`: `41 = 2·20 + 1`, `20 = 2·10 + 0`,
-`10 = 2·5 + 0`, `5 = 2·2 + 1`, `2 = 2·1 + 0`, `1 = 2·0 + 1`. Read upwards, the remainders give
-`101001`. Each step is a quotient and a remainder: `floor(41/2)` is the quotient and
-`mod(41, 2)` the remainder, and the next step starts from the quotient:
-
-```scala mdoc:passthrough
-lesson.show("floor(41/2)", "mod(41, 2)", "floor(20/2)", "mod(20, 2)")
-```
-
-In Leonardo a binary number is typed with the prefix `0b`, and `tobase(n, b)` writes `n` in base
-`b`, all the steps at once. *Predict* the last three answers.
-
-```scala mdoc:passthrough
-lesson.show("0b101001", "rationalize(0b101001)", "41 == 0b101001", "tobase(41, 2)", "tobase(41, 16)",
-            "tobase(41, 3)")
-```
-
-A binary number comes back in binary, because Leonardo keeps the base on the value;
-`rationalize` writes it in decimal, and `==` confirms that it is `41`. In hexadecimal,
-`101001` splits from the right as `10 1001`, that is `0010 1001`, the digits `2` and `9`: `0x29`.
-Base 3 has no prefix of its own, so its answer is the call itself; by hand, `41` is `1112` in
-base 3, since `27 + 9 + 3 + 2 = 41`.
-
-Now an addition, `1011 + 0110`, that is `11 + 6`, worked by hand with a full adder per column:
-
-| Column, from the right | `a` | `b` | `cin` | sum | carry out |
-|---|---|---|---|---|---|
-| 1 | 1 | 0 | 0 | 1 | 0 |
-| 2 | 1 | 1 | 0 | 0 | 1 |
-| 3 | 0 | 1 | 1 | 0 | 1 |
-| 4 | 1 | 0 | 1 | 0 | 1 |
-
-Each line is a row of the full adder's table. The last carry out becomes a fifth digit, so the sum
-is `10001`, which is `16 + 1 = 17`. *Predict* what Leonardo answers for the second number alone
-and for the sum of the two literals.
-
-```scala mdoc:passthrough
-lesson.show("0b0110", "0b1011 + 0b0110", "tobase(0b1011 + 0b0110, 2)")
-```
-
-The leading zero only lines up the columns, and Leonardo drops it: `0b0110` comes back as
-`0b110`, the same six. Arithmetic on binary literals is done in decimal, and the sum comes back
-as the decimal `17`; `tobase` writes it in binary again, `0b10001`, as the table found.
-
-**Your turn.**
-
-1. *By hand, then check.* Write `100` in binary. (ADS, section 1.4, exercise 1(d).)
-2. *With the tool.* Which number is `10011110000` in binary, and how is it written in
-   hexadecimal? (ADS, section 1.4, exercise 3(d).)
-3. *Explain why.* A binary number that ends in two zeros is a multiple of `4`. Why? What does a
-   binary number ending in `k` zeros divide by? (ADS, section 1.4, exercise 7.)
-
-They need only the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** `1100100`, which is `64 + 32 + 4`. Dividing by `2`: `100`, `50`, `25`, `12`, `6`, `3`, `1`
-leave the remainders `0`, `0`, `1`, `0`, `0`, `1`, `1`, read upwards from the last.
-
-```scala mdoc:passthrough
-lesson.show("tobase(100, 2)")
-```
-
-**2.** It is `1264`, and `0x4F0` in hexadecimal. In groups of four from the right the bits are
-`100 1111 0000`, the digits `4`, `F` (fifteen) and `0`, and `4·256 + 15·16 = 1264`.
-
-```scala mdoc:passthrough
-lesson.show("rationalize(0b10011110000)", "tobase(0b10011110000, 16)")
-```
-
-**3.** By `2ᵏ`. The bits weigh `1`, `2`, `4`, `8`, and so on. When the last two are `0`, every bit
-left weighs `4` or more, and each of those weights is a multiple of `4`; with `k` zeros at the
-end, every weight left is a multiple of `2ᵏ`. Seen the other way, multiplying by `4` shifts the
-bits two places to the left: `41` is `101001`, and `4·41 = 164` is `10100100`.
-
-```scala mdoc:passthrough
-lesson.show("tobase(4*41, 2)")
-```
-
-</details>
-
-## Where the habit fails
-
-Two habits from ordinary arithmetic break on bits. ADS 13.7 writes `or` as `x₁ + x₂`, and in
-that notation `1 + 1 = 1`: one lit lamp, and nothing carried. In arithmetic `1 + 1` is two, `10`
-in binary, and only the pair of gates `xor` and `and` computes it. The second habit is Leonardo's:
-`+` on two binary literals does not answer in binary. *Predict* the three answers.
-
-```scala mdoc:passthrough
-lesson.show("true or true", "0b1 + 0b1", "tobase(0b1 + 0b1, 2)")
-```
-
-`true or true` is `true`, the lamp without the carry. `0b1 + 0b1` is the decimal `2`: the base
-tag is kept on what you type and on what `tobase` returns, never on the result of arithmetic.
-Only `tobase` writes the sum as `0b10`.
-
 ## Recall
 
 Close this page and write down, without looking:
 
 1. how many gates with two inputs there are, and why;
-2. the outputs of a half adder and of a full adder, as formulas;
-3. how NAND alone gives `not`, `and` and `or`;
-4. how to write a number in binary, and how to add two binary numbers.
+2. how NAND alone gives `not`, `and` and `or`;
+3. the outputs of a half adder and of a full adder, as formulas.
 
 <details markdown="1">
 <summary>Compare with</summary>
 
 1. Sixteen: two inputs give four rows, each row gives `0` or `1`, so there are `2⁴` columns. With
    `n` inputs there are `2^(2ⁿ)`.
-2. Half adder: sum `a xor b`, carry `a and b`. Full adder: sum `a xor b xor cin`, carry out
-   `(a and b) or (cin and (a xor b))`, the majority of the three inputs.
-3. `not a` is `not (a and a)`; `a and b` is NAND applied to two copies of `not (a and b)`;
+2. `not a` is `not (a and a)`; `a and b` is NAND applied to two copies of `not (a and b)`;
    `a or b` is NAND applied to `not a` and `not b`.
-4. Divide by `2` repeatedly and read the remainders from the last; add column by column from the
-   right with a full adder, passing each carry out to the next column.
+3. Half adder: sum `a xor b`, carry `a and b`. Full adder: sum `a xor b xor cin`, carry out
+   `(a and b) or (cin and (a xor b))`, the majority of the three inputs.
 
 </details>
 
 ## Mixed practice
 
-1. Add `1101 + 0111` in binary by hand, with a full adder per column, and check the result with
-   Leonardo.
-2. Is the half adder's sum `a xor b` equivalent to `(a or b) and not (a and b)`?
-3. Is `(a xor b) and (a and b)` satisfiable? What does the answer say about the two lamps of a
+1. Is the half adder's sum `a xor b` equivalent to `(a or b) and not (a and b)`?
+2. Is `(a xor b) and (a and b)` satisfiable? What does the answer say about the two lamps of a
    half adder?
-4. Which number is `0xFF`, and how is it written in binary?
-5. An adder for two numbers of four bits each has eight input bits. How many rows does its truth
+3. Is `(a and b) implies (a or b)` a tautology? Read it as two gates: when the AND lamp is lit,
+   what does the OR lamp do?
+4. An adder for two numbers of four bits each has eight input bits. How many rows does its truth
    table have?
 
-Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
-numbers are small.
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
 
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** The sum is `10100`, which is `20 = 13 + 7`. From the right, the columns add `1 + 1 + 0`
-(sum `0`, carry `1`), `0 + 1 + 1` (sum `0`, carry `1`), `1 + 1 + 1` (sum `1`, carry `1`) and
-`1 + 0 + 1` (sum `0`, carry `1`), and the last carry is the fifth digit.
-
-```scala mdoc:passthrough
-lesson.show("tobase(0b1101 + 0b0111, 2)")
-```
-
-**2.** Yes: `equivalent` answers `true` ([BL 03](../03/)). The second formula
+**1.** Yes: `equivalent` answers `true` ([BL 03](../03/)). The second formula
 reads "one or the other, but not both", and it builds XOR from AND, OR and NOT, as ADS section
 13.7, exercise 7 asks.
 
@@ -468,7 +334,7 @@ reads "one or the other, but not both", and it builds XOR from AND, OR and NOT, 
 lesson.show("equivalent(a xor b, (a or b) and not (a and b))")
 ```
 
-**3.** No: every row is `false`, so the formula is unsatisfiable ([BL 06](../06/)). The carry
+**2.** No: every row is `false`, so the formula is unsatisfiable ([BL 06](../06/)). The carry
 needs both inputs at `1`, and then the sum is `0`: the two lamps of a half adder are never lit
 together.
 
@@ -476,14 +342,15 @@ together.
 lesson.show("truth (a xor b) and (a and b)")
 ```
 
-**4.** `255`, which is `11111111`: each `F` is fifteen, the four bits `1111`. Eight bits, a
-byte, hold at most `2⁸ - 1 = 255`.
+**3.** Yes: every row is `true` ([BL 06](../06/)). An implication is false only on a row where
+its premise is true and its conclusion false, and the one row that lights the AND lamp, both
+inputs at `1`, lights the OR lamp too.
 
 ```scala mdoc:passthrough
-lesson.show("rationalize(0xFF)", "tobase(255, 2)")
+lesson.show("truth (a and b) implies (a or b)")
 ```
 
-**5.** `256`. Every input doubles the number of rows ([BL 06](../06/)), so eight inputs give
+**4.** `256`. Every input doubles the number of rows ([BL 06](../06/)), so eight inputs give
 `2⁸`. Leonardo prints tables of up to sixteen names, so it can write this one.
 
 ```scala mdoc:passthrough
@@ -495,8 +362,6 @@ lesson.show("2^8")
 ## More practice
 
 ADS's exercises at the end of
-[section 1.4](https://discretemath.org/ads/s-binary_Representation_of_Positive_Integers.html),
-exercises 2, 4, 5 and 6; of
 [section 3.3](https://discretemath.org/ads/s-equivalence-implication.html), exercise 8, which
 builds `not`, `and` and `or` from the Sheffer stroke; of
 [section 13.6](https://discretemath.org/ads/s-boolean-expressions.html), exercise 1(a) and (b),
@@ -506,23 +371,22 @@ AND, OR and NOT gates.
 
 ## Next
 
-BL ends here, and the Reasoning path goes on with [TL](../../tl/). Its truth values widen from two
-to three, `false`, `unknown` and `true`, and the laws of this course are checked again, to see
-which of them survive.
+[BL 07B](../07b/) puts the full adder to work. A row of bits is a number, written in binary, and
+two such numbers add column by column, one full adder per column, each carry out going to the
+column on its left.
 
 ## Sources and licence
 
 This lesson adapts Doerr and Levasseur, *Applied Discrete Structures* (CC BY-NC-SA 3.0,
 [discretemath.org](https://discretemath.org/)), and is shared under CC BY-NC-SA 4.0, which that
-licence allows. Its worked examples and some exercises come from the book: Example 1.4.1 and
-Algorithm 1.4.2, Definition 3.3.14, Example 13.6.2, Figures 13.7.4 and 13.7.5, exercises 1(d),
-3(d) and 7 of section 1.4, exercise 2(d) of section 13.6, and exercises 7 and 8 of section 13.7.
-The constructions of `not` and `and` from NOR come from Magnus, Button, Trueman and Zach,
-*forall x: Calgary* (CC BY 4.0,
+licence allows. Its worked examples and some exercises come from the book: Definition 3.3.14,
+Example 13.6.2, Figures 13.7.4 and 13.7.5, exercise 2(d) of section 13.6, and exercises 7 and 8
+of section 13.7. The constructions of `not` and `and` from NOR come from Magnus, Button, Trueman
+and Zach, *forall x: Calgary* (CC BY 4.0,
 [forallx.openlogicproject.org](https://forallx.openlogicproject.org/)), section 46.1.
-**Changes:** the computations are done with Leonardo where the book uses Sage; the half adder,
-the full adder and the binary additions are the course's own; and the prose is this course's
-own. No passage of either book is reproduced. The warm-up is the course's own. The comic is the
-course's own, set in Comic Neue (SIL Open Font License 1.1).
+**Changes:** the computations are done with Leonardo where the book uses Sage; the half adder and
+the full adder are the course's own; and the prose is this course's own. No passage of either
+book is reproduced. The warm-up is the course's own. The comic is the course's own, set in Comic
+Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

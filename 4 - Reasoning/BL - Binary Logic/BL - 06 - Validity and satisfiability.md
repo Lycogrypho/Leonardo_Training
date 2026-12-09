@@ -410,8 +410,8 @@ answered `false` and `cnf(p or not p)` answered `true` in BL 05.
 
 ## Next
 
-[BL 07](../07/) leaves formulas on paper for formulas in hardware: bits and number bases, the
-gates that compute the connectives, and the circuits that add binary numbers.
+[BL 07A](../07a/) leaves formulas on paper for formulas in hardware: bits, the gates that
+compute the connectives, and the circuits that add bits.
 
 ## Sources and licence
 
