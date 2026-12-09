@@ -391,13 +391,26 @@ lesson.show("integral(cos(2*x), x)", "h(x) := sin(2*x)/2 + pi", "h(pi)", "simpli
 ```
 
 **3.** `∫₀^π sin(x) dx = 2`. The sum is a right Riemann sum for `sin` on `[0, π]`: `Δx = π/n`
-and `xⱼ = jπ/n`. In exact mode each term keeps `π` and its surds, and the table becomes a page of
-symbols, so it is computed with exact mode off. The sums rise towards 2:
+and `xⱼ = jπ/n`. In exact mode Leonardo keeps every term as it is, with `π` and its surds, side by
+side. Already with four slices the sum is a line of symbols:
+
+```scala mdoc:passthrough
+lesson.show("sum(sin(k*pi/4)*pi/4, k, 1, 4)")
+```
+
+A table of seven rows, up to 128 slices, would be a page of them, and the point of the table is to
+see the sums approach a number. So the table runs with exact mode off, which turns each sum into
+one decimal, and `exact on` comes back before the exact integral
+([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). The sums rise towards 2:
 
 ```scala mdoc:passthrough
 lesson.show("exact off", "tabulate(sum(sin(k*pi/2^j)*pi/2^j, k, 1, 2^j), j, 1, 7)", "exact on",
             "integral(sin(x), x, 0, pi)")
 ```
+
+See the difference yourself: open the link under this block and run the four-slice sum once as it
+is, in exact mode, then again after `exact off`. The first gives the line of symbols above, the
+second `1.89612`.
 
 **4.** `-21`. By linearity (CLP-2, Theorem 1.2.1) it is `6·(-1) - 3·5`.
 

@@ -35,7 +35,9 @@ cross product.
 **You will use:**
 [`dot`, `norm` and `cross`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#vector-products-and-norms),
 [`acos` and `sin`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#mathematical-functions),
-[`round`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#integer-parts), the constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants), and
+the constant [`pi`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#built-in-constants),
+`exact off` and `exact on` around one line
+([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and
 [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation) for one
 equation in one unknown.
 
@@ -126,18 +128,19 @@ lesson.show("dot([[2], [-3]], [[4], [1]])", "transpose([[2], [-3]]) * [[4], [1]]
 `1 × 1` matrix, which does not add to a number; that is why the course uses `dot`.
 
 Length and angle, on Austin's Activity 6.1.7 with `v = (3, 2)` and `w = (-1, 3)`. `norm` is the
-length, and `acos` answers in radians; `180/pi` converts the angle to degrees, and `round` gives
-the nearest whole degree. *Predict* `v·v` and whether the angle is acute.
+length, and `acos` answers in radians; `180/pi` converts the angle to degrees. Exact mode keeps
+`pi` a symbol beside the decimal angle, so the conversion runs with `exact off` for that one line,
+and `exact on` comes straight back. *Predict* `v·v` and whether the angle is acute.
 
 ```scala mdoc:passthrough
 lesson.show("v := [[3], [2]]", "w := [[-1], [3]]", "dot(v, v)", "norm(v)",
             "acos(dot(v, w)/(norm(v)*norm(w)))",
-            "round(acos(dot(v, w)/(norm(v)*norm(w))) * 180/pi)")
+            "exact off", "acos(dot(v, w)/(norm(v)*norm(w))) * 180/pi", "exact on")
 ```
 
 `v·v = 13`, so `|v| = √13`, which exact mode keeps as a root
 ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). `acos` answers a decimal,
-`1.30454` radians, which is `75` degrees to the nearest degree. It is acute, as `v·w = 3 > 0` said
+`1.30454` radians, which is `74.74488` degrees. It is acute, as `v·w = 3 > 0` said
 in advance.
 
 Orthogonality turns into an equation. For which `k` is `(6, k)` orthogonal to `w`? `solve`
@@ -186,7 +189,7 @@ lesson.show("dot(p, p)", "dot(p, q)", "dot(p, r)", "dot(q, r)", "norm(p)",
 
 ```scala mdoc:passthrough
 lesson.show("dot(g, h)", "acos(dot(g, h)/(norm(g)*norm(h)))",
-            "round(acos(dot(g, h)/(norm(g)*norm(h))) * 180/pi)")
+            "exact off", "acos(dot(g, h)/(norm(g)*norm(h))) * 180/pi", "exact on")
 ```
 
 **3.** `v·v = v₁² + … + vₘ²` is a sum of squares, so it is never negative, and it is zero only when

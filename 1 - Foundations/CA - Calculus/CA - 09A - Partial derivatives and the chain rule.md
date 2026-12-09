@@ -36,7 +36,8 @@ substitution.
 [`derive`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#differentiation) in one
 variable at a time, nested for higher and mixed partials;
 [`expand`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands) to
-collect an answer and to check that a difference is zero; and, as before,
+collect an answer and to check that a difference is zero; functions of several variables,
+`F(x, y) := ...`, evaluated as `F(1, 0)`; and, as before,
 [`limit`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#limits).
 
 ```scala mdoc:invisible
@@ -138,6 +139,17 @@ lesson.show("fx := derive(f, x)", "fy := derive(f, y)", "x := 1", "y := 0", "fx"
 ```
 
 `f_x(1, 0) = 3` and `f_y(1, 0) = 0`, as in the book.
+
+A function of several variables is defined as in one variable, with all its parameters in the
+brackets: `F(x, y) := ...`, and `F(1, 0)` is its value at the point `(1, 0)`, the two-variable
+form of `f(a)`. The parameters belong to the definition, so `x` and `y` stay free. Write the body
+out in full; the partial derivatives are still read by binding, as above.
+
+```scala mdoc:passthrough
+lesson.show("F(x, y) := x^3 + y^2 + 4*x*y^2", "F(1, 0)", "F(-1, 2)")
+```
+
+`F(1, 0) = 1` and `F(-1, 2) = -1 + 4 - 16 = -13`.
 
 `limit` takes one variable, so a limit in two variables is examined one path at a time.
 CLP's Example 2.1.9 takes `q = (x² - y²)/(x² + y²)` at the origin. Along the line `y = mx`,
