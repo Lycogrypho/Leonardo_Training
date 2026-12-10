@@ -23,7 +23,8 @@ class SiteTest extends AnyFlatSpec with Matchers with LoneElement:
       "1 - F/LA - L/LA - 01A - Vectors.md" ->
         page("LA 01A", "/la/01a/", "![comic](LA%20-%2001A%20-%20Comic.svg)\n\n[next](../01b/) [study](../../how-to-study/)"),
       "1 - F/LA - L/LA - 01A - Comic.svg" -> "<svg/>",
-      "1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "[back](../01a/#goal)"),
+      "1 - F/LA - L/LA - 01B - Products.md" ->
+        page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg)\n\n[back](../01a/#goal)"),
       "1 - F/LA - L/LA - 01B - Comic.svg" -> "<svg/>"
     ) ++ extra
     files.foreach { (name, text) =>
@@ -59,6 +60,23 @@ class SiteTest extends AnyFlatSpec with Matchers with LoneElement:
     Files.exists(root.resolve("la/01a/LA - 01A - Comic.svg")) shouldBe true
     Files.exists(root.resolve("la/01b/LA - 01B - Comic.svg")) shouldBe true
     Files.exists(root.resolve("1 - F/LA - L/LA - 01A - Comic.svg")) shouldBe false
+  }
+
+  it should "drop a lesson's picture that no page links, rather than publish it" in {
+    val root = site("1 - F/LA - L/LA - 01A_1 - Comic.png" -> "png", "1 - F/LA - L/LA - 01B - Comic_v2.png" -> "png")
+    assembled(root)
+    Site.walk(root).map(_.getFileName.toString).filter(_.endsWith(".png")) shouldBe empty
+    Files.exists(root.resolve("la/01a/LA - 01A - Comic.svg")) shouldBe true
+  }
+
+  it should "keep a picture that another lesson links" in {
+    val root = site(
+      "1 - F/LA - L/LA - 01A_1 - Comic.png" -> "png",
+      "1 - F/LA - L/LA - 01B - Products.md" ->
+        page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg) ![alt](../01a/LA%20-%2001A_1%20-%20Comic.png)")
+    )
+    assembled(root) shouldBe ((Vector.empty, 4))
+    Files.exists(root.resolve("la/01a/LA - 01A_1 - Comic.png")) shouldBe true
   }
 
   "offences" should "accept a clean site" in {

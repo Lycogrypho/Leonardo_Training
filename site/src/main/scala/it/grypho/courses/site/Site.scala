@@ -31,6 +31,13 @@ object Page:
           case _ => None
       }.toMap
 
+/** What [[Supporting.place]] did: the files moved beside their pages, and those dropped.
+ *
+ *  @param moved   one line per file moved, from and to, relative to the output root
+ *  @param dropped the files deleted because no page links them, relative to the output root
+ */
+final case class Placed(moved: Vector[String], dropped: Vector[String])
+
 /** Moves each lesson's supporting files beside the page that shows them.
  *
  *  A lesson is edited at `1 - Foundations/LA - Linear Algebra/LA - 01A - <title>.md`, with its
@@ -38,6 +45,10 @@ object Page:
  *  The page is published at its permalink, `/la/01a/`, where that bare name would 404. So every
  *  file that shares the page's code and number (`LA - 01A - Comic.svg`, the naming rule of
  *  CLAUDE.md) moves to the permalink's directory, and the same link works in both places.
+ *
+ *  **A file no page links is dropped, not published** (D_0109). The course folders also hold the
+ *  author's alternatives and old variants (`LA - 06A_2 - Comic.png`, `Comic_v2.png`) while the
+ *  pictures are chosen; on 2026-12-10 they were 100 files and 591 of the site's 744 MB.
  */
 object Supporting:
 
@@ -50,14 +61,16 @@ object Supporting:
     case LessonName(id) => Some(id)
     case _              => None
 
-  /** Moves the supporting files of every page that has a permalink of its own.
+  /** Moves the linked supporting files of every page that has a permalink of its own, and
+   *  deletes the ones no page links.
    *
    *  @param root  mdoc's output directory
    *  @param pages the pages under it
-   *  @return one line per file moved, from and to, relative to `root`
+   *  @return what was moved and what was dropped
    */
-  def place(root: Path, pages: Seq[Page]): Vector[String] =
-    pages.toVector.flatMap { page =>
+  def place(root: Path, pages: Seq[Page]): Placed =
+    val linked = linkedNames(pages)
+    val outcomes = pages.toVector.flatMap { page =>
       val target = page.permalink.map(_.stripPrefix("/")).filter(_.nonEmpty)
       (target, lessonOf(page.file.getFileName.toString)) match
         case (Some(dir), Some(id)) =>
@@ -66,13 +79,31 @@ object Supporting:
             .filter(f => Files.isRegularFile(f) && !f.toString.endsWith(".md"))
             .filter(f => lessonOf(f.getFileName.toString).contains(id))
             .map { f =>
-              val to = root.resolve(dir).resolve(f.getFileName.toString)
-              Files.createDirectories(to.getParent)
-              Files.move(f, to, StandardCopyOption.REPLACE_EXISTING)
-              s"${Site.relative(root, f)} -> ${Site.relative(root, to)}"
+              val name = f.getFileName.toString
+              if linked(name) then
+                val to = root.resolve(dir).resolve(name)
+                Files.createDirectories(to.getParent)
+                Files.move(f, to, StandardCopyOption.REPLACE_EXISTING)
+                Left(s"${Site.relative(root, f)} -> ${Site.relative(root, to)}")
+              else
+                Files.delete(f)
+                Right(Site.relative(root, f))
             }
         case _ => Vector.empty
     }
+    val (moved, dropped) = outcomes.partitionMap(identity)
+    Placed(moved, dropped)
+
+  /** The file names the pages link, decoded, whatever the directory in the link: a supporting
+   *  file is published only if one of them names it. A target that cannot be decoded is skipped
+   *  here; the link check reports it.
+   */
+  private[site] def linkedNames(pages: Seq[Page]): Set[String] =
+    pages.iterator
+      .flatMap(page => Links.targetsOf(Files.readString(page.file, UTF_8)))
+      .flatMap((target, _) => scala.util.Try(Links.decode(target.takeWhile(c => c != '#' && c != '?'))).toOption)
+      .map(_.split('/').last)
+      .toSet
 
 /** Refuses a page or a link that the published site would get wrong.
  *
@@ -117,7 +148,7 @@ object Links:
     page.permalink.getOrElse("/" + Site.relative(root, page.file).stripSuffix(".md") + ".html")
 
   /** Percent-decoding of a URL path. `+` stays a plus: it is a space only in form encoding. */
-  private def decode(path: String): String =
+  private[site] def decode(path: String): String =
     java.net.URLDecoder.decode(path.replace("+", "%2B"), UTF_8)
 
   /** `path` with its `.` and `..` segments resolved; a trailing slash is kept. */
@@ -190,8 +221,8 @@ object Site:
 @main def assemble(args: String*): Unit =
   val root  = Paths.get(args.headOption.getOrElse("target/mdoc")).toAbsolutePath.normalize
   val pages = Site.walk(root).filter(_.toString.endsWith(".md")).map(Page.read)
-  val moved = Supporting.place(root, pages)
-  println(s"${moved.size} supporting file(s) moved beside their pages")
+  val placed = Supporting.place(root, pages)
+  println(s"${placed.moved.size} supporting file(s) moved beside their pages, ${placed.dropped.size} dropped as linked by no page")
   val (found, checked) = Links.offences(root)
   found.foreach(println)
   println(s"$checked page(s) checked, ${found.size} problem(s)")
