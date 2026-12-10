@@ -113,6 +113,24 @@ class SiteTest extends AnyFlatSpec with Matchers with LoneElement:
     assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", body)))._1 shouldBe empty
   }
 
+  it should "report a malformed percent escape, naming the page, rather than abort" in {
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" ->
+      page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg) [x](100%.html)")))
+    found.loneElement should (include("LA - 01B - Products.md:") and include("malformed"))
+  }
+
+  it should "close a fence only on its own marker, so a ``` line inside ~~~ hides nothing" in {
+    val body = "![comic](LA%20-%2001B%20-%20Comic.svg)\n~~~\n```\n~~~\n[x](../02/)"
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", body)))
+    found.loneElement should include("resolves to /la/02/")
+  }
+
+  it should "keep a ``` sample inside a four-backtick fence unchecked" in {
+    val body = "![comic](LA%20-%2001B%20-%20Comic.svg)\n````\n```\n[c](nowhere/)\n```\n````\n[x](../02/)"
+    val (found, _) = assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", body)))
+    found.loneElement should include("resolves to /la/02/")
+  }
+
   private val checked = "\n\n*Checked against Leonardo 3.9.0.*"
 
   /** The miniature site's convention breaches, its lessons stating the pin unless replaced. */

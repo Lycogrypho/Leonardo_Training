@@ -5,16 +5,19 @@ import java.nio.file.{Files, Path, Paths, StandardCopyOption}
 import scala.jdk.CollectionConverters.*
 import scala.util.Using
 
-/** A page of mdoc's output, with the front matter Jekyll will read from it. */
-final case class Page(file: Path, frontMatter: Map[String, String]):
+/** A page of mdoc's output, read once: its text, and the front matter Jekyll will read from it. */
+final case class Page(file: Path, text: String):
+
+  /** The front matter's flat keys. */
+  lazy val frontMatter: Map[String, String] = Page.frontMatterOf(text)
 
   /** The URL the page is published at, if it states one. */
   def permalink: Option[String] = frontMatter.get("permalink")
 
 object Page:
 
-  /** Reads a page's front matter. */
-  def read(file: Path): Page = Page(file, frontMatterOf(Files.readString(file, UTF_8)))
+  /** Reads a page. */
+  def read(file: Path): Page = Page(file, Files.readString(file, UTF_8))
 
   /** The `key: value` lines between the opening `---` and the next, quotes stripped; empty when
    *  the text does not open with front matter. Only flat keys are read, which is all a course
@@ -100,7 +103,7 @@ object Supporting:
    */
   private[site] def linkedNames(pages: Seq[Page]): Set[String] =
     pages.iterator
-      .flatMap(page => Links.targetsOf(Files.readString(page.file, UTF_8)))
+      .flatMap(page => Links.targetsOf(page.text))
       .flatMap((target, _) => scala.util.Try(Links.decode(target.takeWhile(c => c != '#' && c != '?'))).toOption)
       .map(_.split('/').last)
       .toSet
@@ -178,11 +181,10 @@ object Links:
       case (url, ps) if ps.size > 1 => s"$url is the permalink of ${ps.map(p => Site.relative(root, p.file)).mkString(" and ")}"
     }.toVector
 
-    val linkProblems = pages.flatMap { page =>
-      val url  = urlOf(root, page)
-      val base = url.take(url.lastIndexOf('/') + 1)
-      targetsOf(Files.readString(page.file, UTF_8)).flatMap { (target, line) =>
-        val path = decode(target.takeWhile(c => c != '#' && c != '?'))
+    /** The problem with one decoded link target of `page`, if any. */
+    def problemWith(page: Page, target: String, line: Int, path: String): Option[String] =
+        val url  = urlOf(root, page)
+        val base = url.take(url.lastIndexOf('/') + 1)
         if path.isEmpty then None
         else if path.startsWith("/") then
           Some(s"${where(page, line)}: '$target' is site-absolute, so it misses the site's base path; link relatively")
@@ -194,6 +196,13 @@ object Links:
           val resolved = normalize(base + path)
           val found = urls.contains(resolved) || urls.contains(resolved + "/") || static.contains(resolved)
           Option.when(!found)(s"${where(page, line)}: broken link '$target', which resolves to $resolved")
+
+    // A `%` that starts no escape is reported, not thrown: the build names the page and line.
+    val linkProblems = pages.flatMap { page =>
+      targetsOf(page.text).flatMap { (target, line) =>
+        scala.util.Try(decode(target.takeWhile(c => c != '#' && c != '?'))).toEither match
+          case Left(_)     => Some(s"${where(page, line)}: malformed percent escape in '$target'")
+          case Right(path) => problemWith(page, target, line, path)
       }
     }
     (pageProblems ++ duplicates ++ linkProblems, pages.size)
@@ -221,7 +230,7 @@ object Conventions:
    */
   def offences(root: Path, pages: Seq[Page], pin: String): Vector[String] =
     pages.toVector.flatMap { page =>
-      val text = Files.readString(page.file, UTF_8)
+      val text = page.text
       def where(line: Int) = s"${Site.relative(root, page.file)}:$line"
       val traces = Site.unfenced(text).flatMap { (line, n) =>
         InternalId.findAllIn(line).map(id => s"${where(n)}: internal ID $id on a published page").toVector ++
@@ -246,15 +255,22 @@ object Conventions:
 
 object Site:
 
-  private val Fence = """^\s*(?:```|~~~)""".r
+  /** A fence line: its marker, three or more backticks or tildes, and what follows it. */
+  private val Fence = """^\s*(`{3,}|~{3,})(.*)$""".r
 
-  /** The lines of `text` outside fenced blocks, each with its 1-based number. */
+  /** The lines of `text` outside fenced blocks, each with its 1-based number.
+   *
+   *  As in CommonMark, a fence closes only on a line of the same character, at least as long as
+   *  the opening marker, with nothing after it (D_0111): a ```` ``` ```` sample inside a `~~~` or
+   *  a four-backtick fence stays inside.
+   */
   def unfenced(text: String): Vector[(String, Int)] =
-    text.linesIterator.zipWithIndex.foldLeft((Vector.empty[(String, Int)], false)) {
-      case ((acc, inFence), (line, i)) =>
-        if Fence.findFirstIn(line).isDefined then (acc, !inFence)
-        else if inFence then (acc, inFence)
-        else (acc :+ (line -> (i + 1)), inFence)
+    text.linesIterator.zipWithIndex.foldLeft((Vector.empty[(String, Int)], Option.empty[String])) {
+      case ((acc, None), (Fence(marker, _), _))  => (acc, Some(marker))
+      case ((acc, None), (line, i))              => (acc :+ (line -> (i + 1)), None)
+      case ((acc, Some(open)), (Fence(marker, rest), _))
+          if marker.head == open.head && marker.length >= open.length && rest.isBlank => (acc, None)
+      case ((acc, open), _)                      => (acc, open)
     }._1
 
   /** Every regular file under `root`. */
