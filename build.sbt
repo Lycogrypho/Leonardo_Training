@@ -89,9 +89,10 @@ lazy val courses = (project in file("site"))
     }
   )
 
-// Stage, mdoc, then the supporting files beside their pages and the link check, which fails the
-// build on a problem.
+// Stage, mdoc, then the supporting files beside their pages, the link check and the conventions
+// check, which fail the build on a problem. The pin, not the rendered version, goes to the
+// conventions check: a page states the release it was checked against, and a preview checks none.
 addCommandAlias(
   "site",
-  "courses/stageSources; courses/mdoc; courses/runMain it.grypho.courses.site.assemble target/mdoc"
+  s"courses/stageSources; courses/mdoc; courses/runMain it.grypho.courses.site.assemble target/mdoc $LeonardoPin"
 )

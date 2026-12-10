@@ -123,8 +123,6 @@ object Links:
   /** Markdown `](target)`, with an optional title, and HTML `src="…"` and `href="…"`. */
   private val Targets = """\]\(([^)\s]+)(?:\s+"[^"]*")?\)|(?:src|href)="([^"\s]+)"""".r
 
-  private val Fence = """^\s*(?:```|~~~)""".r
-
   private def external(target: String): Boolean =
     target.startsWith("#") || target.startsWith("//") || target.startsWith("@") ||
       target.matches("""^[a-zA-Z][a-zA-Z0-9+.-]*:.*""")
@@ -134,14 +132,10 @@ object Links:
    *  @return each target with the 1-based line it is on
    */
   private[site] def targetsOf(text: String): Vector[(String, Int)] =
-    text.linesIterator.zipWithIndex.foldLeft((Vector.empty[(String, Int)], false)) {
-      case ((acc, inFence), (line, i)) =>
-        if Fence.findFirstIn(line).isDefined then (acc, !inFence)
-        else if inFence then (acc, inFence)
-        else
-          val hits = Targets.findAllMatchIn(line).map(m => Option(m.group(1)).getOrElse(m.group(2)))
-          (acc ++ hits.filterNot(external).map(t => (t, i + 1)), inFence)
-    }._1
+    Site.unfenced(text).flatMap { (line, n) =>
+      Targets.findAllMatchIn(line).map(m => Option(m.group(1)).getOrElse(m.group(2)))
+        .filterNot(external).map(t => (t, n))
+    }
 
   /** The URL Jekyll gives a page: its permalink, or its path with `.html` for `.md`. */
   private[site] def urlOf(root: Path, page: Page): String =
@@ -204,7 +198,64 @@ object Links:
     }
     (pageProblems ++ duplicates ++ linkProblems, pages.size)
 
+/** Refuses a published page that breaks a convention nothing else would catch (D_0110).
+ *
+ *  - **No workflow traces** (CLAUDE.md, the author's rule of 2026-10-24): an internal ID, four
+ *    digits after `F_`, `D_`, `L_` or `R_`, or a bold status line, outside fenced blocks. HTML
+ *    comments count, since they ship in the page's source.
+ *  - **Every lesson states the pin**: its closing "Checked against Leonardo N.N.N" line names
+ *    the release the build pins. The line is written by hand in each lesson, so a pin move that
+ *    misses a page would otherwise publish a false claim. A syllabus (`00`) has no such line.
+ */
+object Conventions:
+
+  private val InternalId     = """\b[FDLR]_\d{4}\b""".r
+  private val StatusLine     = """^\s*\*\*Status:\*\*""".r
+  private val CheckedAgainst = """Checked against Leonardo ([0-9][^\s*]*?)\.?\*""".r
+
+  /** Every breach, as one message each.
+   *
+   *  @param root  mdoc's output directory
+   *  @param pages the pages under it
+   *  @param pin   the Leonardo release every lesson states it was checked against
+   */
+  def offences(root: Path, pages: Seq[Page], pin: String): Vector[String] =
+    pages.toVector.flatMap { page =>
+      val text = Files.readString(page.file, UTF_8)
+      def where(line: Int) = s"${Site.relative(root, page.file)}:$line"
+      val traces = Site.unfenced(text).flatMap { (line, n) =>
+        InternalId.findAllIn(line).map(id => s"${where(n)}: internal ID $id on a published page").toVector ++
+          StatusLine.findFirstIn(line).map(_ => s"${where(n)}: a status line on a published page")
+      }
+      val release =
+        if !isLesson(page) then None
+        else
+          CheckedAgainst.findFirstMatchIn(text) match
+            case None =>
+              Some(s"${where(1)}: no \"Checked against Leonardo $pin\" line")
+            case Some(m) if m.group(1) != pin =>
+              val line = text.substring(0, m.start).count(_ == '\n') + 1
+              Some(s"${where(line)}: checked against Leonardo ${m.group(1)}, but the pin is $pin")
+            case _ => None
+      traces ++ release
+    }
+
+  /** A lesson page, as opposed to a syllabus or a page outside the courses. */
+  private def isLesson(page: Page): Boolean =
+    Supporting.lessonOf(page.file.getFileName.toString).exists(id => !id.endsWith(" - 00"))
+
 object Site:
+
+  private val Fence = """^\s*(?:```|~~~)""".r
+
+  /** The lines of `text` outside fenced blocks, each with its 1-based number. */
+  def unfenced(text: String): Vector[(String, Int)] =
+    text.linesIterator.zipWithIndex.foldLeft((Vector.empty[(String, Int)], false)) {
+      case ((acc, inFence), (line, i)) =>
+        if Fence.findFirstIn(line).isDefined then (acc, !inFence)
+        else if inFence then (acc, inFence)
+        else (acc :+ (line -> (i + 1)), inFence)
+    }._1
 
   /** Every regular file under `root`. */
   def walk(root: Path): Vector[Path] =
@@ -216,14 +267,17 @@ object Site:
 
 /** Prepares mdoc's output for Jekyll, and fails when the site would publish a broken link.
  *
- *  @param args mdoc's output directory; `target/mdoc` when absent
+ *  @param args mdoc's output directory (`target/mdoc` when absent), then the Leonardo pin, which
+ *              every lesson's "Checked against" line must name
  */
 @main def assemble(args: String*): Unit =
   val root  = Paths.get(args.headOption.getOrElse("target/mdoc")).toAbsolutePath.normalize
   val pages = Site.walk(root).filter(_.toString.endsWith(".md")).map(Page.read)
   val placed = Supporting.place(root, pages)
   println(s"${placed.moved.size} supporting file(s) moved beside their pages, ${placed.dropped.size} dropped as linked by no page")
-  val (found, checked) = Links.offences(root)
+  val pin   = args.lift(1).getOrElse(sys.error("assemble: the Leonardo pin is the second argument"))
+  val (broken, checked) = Links.offences(root)
+  val found = broken ++ Conventions.offences(root, pages, pin)
   found.foreach(println)
   println(s"$checked page(s) checked, ${found.size} problem(s)")
   if found.nonEmpty then sys.exit(1)

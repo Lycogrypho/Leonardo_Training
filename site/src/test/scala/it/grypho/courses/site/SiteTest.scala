@@ -113,6 +113,50 @@ class SiteTest extends AnyFlatSpec with Matchers with LoneElement:
     assembled(site("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", body)))._1 shouldBe empty
   }
 
+  private val checked = "\n\n*Checked against Leonardo 3.9.0.*"
+
+  /** The miniature site's convention breaches, its lessons stating the pin unless replaced. */
+  private def breaches(extra: (String, String)*): Vector[String] =
+    val lessons = Seq(
+      "1 - F/LA - L/LA - 01A - Vectors.md" -> page("LA 01A", "/la/01a/", "![comic](LA%20-%2001A%20-%20Comic.svg)" + checked),
+      "1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg)" + checked)
+    )
+    val root = site(lessons ++ extra*)
+    Conventions.offences(root, Site.walk(root).filter(_.toString.endsWith(".md")).map(Page.read), "3.9.0")
+
+  "Conventions" should "accept lessons that state the pin and pages without workflow traces" in {
+    breaches() shouldBe empty
+  }
+
+  it should "refuse an internal ID on a published page" in {
+    breaches("0 - Introduction/01 - How to study.md" -> page("How to study", "/how-to-study/", "As D_0061 decided."))
+      .loneElement should include("D_0061")
+  }
+
+  it should "refuse a status line" in {
+    breaches("0 - Introduction/01 - How to study.md" -> page("How to study", "/how-to-study/", "**Status:** requested"))
+      .loneElement should include("status line")
+  }
+
+  it should "ignore an ID inside a fenced sample" in {
+    breaches("0 - Introduction/01 - How to study.md" -> page("How to study", "/how-to-study/", "```text\nL_0001\n```")) shouldBe empty
+  }
+
+  it should "refuse a lesson checked against another release" in {
+    breaches("1 - F/LA - L/LA - 01B - Products.md" ->
+      page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg)\n\n*Checked against Leonardo 3.8.3.*"))
+      .loneElement should include("3.8.3")
+  }
+
+  it should "refuse a lesson that states no release" in {
+    breaches("1 - F/LA - L/LA - 01B - Products.md" -> page("LA 01B", "/la/01b/", "![comic](LA%20-%2001B%20-%20Comic.svg)"))
+      .loneElement should include("Checked against")
+  }
+
+  it should "not ask a syllabus for the line" in {
+    breaches("1 - F/LA - L/LA - 00 - Syllabus.md" -> page("LA", "/la/", "Lessons.")) shouldBe empty
+  }
+
   "normalize" should "resolve dot segments and keep the trailing slash" in {
     Links.normalize("/la/01a/../../how-to-study/") shouldBe "/how-to-study/"
     Links.normalize("/la/./01a/x.svg") shouldBe "/la/01a/x.svg"
