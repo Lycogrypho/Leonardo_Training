@@ -1,7 +1,7 @@
 ---
 title: "CA 08B - Taylor series"
 permalink: /ca/08b/
-nav_order: 19
+nav_order: 26
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -13,7 +13,7 @@ compute numbers, high derivatives and limits, with the error under control.
 
 **Before you start**
 
-- **Prerequisites:** [CA 08A](../08a/) (power series and their radius) and [CA 03B](../03b/)
+- **Prerequisites:** [CA 08A](../08a/) (power series and their radius) and [CA 03C](../03c/)
   (Taylor polynomials and the error of the approximation).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus*,
   [section 3.6, Taylor Series](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-8.html),
@@ -52,7 +52,7 @@ Answer on paper before opening the answers.
 
 1. `∑ (-1)ⁿ xⁿ = 1 - x + x² - …`, the geometric series with ratio `-x`, on `(-1, 1)` (CA 08A).
 2. `2`: the ratio of coefficients is `1/2`, and the series is geometric with ratio `x/2` (CA 08A).
-3. `x - x³/6`: the derivatives of `sin` at `0` cycle through `0, 1, 0, -1` (CA 03B).
+3. `x - x³/6`: the derivatives of `sin` at `0` cycle through `0, 1, 0, -1` (CA 03C).
 
 </details>
 
@@ -60,7 +60,7 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 
 ## Introduction
 
-CA 03B stopped a Taylor polynomial at some degree and measured the error. A Taylor series never
+CA 03C stopped a Taylor polynomial at some degree and measured the error. A Taylor series never
 stops. Where the error tends to `0` as the degree grows, the series *is* the function, and the
 function can be computed, differentiated, integrated and compared as if it were a polynomial.
 That is how `π` was computed to a hundred digits by hand, and it is how a limit such as
@@ -85,7 +85,7 @@ before going on.
 
 **Key idea.**
 
-- The **Taylor series** of `f` at `a` is `∑ f⁽ⁿ⁾(a)/n! · (x - a)ⁿ`: the Taylor polynomial of CA 03B,
+- The **Taylor series** of `f` at `a` is `∑ f⁽ⁿ⁾(a)/n! · (x - a)ⁿ`: the Taylor polynomial of CA 03C,
   never stopped (CLP-2, Definition 3.6.4). At `a = 0` it is the **Maclaurin series**.
 - It equals `f(x)` exactly where the error `Eₙ(x) = f(x) - Tₙ(x)` tends to `0`. The Lagrange form
   `Eₙ(x) = f⁽ⁿ⁺¹⁾(c)/(n + 1)! · (x - a)ⁿ⁺¹`, for some `c` between `a` and `x` (Equation 3.6.3),
@@ -191,7 +191,7 @@ Study them before going on.
 
 - **Numbers:** a series evaluated inside its interval gives a number to any accuracy. When the
   series alternates and its terms decrease to `0`, the error is less than the first term left out
-  (CA 07B); otherwise use the Lagrange form.
+  (CA 07C); otherwise use the Lagrange form.
 - **Speed** depends on the distance from the centre: the arctangent series at `1/√3` gains about
   half a digit per term, while at `1` a thousand terms give three digits.
 - **Derivatives:** the coefficient of `(x - a)ⁿ` is `f⁽ⁿ⁾(a)/n!`, so `f⁽ⁿ⁾(a) = n!` times that

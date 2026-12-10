@@ -1,7 +1,7 @@
 ---
 title: "CA 08A - Power series"
 permalink: /ca/08a/
-nav_order: 18
+nav_order: 25
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -13,8 +13,8 @@ series from the geometric series by substitution, differentiation and integratio
 
 **Before you start**
 
-- **Prerequisites:** [CA 07B](../07b/) (the ratio test and the alternating series test),
-  [CA 07A](../07a/) (the geometric series) and [CA 03B](../03b/) (Taylor polynomials with
+- **Prerequisites:** [CA 07C](../07c/) (the ratio test and the alternating series test),
+  [CA 07A](../07a/) (the geometric series) and [CA 03C](../03c/) (Taylor polynomials with
   `maclaurin` and `taylor`).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus*,
   [section 3.5, Power Series](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-7.html),
@@ -52,10 +52,10 @@ Answer on paper before opening the answers.
 <summary>Answers</summary>
 
 1. Yes, by the ratio test: the ratio of consecutive terms is `(n + 1)/(2n)`, which tends to
-   `1/2 < 1` (CA 07B).
+   `1/2 < 1` (CA 07C).
 2. `3`: a geometric series with ratio `r = 2/3` sums to `1/(1 - r)` (CA 07A).
 3. `1 + x + x² + x³`: every derivative of `1/(1 - x)` at `0` is `n!`, so every coefficient is `1`
-   (CA 03B).
+   (CA 03C).
 
 </details>
 
@@ -94,7 +94,7 @@ Study it before going on.
   `L = ∞` (Equation 3.5.2). This is the ratio test applied to the series.
 - The **interval of convergence** is the set of `x` where the series converges: the open
   interval `(c - R, c + R)` plus whichever endpoints converge. The ratio test says nothing at
-  `|x - c| = R`; the endpoints need the tests of CA 07B.
+  `|x - c| = R`; the endpoints need the tests of CA 07B and 07C.
 - In Leonardo, `limit` takes a ratio of powers such as `2ⁿ⁺¹/2ⁿ` as typed, but leaves
   `(n + 1)!/n!` unevaluated: cancel the factorials by hand, then let `limit` find what is left.
 - The usual trap: the ratio is `Aₙ₊₁/Aₙ`, of the coefficients, and its limit is `1/R`, not `R`.
@@ -403,7 +403,7 @@ the end of
 ## Next
 
 [CA 08B](../08b/) turns the question around: given a function, which power series is its own? The
-answer is the Taylor series, the Taylor polynomials of CA 03B continued forever.
+answer is the Taylor series, the Taylor polynomials of CA 03C continued forever.
 
 ## Sources and licence
 

@@ -8,9 +8,8 @@ grand_parent: "Foundations"
 
 # CA 02B - The rules of differentiation
 
-**Goal:** differentiate sums, products, quotients, exponentials, trigonometric functions,
-compositions and logarithms by the rules, without a limit, and check a derivative found by hand
-against Leonardo's.
+**Goal:** differentiate sums, products, quotients, exponentials and trigonometric functions by
+the rules, without a limit, and check a derivative found by hand against Leonardo's.
 
 **Before you start**
 
@@ -20,16 +19,13 @@ against Leonardo's.
   [section 2.4, Arithmetic of Derivatives](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_2_4.html),
   [section 2.6, Using the Arithmetic of Derivatives](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_2_6.html),
   [section 2.7, Derivatives of Exponential Functions](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_exp_func.html),
-  [section 2.8, Derivatives of Trigonometric Functions](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_trig.html),
-  [section 2.9, the Chain Rule](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_chain_rule.html),
-  and [section 2.10, The Natural Logarithm](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_logs.html).
+  and [section 2.8, Derivatives of Trigonometric Functions](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_trig.html).
   [Section 2.5](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_proof_arith_deriv.html) proves
   the rules of 2.4: read it if you want the proofs.
 - **Alternatives:** Hartman et al., *APEX Calculus*,
-  [2.3, Basic Differentiation Rules](https://opentext.uleth.ca/apex-calculus/sec_basic_diff_rules.html),
-  [2.4, The Product and Quotient Rules](https://opentext.uleth.ca/apex-calculus/sec_prod_quot_rules.html),
-  and [2.5, The Chain Rule](https://opentext.uleth.ca/apex-calculus/sec_chainrule.html).
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
+  [2.3, Basic Differentiation Rules](https://opentext.uleth.ca/apex-calculus/sec_basic_diff_rules.html)
+  and [2.4, The Product and Quotient Rules](https://opentext.uleth.ca/apex-calculus/sec_prod_quot_rules.html).
+- **Time:** two sessions of about 25 minutes, ten minutes for "Where the habit fails", and
   fifteen for the warm-up, the recall and the mixed practice.
 
 **You will use:** [`expand`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#repl-session-commands)
@@ -71,21 +67,20 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 ## Introduction
 
 Computing every derivative from its limit, as CA 02A did, would be slow and fragile. This lesson
-collects the rules that replace the limit. A handful of derivatives (powers, `eˣ`, `sin`, `cos`,
-`ln`) plus four ways of combining functions (sums, products, quotients, compositions) reach every
-formula built from them. Leonardo's `derive` uses the same rules, so its answer and yours can be
-compared line by line.
+collects the rules that replace the limit: a handful of derivatives (powers, `eˣ`, `sin`, `cos`)
+and three ways of combining functions (sums, products and quotients). [CA 02C](../02c/) adds the
+fourth, composition, and the logarithm. Leonardo's `derive` uses the same rules, so its answer
+and yours can be compared line by line.
 
 Think of a formula as a machine assembled from parts. Differentiating it is taking it apart: find
-the last joint that was made, a product, a quotient or a composition, and apply that joint's rule.
+the last joint that was made, a sum, a product or a quotient, and apply that joint's rule.
 Each rule asks for the derivatives of the parts, so you open them in turn, until only parts with
 known derivatives are left on the bench.
 
 ![Two panels. Left: a mechanic in overalls faces a large machine whose front panel reads x² sin(x) / (1 + eˣ), and says that there are no limits today: find the last joint, and use its rule. Right: the machine lies taken apart on a workbench, in boxes labelled quotient, product, x², sin x and 1 + eˣ, and the mechanic says that every part has a rule and that the derivative is the parts put back together.](CA%20-%2002B%20-%20Comic.svg)
 
-The lesson has three cycles: **sums, products and quotients**, **exponentials and trigonometric
-functions**, then **the chain rule and the logarithm**. A last section shows the rule that
-intuition gets wrong.
+The lesson has two cycles: **sums, products and quotients**, then **exponentials and
+trigonometric functions**. A last section shows the rule that intuition gets wrong.
 
 ## Sums, products and quotients
 
@@ -201,7 +196,7 @@ proofs in 2.8 are optional; its results are not. Study them before going on.
 
 - The derivative of `aˣ` is `C(a)·aˣ`, where `C(a)` is the limit of `(aʰ - 1)/h` as `h → 0`. The
   number `e` is the base with `C(e) = 1`, so `(eˣ)' = eˣ` (Theorem 2.7.5); section 2.10 shows
-  that `C(a) = ln a`.
+  that `C(a) = ln a` ([CA 02C](../02c/)).
 - Type `eˣ` as `exp(x)` or as `e^x`: the name `e` is Euler's number, kept exact. `ln(2)` is
   irrational, and prints as a decimal.
 - `(sin x)' = cos x`, `(cos x)' = -sin x`, `(tan x)' = sec²x = 1/cos²x`, and the reciprocal
@@ -272,90 +267,6 @@ lesson.show("derive(sin(x)^2 + cos(x)^2, x)")
 
 </details>
 
-## The chain rule and the logarithm
-
-**Read:** CLP-1, [section 2.9](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_chain_rule.html)
-and [section 2.10](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_logs.html). Study
-them before going on.
-
-**Key idea.**
-
-- **Chain rule:** `(f(g(x)))' = f'(g(x))·g'(x)` (Theorem 2.9.3); in Leibniz's notation,
-  `dy/dx = dy/du · du/dx`. Differentiate the outside, keep the inside, multiply by the derivative
-  of the inside.
-- `(ln x)' = 1/x` for `x > 0` (Theorem 2.10.1), and `(ln|x|)' = 1/x` for every `x ≠ 0` (Example
-  2.10.4). Then `(aˣ)' = ln(a)·aˣ` (Corollary 2.10.6).
-- CLP writes `log` for the natural logarithm. In Leonardo the natural logarithm is `ln`, and
-  `log` is the logarithm to base 10.
-- **Logarithmic differentiation** handles a variable exponent: `ln(xˣ) = x ln x`, so
-  `(xˣ)' = xˣ(ln x + 1)`.
-- The usual trap: forgetting the factor `g'(x)`.
-
-**Worked example.** CLP-1's Examples 2.9.7, 2.9.11 and 2.9.12. *Predict* the factor that each
-chain rule adds, then compare:
-
-```scala mdoc:passthrough
-lesson.show("derive(cos(3*x - 2), x)", "derive((1 + 3*x)^75, x)", "derive(sin(x^2), x)")
-```
-
-The added factors are `3`, `3` and `2x`, and `75·3 = 225` gives the book's `225(1 + 3x)⁷⁴`.
-Example 2.9.13 composes three functions, `∛(sin(x²))`:
-
-```scala mdoc:passthrough
-lesson.show("derive(sin(x^2)^(1/3), x)")
-```
-
-Leonardo writes the power rule as `(1/3)·u^(-2/3)·u'`, with `u = sin(x²)` and
-`u' = cos(x²)·2x`: the book's `(2x/3)·cos(x²)/sin(x²)^(2/3)`.
-
-The logarithm, from Examples 2.10.2 and 2.10.4, then the base-10 `log` and `xˣ`:
-
-```scala mdoc:passthrough
-lesson.show("derive(ln(x), x)", "derive(ln(3*x), x)", "derive(ln(abs(x)), x)", "derive(log(x), x)",
-            "derive(x^x, x)")
-```
-
-`3/(3x) = 1/x`: since `ln 3x = ln 3 + ln x`, the constant `3` changes nothing. `x/|x|/|x|` is
-`1/x` for every `x ≠ 0`, on both sides of `0`. The base-10 logarithm brings the factor
-`1/ln 10`, and `xˣ(ln x + 1.0)` is `xˣ(ln x + 1)`, as its note says.
-
-**Your turn.**
-
-1. *By hand, then check.* Differentiate `(x² + 2)⁵`. (CLP-1, section 2.9, exercise 4.)
-2. *With the tool.* A particle has position `s(t) = e^(t³ - 7t² + 8t)`. When is its velocity zero?
-   (CLP-1, section 2.9, exercise 16.) The link below opens the REPL with `s`
-   defined.
-3. *Explain why.* Why does `derive(log(x), x)` print `1/(x·2.30259)` rather than `1/x`?
-
-```scala mdoc:passthrough
-lesson.prepare("s := exp(t^3 - 7*t^2 + 8*t)")
-```
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** The derivative is `10x(x² + 2)⁴`: the outer power gives `5(x² + 2)⁴`, and the inside
-adds `2x`. The difference from Leonardo's answer expands to `0`:
-
-```scala mdoc:passthrough
-lesson.show("derive((x^2 + 2)^5, x)", "expand derive((x^2 + 2)^5, x) - 10*x*(x^2 + 2)^4")
-```
-
-**2.** At `t = 2/3` and at `t = 4`. The velocity is `e^(t³ - 7t² + 8t)·(3t² - 14t + 8)`, and an
-exponential is never `0`, so the velocity vanishes exactly where `3t² - 14t + 8 = 0`. `solve`
-binds its answers, `t_1` and `t_2`, so the block unsets them
-([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)):
-
-```scala mdoc:passthrough
-lesson.show("derive(s, t)", "solve(3*t^2 - 14*t + 8 = 0, t)", "unset t_1", "unset t_2")
-```
-
-**3.** In Leonardo `log` is the logarithm to base 10, and
-`(log₁₀ x)' = 1/(x ln 10)` (Corollary 2.10.6), with `ln 10 = 2.30259`. The natural logarithm,
-CLP's `log`, is Leonardo's `ln`, whose derivative is `1/x`.
-
-</details>
-
 ## Where the habit fails
 
 Linearity says that the derivative of a sum is the sum of the derivatives. The habit extends it
@@ -373,32 +284,33 @@ quotient has the same trap: `(f/g)'` is not `f'/g'`.
 
 Close this page and write down, without looking:
 
-1. the product, quotient and chain rules;
-2. the derivatives of `eˣ`, `aˣ`, `ln x`, `sin x`, `cos x` and `tan x`;
+1. the product and quotient rules;
+2. the derivatives of `eˣ`, `aˣ`, `sin x`, `cos x` and `tan x`;
 3. how to check a derivative found by hand against Leonardo's;
-4. the names Leonardo uses for `eˣ`, the natural logarithm and the base-10 logarithm.
+4. how to type `eˣ` in Leonardo.
 
 <details markdown="1">
 <summary>Compare with</summary>
 
-1. `(fg)' = f'g + fg'`; `(f/g)' = (f'g - fg')/g²`; `(f(g(x)))' = f'(g(x))·g'(x)`.
-2. `eˣ`; `ln(a)·aˣ`; `1/x`; `cos x`; `-sin x`; `sec²x = 1/cos²x`.
+1. `(fg)' = f'g + fg'`; `(f/g)' = (f'g - fg')/g²`, wherever `g ≠ 0`.
+2. `eˣ`; `ln(a)·aˣ`, which Leonardo prints with `ln a` as a decimal; `cos x`; `-sin x`;
+   `sec²x = 1/cos²x`.
 3. `expand` the difference when both are polynomials, or the numerator of a quotient; `simplify`
    it when an identity such as `sin²x + cos²x = 1` is involved; otherwise bind `x` to a number or
    two and compare with `==`.
-4. `exp(x)`, `ln(x)` and `log(x)`.
+4. `exp(x)`, or `e^x`: the name `e` is Euler's number.
 
 </details>
 
 ## Mixed practice
 
-1. Differentiate `sin(5x)/(1 + x²)`. (CLP-1, section 2.9, exercise 13.)
-2. Differentiate `ln(sec θ)`, and simplify. (CLP-1, section 2.10, exercise 9.)
-3. Compute the limit of `(x¹⁰ - 1024)/(x - 2)` as `x → 2` by recognising it as a derivative,
+1. Differentiate `x²·cos x`.
+2. Compute the limit of `(x¹⁰ - 1024)/(x - 2)` as `x → 2` by recognising it as a derivative,
    then check it with `limit`. (Modelled on CLP-1, section 2.6, exercise 19.)
-4. For which `x` is `x·eˣ` increasing, that is, where is its derivative positive? (CLP-1,
+3. For which `x` is `x·eˣ` increasing, that is, where is its derivative positive? (CLP-1,
    section 2.7, exercise 8.)
-5. Find the tangent line to `y = ln x` at `x = 1`.
+4. Compute the derivative of `x² - 5x` at `x = 4` as the limit of its difference quotient, as in
+   [CA 02A](../02a/), then check it with the rules.
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
 numbers are small.
@@ -406,38 +318,34 @@ numbers are small.
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** `(5cos(5x)(1 + x²) - 2x·sin(5x))/(1 + x²)²`: the quotient rule, with the chain rule giving
-`(sin 5x)' = 5 cos 5x`.
+**1.** `2x·cos x - x²·sin x`: the product rule, with `(cos x)' = -sin x`. Leonardo writes the
+second term as `x²·(-sin x)`:
 
 ```scala mdoc:passthrough
-lesson.show("derive(sin(5*x)/(1 + x^2), x)")
+lesson.show("derive(x^2*cos(x), x)")
 ```
 
-**2.** `tan θ`. The chain rule gives `(sec θ)'/sec θ = sec θ tan θ/sec θ`, and Leonardo cancels
-the common factor itself:
-
-```scala mdoc:passthrough
-lesson.show("derive(ln(sec(x)), x)")
-```
-
-**3.** `5120`. The quotient is the difference quotient of `x¹⁰` at `a = 2`, in the form
+**2.** `5120`. The quotient is the difference quotient of `x¹⁰` at `a = 2`, in the form
 `(f(x) - f(a))/(x - a)`, so the limit is `f'(2) = 10·2⁹ = 5120`:
 
 ```scala mdoc:passthrough
 lesson.show("limit((x^10 - 1024)/(x - 2), x, 2)", "derive(x^10, x)")
 ```
 
-**4.** For `x > -1`. The derivative is `eˣ + x·eˣ = (1 + x)eˣ`, and `eˣ > 0`, so its sign is
+**3.** For `x > -1`. The derivative is `eˣ + x·eˣ = (1 + x)eˣ`, and `eˣ > 0`, so its sign is
 the sign of `1 + x`:
 
 ```scala mdoc:passthrough
 lesson.show("derive(x*exp(x), x)", "solve(1 + x > 0, x)")
 ```
 
-**5.** `y = x - 1`: `ln 1 = 0`, and the slope is `1/1 = 1`.
+**4.** `3`. The difference quotient is
+`((4 + h)² - 5(4 + h) - (16 - 20))/h = (3h + h²)/h = 3 + h`, which tends to `3`; the rules give `2x - 5`, which is `3` at `x = 4`. The limit comes as the
+decimal `3.0`, with the exact `3` in its note, and the derivative is read at `4` by binding `x`:
 
 ```scala mdoc:passthrough
-lesson.show("ln(1)", "derive(ln(x), x)")
+lesson.show("limit(((4 + h)^2 - 5*(4 + h) - (4^2 - 5*4))/h, h, 0)", "x := 4", "derive(x^2 - 5*x, x)",
+            "unset x")
 ```
 
 </details>
@@ -447,16 +355,13 @@ lesson.show("ln(1)", "derive(ln(x), x)")
 CLP-1's exercises at the end of
 [section 2.4](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_2_4.html) (subsection 2.4.2),
 [section 2.6](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_2_6.html) (2.6.2),
-[section 2.7](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_exp_func.html) (2.7.3),
-[section 2.8](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_trig.html) (2.8.8),
-[section 2.9](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_chain_rule.html) (2.9.4) and
-[section 2.10](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_logs.html) (2.10.3).
+[section 2.7](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_exp_func.html) (2.7.3) and
+[section 2.8](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_diff_trig.html) (2.8.8).
 
 ## Next
 
-[CA 02C](../02c/) differentiates curves that are not graphs of a formula, through implicit
-differentiation, then the inverse trigonometric functions, the mean value theorem and
-derivatives of higher order.
+[CA 02C](../02c/) adds the last two rules: the chain rule, for one function inside another, and
+the derivative of the logarithm.
 
 ## Sources and licence
 
@@ -464,13 +369,12 @@ This lesson adapts Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*
 British Columbia, CC BY-NC-SA 4.0,
 [personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), and is shared under the same
 licence. The worked examples and some exercises take their functions from CLP-1: Examples 2.6.2,
-2.6.3, 2.6.11, 2.6.12, 2.7.1, 2.9.7, 2.9.11, 2.9.12, 2.9.13, 2.10.2 and 2.10.4; exercise 25 of
-section 2.2; exercises 7, 8 and 13 of section 2.6; exercises 8 and 10 of section 2.7; exercises
-5, 15 and 19 of section 2.8; exercises 4, 13 and 16 of section 2.9; and exercise 9 of section
-2.10. **Changes:** the derivatives are computed with Leonardo and checked at points or with
-`expand`; exercise 19 of section 2.6 is replaced by a smaller power; exercise 8 of section 2.7 is
-asked through the sign of the derivative; and the prose is this course's own. No passage of the
-book is reproduced. The warm-up, the exercise on `log`, and mixed practice 5 are the course's
-own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+2.6.3, 2.6.11, 2.6.12 and 2.7.1; exercise 25 of section 2.2; exercises 7, 8 and 13 of section
+2.6; exercises 8 and 10 of section 2.7; and exercises 5, 15 and 19 of section 2.8.
+**Changes:** the derivatives are computed with Leonardo and checked at points or with `expand`;
+exercise 19 of section 2.6 is replaced by a smaller power; exercise 8 of section 2.7 is asked
+through the sign of the derivative; and the prose is this course's own. No passage of the book is
+reproduced. The warm-up and mixed practice 1 and 4 are the course's own. The comic is the
+course's own, set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

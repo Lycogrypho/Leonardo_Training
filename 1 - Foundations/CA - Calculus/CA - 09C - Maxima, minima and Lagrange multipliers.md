@@ -1,7 +1,7 @@
 ---
 title: "CA 09C - Maxima, minima and Lagrange multipliers"
 permalink: /ca/09c/
-nav_order: 22
+nav_order: 29
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -14,7 +14,7 @@ under a constraint with Lagrange multipliers.
 
 **Before you start**
 
-- **Prerequisites:** [CA 09B](../09b/) (the gradient), [CA 03C](../03c/) (optimisation in one
+- **Prerequisites:** [CA 09B](../09b/) (the gradient), [CA 03E](../03e/) (optimisation in one
   variable), and [LA 08B](../../la/08b/) (the Hessian, definiteness and the second-derivative
   test).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-3 Multivariable Calculus*,
@@ -64,7 +64,7 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 
 Optimisation is where calculus pays its way: the cheapest box, the most profitable output, the
 closest point. In one variable you set the derivative to zero and checked the second derivative
-([CA 03C](../03c/)). In two variables you set the **gradient** to zero, and the second
+([CA 03E](../03e/)). In two variables you set the **gradient** to zero, and the second
 derivatives form a matrix, the Hessian, whose sign pattern decides the shape. Most real problems
 also come with a **constraint**, a budget or a surface the point must lie on, and Lagrange's
 method turns them into an equation for the gradient again.
@@ -324,7 +324,7 @@ Close this page and write down, without looking:
    How do the eigenvalues of its matrix, as in [LA 08A](../../la/08a/), predict the distances?
    (CLP-3, exercise 2.10.2.18.)
 3. Does `x² + y²` have a largest or smallest value on the hyperbola `xy = 1`? Answer by
-   substituting `y = 1/x`, as in [CA 03C](../03c/), and with `lagrange`. (CLP-3, exercise
+   substituting `y = 1/x`, as in [CA 03E](../03e/), and with `lagrange`. (CLP-3, exercise
    2.10.2.1.)
 4. Find and classify the critical points of `x³ - y³ - 2xy + 6`. (CLP-3, exercise 2.9.4.6.)
 5. Find the high and low points of `z = √(x² + y²)` on the square `|x| ≤ 1`, `|y| ≤ 1`. Why

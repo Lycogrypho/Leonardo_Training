@@ -1,13 +1,8 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>What leaves across the fence is what the sources inside give</title>
-  <desc id='desc'>Two panels. Left: an inspector with a clipboard stands outside the fence of a
-  field, where water crosses the fence outward, and says that twelve litres a minute go out across
-  the fence; the farmer, inside among three sprinklers labelled 3, 4 and 5, answers that his
-  sprinklers give 3 plus 4 plus 5, the same. Right: the field has no sprinklers, but water still
-  crosses the fence outward; the inspector asks where it comes from, and the farmer points at a
-  spring bubbling up at a single point in the middle.</desc>
+  <title id='title'>Flux counts the crowd through the turnstile, with the sign of the arrow</title>
+  <desc id='desc'>Two panels. Left: a crowd of stick figures walks from left to right through a turnstile in a fence; a sign on the turnstile carries an arrow n pointing the same way, and the counter reads plus 3. The box says that through along the arrow n, each person counts plus 1. Right: the same turnstile is mounted the other way round, its arrow n pointing left; the same crowd walks through from left to right, and the counter reads minus 3. The box says that turned around, the arrow n says out, and the same crowd counts minus 1 each. The caption says that flux counts the flow through a surface along its normal n, patch by patch; that flow along the surface does not count and flow against n counts negative; and that turning the normal around gives the same flow the opposite flux.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -22,75 +17,56 @@
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: the sprinklers -->
-    <!-- speech bubbles -->
-    <path d='M24,21 Q22,16 28,16 L194,17 Q200,17 200,23 L199,59 Q199,65 193,65 L84,65 L64,154 L72,65 L29,64 Q23,64 23,58 Z'/>
-    <path d='M168,79 Q166,74 172,74 L300,75 Q306,75 306,81 L305,115 Q305,121 299,121 L276,121 L266,160 L262,121 L173,120 Q167,120 167,114 Z'/>
-    <!-- the fence -->
-    <path d='M120,140 L300,141 L299,250 L121,249 Z'/>
-    <path d='M150,134 L150,146 M180,134 L180,146 M210,134 L210,146 M240,135 L240,147 M270,135 L270,147 M114,170 L126,170 M114,200 L126,200 M114,230 L126,230 M293,175 L305,175 M293,215 L305,215' stroke-width='2'/>
-    <!-- water leaving across the fence -->
-    <path d='M160,152 L160,124 M160,124 L154,133 M160,124 L166,133' stroke-width='2'/>
-    <path d='M228,152 L228,124 M228,124 L222,133 M228,124 L234,133' stroke-width='2'/>
-    <path d='M134,214 L102,214 M102,214 L111,208 M102,214 L111,220' stroke-width='2'/>
-    <path d='M286,196 L310,196 M310,196 L302,190 M310,196 L302,202' stroke-width='2'/>
-    <!-- sprinklers: a post and its spray -->
-    <path d='M152,244 L152,232 M144,226 Q152,216 160,226 M140,222 Q152,206 164,222' stroke-width='1.8'/>
-    <path d='M192,228 L192,216 M184,210 Q192,200 200,210 M180,206 Q192,190 204,206' stroke-width='1.8'/>
-    <path d='M232,244 L232,232 M224,226 Q232,216 240,226 M220,222 Q232,206 244,222' stroke-width='1.8'/>
-    <!-- the inspector, outside, with a clipboard -->
-    <circle cx='60' cy='168' r='10'/>
-    <path d='M60,178 L61,214'/>
-    <path d='M61,214 L51,248 M61,214 L71,248'/>
-    <path d='M60,190 L80,196 M60,194 L78,204'/>
-    <path d='M78,186 L92,190 L88,210 L74,206 Z' stroke-width='2'/>
-    <!-- the farmer, inside -->
-    <circle cx='266' cy='172' r='9'/>
-    <path d='M266,181 L267,212'/>
-    <path d='M267,212 L259,240 M267,212 L275,240'/>
-    <path d='M266,192 L250,200 M266,192 L282,186'/>
+    <!-- PANEL 1: the arrow points the way the crowd walks -->
+    <!-- the fence and the turnstile in its gap -->
+    <path d='M165,24 L165,92 M165,138 L165,196' stroke-width='4'/>
+    <circle cx='165' cy='115' r='5'/>
+    <path d='M165,115 L184,104 M165,115 L146,104 M165,115 L165,136'/>
+    <!-- the sign with the arrow n, and the counter -->
+    <rect x='172' y='30' width='50' height='24' stroke-width='2'/>
+    <path d='M178,42 L214,42 M214,42 L207,37 M214,42 L207,47'/>
+    <rect x='104' y='30' width='52' height='26' stroke-width='2'/>
+    <!-- the crowd -->
+    <circle cx='110' cy='112' r='8'/>
+    <path d='M110,120 L110,152 M110,152 L101,180 M110,152 L120,178 M110,130 L99,142 M110,130 L122,140'/>
+    <circle cx='220' cy='112' r='8'/>
+    <path d='M220,120 L220,152 M220,152 L211,180 M220,152 L230,178 M220,130 L209,142 M220,130 L232,140'/>
+    <circle cx='270' cy='112' r='8'/>
+    <path d='M270,120 L270,152 M270,152 L261,180 M270,152 L280,178 M270,130 L259,142 M270,130 L282,140'/>
+    <!-- the way the crowd walks -->
+    <path d='M70,200 L296,200 M296,200 L286,194 M296,200 L286,206' stroke-width='2'/>
+    <!-- narration box -->
+    <rect x='24' y='212' width='280' height='46' stroke-width='2'/>
 
-    <!-- PANEL 2: the spring -->
-    <path d='M338,21 Q336,16 342,16 L522,17 Q528,17 528,23 L527,59 Q527,65 521,65 L398,65 L378,154 L386,65 L343,64 Q337,64 337,58 Z'/>
-    <path d='M470,79 Q468,74 474,74 L614,75 Q620,75 620,81 L619,115 Q619,121 613,121 L590,121 L580,160 L576,121 L475,120 Q469,120 469,114 Z'/>
-    <path d='M434,140 L614,141 L613,250 L435,249 Z'/>
-    <path d='M464,134 L464,146 M494,134 L494,146 M524,134 L524,146 M554,135 L554,147 M584,135 L584,147 M428,170 L440,170 M428,200 L440,200 M428,230 L440,230 M607,175 L619,175 M607,215 L619,215' stroke-width='2'/>
-    <path d='M474,152 L474,124 M474,124 L468,133 M474,124 L480,133' stroke-width='2'/>
-    <path d='M542,152 L542,124 M542,124 L536,133 M542,124 L548,133' stroke-width='2'/>
-    <path d='M448,214 L416,214 M416,214 L425,208 M416,214 L425,220' stroke-width='2'/>
-    <!-- the spring: one point, with ripples -->
-    <ellipse cx='512' cy='222' rx='12' ry='5' stroke-width='1.8'/>
-    <ellipse cx='512' cy='222' rx='24' ry='10' stroke-width='1.5'/>
-    <path d='M512,218 Q508,206 512,198 M512,218 Q518,208 522,202 M512,218 Q504,210 500,204' stroke-width='1.5'/>
-    <!-- the inspector -->
-    <circle cx='374' cy='168' r='10'/>
-    <path d='M374,178 L375,214'/>
-    <path d='M375,214 L365,248 M375,214 L385,248'/>
-    <path d='M374,190 L394,196 M374,194 L392,204'/>
-    <path d='M392,186 L406,190 L402,210 L388,206 Z' stroke-width='2'/>
-    <!-- the farmer, pointing at the spring -->
-    <circle cx='580' cy='172' r='9'/>
-    <path d='M580,181 L581,212'/>
-    <path d='M581,212 L573,240 M581,212 L589,240'/>
-    <path d='M580,192 L546,212 M580,194 L594,204'/>
+    <!-- PANEL 2: the same turnstile, mounted the other way round -->
+    <path d='M479,24 L479,92 M479,138 L479,196' stroke-width='4'/>
+    <circle cx='479' cy='115' r='5'/>
+    <path d='M479,115 L498,104 M479,115 L460,104 M479,115 L479,136'/>
+    <rect x='486' y='30' width='50' height='24' stroke-width='2'/>
+    <path d='M528,42 L492,42 M492,42 L499,37 M492,42 L499,47'/>
+    <rect x='418' y='30' width='52' height='26' stroke-width='2'/>
+    <circle cx='424' cy='112' r='8'/>
+    <path d='M424,120 L424,152 M424,152 L415,180 M424,152 L434,178 M424,130 L413,142 M424,130 L436,140'/>
+    <circle cx='534' cy='112' r='8'/>
+    <path d='M534,120 L534,152 M534,152 L525,180 M534,152 L544,178 M534,130 L523,142 M534,130 L546,140'/>
+    <circle cx='584' cy='112' r='8'/>
+    <path d='M584,120 L584,152 M584,152 L575,180 M584,152 L594,178 M584,130 L573,142 M584,130 L596,140'/>
+    <path d='M384,200 L610,200 M610,200 L600,194 M610,200 L600,206' stroke-width='2'/>
+    <rect x='338' y='212' width='280' height='46' stroke-width='2'/>
   </g>
-  <circle cx='512' cy='222' r='3' fill='black'/>
   <g font-size='14' text-anchor='middle'>
-    <text x='111' y='37'>Out across the fence:</text>
-    <text x='111' y='55'>12 litres a minute.</text>
-    <text x='236' y='94'>My sprinklers:</text>
-    <text x='236' y='112'>3 + 4 + 5. Same!</text>
-    <text x='167' y='226' font-size='12'>3</text>
-    <text x='207' y='212' font-size='12'>4</text>
-    <text x='247' y='226' font-size='12'>5</text>
-    <text x='432' y='37'>No sprinklers, yet water</text>
-    <text x='432' y='55'>leaves. Where from?</text>
-    <text x='544' y='94'>A spring, at one</text>
-    <text x='544' y='112'>point in the middle.</text>
+    <text x='130' y='50' font-size='18'>+3</text>
+    <text x='232' y='47' font-size='16'>n</text>
+    <text x='164' y='231'>Through along the arrow n:</text>
+    <text x='164' y='250'>each person counts +1.</text>
+    <text x='444' y='50' font-size='18'>−3</text>
+    <text x='546' y='47' font-size='16'>n</text>
+    <text x='478' y='231'>Turned around, the arrow n says out:</text>
+    <text x='478' y='250'>the same crowd counts −1 each.</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>The flow out across the boundary equals the sources inside, added up: the divergence theorem.</text>
-    <text x='320' y='308'>Stokes and Green say the same of the spin: the work around an edge is the curl inside it.</text>
-    <text x='320' y='326'>The one condition: no hidden point inside where the field breaks, like a spring.</text>
+    <text x='320' y='290'>Flux counts the flow through a surface along its normal n, patch by patch.</text>
+    <text x='320' y='308'>Flow along the surface does not count; flow against n counts negative.</text>
+    <text x='320' y='326'>Turn the normal around and the same flow gives the opposite flux.</text>
   </g>
 </svg>

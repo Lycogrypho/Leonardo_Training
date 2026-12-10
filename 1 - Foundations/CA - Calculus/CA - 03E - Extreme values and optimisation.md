@@ -1,39 +1,34 @@
 ---
-title: "CA 03C - Optimisation and sketching graphs"
-permalink: /ca/03c/
-nav_order: 8
+title: "CA 03E - Extreme values and optimisation"
+permalink: /ca/03e/
+nav_order: 12
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
 
-# CA 03C - Optimisation and sketching graphs
+# CA 03E - Extreme values and optimisation
 
 **Goal:** find and classify the extreme values of a function, global ones on an interval
-included, solve applied optimisation problems, and collect the facts a sketch of a graph needs.
+included, and solve applied optimisation problems.
 
 **Before you start**
 
-- **Prerequisites:** [CA 03B](../03b/) (Taylor polynomials), [CA 02C](../02c/) (higher
+- **Prerequisites:** [CA 03C](../03c/) (Taylor polynomials), [CA 02E](../02e/) (higher
   derivatives), and [CA 01B](../01b/) (limits at infinity, continuity, `solve` on an
   inequality).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*,
-  [section 3.5, Optimisation](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_optimise.html),
-  and [section 3.6, Sketching Graphs](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_curve_sketch.html).
+  [section 3.5, Optimisation](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_optimise.html).
 - **Alternatives:** Hartman et al., *APEX Calculus*,
   [3.1, Extreme Values](https://opentext.uleth.ca/apex-calculus/sec_extreme_values.html),
-  [3.3, Increasing and Decreasing Functions](https://opentext.uleth.ca/apex-calculus/sec_incr_decr.html),
-  [3.4, Concavity and the Second Derivative](https://opentext.uleth.ca/apex-calculus/sec_concavity.html),
-  [3.5, Curve Sketching](https://opentext.uleth.ca/apex-calculus/sec_sketch.html), and
+  [3.4, Concavity and the Second Derivative](https://opentext.uleth.ca/apex-calculus/sec_concavity.html)
+  for the second derivative test, and
   [4.3, Optimization](https://opentext.uleth.ca/apex-calculus/sec_optimization.html).
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
+- **Time:** two sessions of about 25 minutes, ten minutes for "Where the habit fails", and
   fifteen for the warm-up, the recall and the mixed practice.
 
 **You will use:**
 [`stationary` and `minimize`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#optimization),
-and [`domain` and `singularities`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#domain-analysis),
-new in this lesson, with
-[`solve` on inequalities](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--inequalities)
-and [`limit`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#limits).
+new in this lesson.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
@@ -64,9 +59,9 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 ## Introduction
 
 The largest area a fence can enclose, the cheapest box, the shortest path: optimisation is the
-application of the derivative that pays its way in every field. The same tools also draw a
-function's portrait: where it rises and falls, where it bends, where it runs off to infinity.
-This lesson does both, with the derivative's sign as the common thread.
+application of the derivative that pays its way in every field. This lesson finds a function's
+highest and lowest points and puts them to work; [CA 03F](../03f/) uses the same tools to draw the
+function's portrait.
 
 Think of a hiker on a fenced plot of hilly land, in fog so thick that she sees only the ground
 under her boots. She cannot see the summit, but she can feel the slope. Where the ground is flat,
@@ -75,10 +70,10 @@ the ground need not be flat at all, and yet the highest point of her plot may be
 find the highest and lowest points she lists every flat spot, every sharp kink, and both fences,
 and compares their heights.
 
-![Two panels. Left: a hiker in thick fog stands on a flat spot of a hilly path inside a fenced plot and says that flat ground can be a top, a hollow, or just a ledge. Right: the same hiker stands at the fence, where the path is still climbing, and says that the highest point of the plot is at the fence.](CA%20-%2003C%20-%20Comic.svg)
+![Two panels. Left: a hiker in thick fog stands on a flat spot of a hilly path inside a fenced plot and says that flat ground can be a top, a hollow, or just a ledge. Right: the same hiker stands at the fence, where the path is still climbing, and says that the highest point of the plot is at the fence.](CA%20-%2003E%20-%20Comic.svg)
 
-The lesson has three cycles: **local and global extrema**, **optimisation problems**, then
-**sketching graphs**.
+The lesson has two cycles: **local and global extrema**, then **optimisation problems**.
+"Where the habit fails" then shows what to do when the second derivative test is silent.
 
 ## Local and global extrema
 
@@ -264,100 +259,6 @@ lesson.show("L2(x) := 10*(x^2 - 2*x + 5)", "stationary(L2, x)", "L2(1)^(1/2)")
 
 </details>
 
-## Sketching graphs
-
-**Read:** CLP-1,
-[section 3.6](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_curve_sketch.html). Study it
-before going on.
-
-**Key idea.**
-
-- The checklist (CLP-1, subsection 3.6.5): domain, intercepts, asymptotes and symmetry; then
-  `f'`, for where `f` rises and falls and its local extrema; then `f''`, for where it is concave
-  up or down.
-- An **inflection point** is where `f''` changes sign (Definition 3.6.3). `f''(c) = 0` alone is
-  not enough.
-- In Leonardo: `domain(f, x)` and `singularities(f, x)` (the location of each pole above its
-  order) for the domain and the vertical asymptotes; `limit` at `±inf` and one-sided limits for
-  the asymptotes; `solve` on an inequality, with the derivative written out, for the signs.
-- A picture: in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/),
-  `plot (x^2 - 9)/(x^2 + 3) x -6 6` draws the graph. Draw your sketch first, then compare.
-- The usual trap: a sign is decided between the zeros **and** the singular points. A rational
-  function can change sign across a vertical asymptote.
-
-**Worked example.** CLP-1's Example 3.6.9 sketches `g(x) = (x² - 9)/(x² + 3)`. It is even, so
-the picture is symmetric. *Predict* the horizontal asymptote and the lowest point before you open
-the block.
-
-```scala mdoc:passthrough
-lesson.show("g(x) := (x^2 - 9)/(x^2 + 3)", "limit(g, x, inf)", "limit(g, x, -inf)", "expand derive(g, x)",
-            "solve(24*x/(x^2 + 3)^2 > 0, x)", "stationary(g, x)", "solve(derive(derive(g, x), x) = 0, x)",
-            "unset x_1", "unset x_2", "g(1)")
-```
-
-The line `y = 1` is the asymptote at both ends. `g` falls until `0` and rises after it, with its
-minimum `-3` at `0`. `g''` vanishes at `±1`, and since `g''` is `72(1 - x²)/(x² + 3)³` it
-changes sign there: the inflection points are `(±1, -2)`.
-
-CLP-1's Example 3.6.15, `h(x) = x/(x² - 4)`, has vertical asymptotes. The row `[-2, 2]` from
-`singularities` holds the poles, and the row under it their orders:
-
-```scala mdoc:passthrough
-lesson.show("h := x/(x^2 - 4)", "domain(h, x)", "singularities(h, x)", "limit(h, x, 2, +)",
-            "limit(h, x, 2, -)", "limit(h, x, inf)", "stationary(h, x)",
-            "solve(derive(derive(h, x), x) = 0, x)", "unset x")
-```
-
-`h` jumps from `-∞` to `+∞` across `x = 2`, and the other way across `-2` by symmetry, since `h`
-is odd. `stationary` answers `false`: there are provably no critical points, and `h` falls on
-each piece of its domain. `h''` vanishes only at `0`, where the concavity changes: `(0, 0)` is
-an inflection point.
-
-**Your turn.**
-
-1. *By hand, then check.* Find the local extrema and the inflection point of
-   `x³ - 6x² + 9x - 54`. (CLP-1, Example 3.6.14.)
-2. *With the tool.* For `m(x) = x⁴ - 4x³`, find where it rises and falls, its local extrema, where
-   it is concave up or down, and its inflection points. (CLP-1, Example 3.6.13.) The link under
-   the next block opens the REPL with `m` defined.
-3. *Explain why.* If `f''(3) = 0`, is `x = 3` an inflection point? (CLP-1, exercises for
-   § 3.6.3, exercise 3.)
-
-```scala mdoc:passthrough
-lesson.prepare("m(x) := x^4 - 4*x^3")
-```
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** A local maximum at `(1, -50)`, a local minimum at `(3, -54)`, and an inflection point at
-`(2, -52)`. `f' = 3(x - 1)(x - 3)` and `f'' = 6x - 12`, which changes sign at `2`:
-
-```scala mdoc:passthrough
-lesson.show("p(x) := x^3 - 6*x^2 + 9*x - 54", "stationary(p, x)", "solve(derive(derive(p, x), x) = 0, x)",
-            "unset x", "p(1)", "p(3)", "p(2)")
-```
-
-**2.** `m` falls until `3` and rises after it, with a local minimum at `(3, -27)`; it is concave
-up before `0` and after `2`, concave down between, with inflection points at `(0, 0)` and
-`(2, -16)`. `m' = 4x²(x - 3)` has the sign of `x - 3`, since `4x² ≥ 0`: the flat point at `0` is
-no extremum, and `stationary` leaves it undecided because `m''(0) = 0`. `m'' = 12x(x - 2)`:
-
-```scala mdoc:passthrough
-lesson.show("stationary(m, x)", "solve(derive(derive(m, x), x) = 0, x)", "unset x_1", "unset x_2",
-            "solve(12*x*(x - 2) > 0, x)", "solve(12*x*(x - 2) < 0, x)", "m(2)", "m(3)")
-```
-
-**3.** Not necessarily: an inflection point needs a change of concavity, and `f''(3) = 0` does
-not give one. `(x - 3)⁴` has `f''(3) = 0`, but `f'' = 12(x - 3)²` is positive on both sides, so
-the graph is concave up throughout and `3` is a minimum:
-
-```scala mdoc:passthrough
-lesson.show("stationary((x - 3)^4, x)", "solve(12*(x - 3)^2 > 0, x)")
-```
-
-</details>
-
 ## Where the habit fails
 
 The second derivative test is quick, and it is easy to read its silence as "neither". At a
@@ -385,8 +286,7 @@ Close this page and write down, without looking:
 
 1. where the global extrema of a continuous function on `[a, b]` can be;
 2. the second derivative test, and what to do when it is silent;
-3. the steps of an optimisation problem;
-4. the checklist for a sketch, and what an inflection point is.
+3. the steps of an optimisation problem.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -397,8 +297,6 @@ Close this page and write down, without looking:
    `f'' = 0`, look at the sign of `f'` on each side.
 3. Draw, name, write the quantity to optimise in one variable using the constraint, find the
    domain, compare the candidates.
-4. Domain, intercepts, asymptotes, symmetry; the sign of `f'`; the sign of `f''`. An inflection
-   point is where `f''` changes sign.
 
 </details>
 
@@ -408,11 +306,9 @@ Close this page and write down, without looking:
    exercises for § 3.5.3, exercise 4.)
 2. 100 ft of fence enclose a rectangle along a stream, which needs no fence. Which rectangle has
    the largest area? (APEX, Example 4.3.4.)
-3. Find the asymptotes of `x(2x + 1)(x - 7)/(3x³ - 81)`. (CLP-1, exercises for § 3.6.1,
-   exercise 4.)
-4. From [CA 03B](../03b/): `eˣ - x` has a critical point at `0`. Classify it with its Taylor
+3. From [CA 03C](../03c/): `eˣ - x` has a critical point at `0`. Classify it with its Taylor
    polynomial of order 2.
-5. Check the worked example of the first cycle with `minimize`: the global minimum of
+4. Check the worked example of the first cycle with `minimize`: the global minimum of
    `x³ - 6x` on `[-2, 3]`, and its global maximum as the minimum of `6x - x³`.
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
@@ -436,16 +332,7 @@ side along the stream, the other two are `(100 - x)/2`, and the area is `50x - x
 lesson.show("stationary(50*x - x^2/2, x)")
 ```
 
-**3.** The horizontal asymptote is `y = 2/3`, the ratio of the leading coefficients, and the
-vertical one is `x = 3`, the one real root of `3x³ - 81`; the numerator is `-84` there, not
-zero. `singularities` finds a single pole, at `3`, of order 1:
-
-```scala mdoc:passthrough
-lesson.show("fr := x*(2*x + 1)*(x - 7)/(3*x^3 - 81)", "limit(fr, x, inf)", "singularities(fr, x)",
-            "solve(3*x^3 - 81 = 0, x)", "unset x")
-```
-
-**4.** A local minimum. Near `0`, `eˣ - x ≈ 1 + x²/2`, which is smallest at `0`. `stationary`
+**3.** A local minimum. Near `0`, `eˣ - x ≈ 1 + x²/2`, which is smallest at `0`. `stationary`
 leaves this function as written, so `solve` finds the critical point and the Taylor polynomial
 classifies it:
 
@@ -454,7 +341,7 @@ lesson.show("stationary(exp(x) - x, x)", "solve(exp(x) - 1 = 0, x)", "unset x",
             "maclaurin(exp(x) - x, x, 2)")
 ```
 
-**5.** The minimum is at `√2 ≈ 1.41421` and the maximum at the endpoint `3`, as the worked example
+**4.** The minimum is at `√2 ≈ 1.41421` and the maximum at the endpoint `3`, as the worked example
 found. `minimize` searches locally, so each search starts near its answer. Both answers come in
 decimals, and their notes say so: no exact method answers a numerical search.
 
@@ -468,16 +355,14 @@ lesson.show("minimize(x^3 - 6*x, [[x]], [[1]], -2, 3, pbfgs)", "minimize(6*x - x
 
 CLP-1's exercises at the end of
 [section 3.5](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_optimise.html) (subsection
-3.5.4) and of
-[section 3.6](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_curve_sketch.html) (subsection
-3.6.7). APEX's exercises of
+3.5.4). APEX's exercises of
 [section 4.3](https://opentext.uleth.ca/apex-calculus/sec_optimization.html) add more
 optimisation problems.
 
 ## Next
 
-[CA 04A](../04a/) runs differentiation backwards: antiderivatives, and the definite integral as
-the limit of Riemann sums.
+[CA 03F](../03f/) sketches graphs: the same derivatives, with a few limits, give where a function
+rises and falls, where it bends, and where it runs off to infinity.
 
 ## Sources and licence
 
@@ -485,14 +370,14 @@ This lesson adapts Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*
 British Columbia, CC BY-NC-SA 4.0,
 [personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), and is shared under the same
 licence. The worked examples and some exercises take their functions from CLP-1: Examples 3.5.8,
-3.5.9, 3.5.10, 3.5.15, 3.5.16, 3.5.18, 3.5.25, 3.6.9, 3.6.13, 3.6.14 and 3.6.15; exercise 4 for
-§ 3.5.2; exercises 1 and 4 for § 3.5.3; and exercises 4 for § 3.6.1 and 3 for § 3.6.3. Two
+3.5.9, 3.5.10, 3.5.15, 3.5.16, 3.5.18 and 3.5.25; exercise 4 for § 3.5.2; and exercises 1 and 4
+for § 3.5.3. Two
 exercises take their data from Hartman et al., *APEX Calculus* (CC BY-NC 4.0,
 [opentext.uleth.ca/apex-calculus](https://opentext.uleth.ca/apex-calculus/)): Example 4.3.4 and
 exercise 9 of section 4.3. **Changes:** the computations are done with Leonardo; Example 3.5.15
 starts from its volume function; Example 3.5.25 is solved numerically and checked against CLP's
 closed form; and the prose is this course's own. No passage of either book is reproduced. The
-warm-up, "Where the habit fails", and mixed practice 4 and 5 are the course's own. The picture is
+warm-up, "Where the habit fails", and mixed practice 3 and 4 are the course's own. The picture is
 the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

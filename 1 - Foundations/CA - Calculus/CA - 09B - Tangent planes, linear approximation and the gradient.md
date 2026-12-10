@@ -1,7 +1,7 @@
 ---
 title: "CA 09B - Tangent planes, linear approximation and the gradient"
 permalink: /ca/09b/
-nav_order: 21
+nav_order: 28
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -15,7 +15,7 @@ directions of fastest increase and of no change.
 **Before you start**
 
 - **Prerequisites:** [CA 09A](../09a/) (partial derivatives and the chain rule),
-  [CA 03B](../03b/) (the tangent line as an approximation), and [LA 01C](../../la/01c/) (the dot
+  [CA 03C](../03c/) (the tangent line as an approximation), and [LA 01C](../../la/01c/) (the dot
   and cross products).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-3 Multivariable Calculus*,
   [section 2.5, Tangent Planes and Normal Lines](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_tangent_planes.html),
@@ -58,9 +58,9 @@ Answer on paper before opening the answers.
 
 1. `f_x = 2xy = 4` and `f_y = x² = 1` (CA 09A).
 2. `2.025`: the tangent line is `2 + (x - 4)/4`, since the derivative `1/(2√x)` is `1/4` at `4`
-   (CA 03B).
+   (CA 03C).
 3. `-3/4`: differentiating both sides gives `2x + 2y·dy/dx = 0`, so `dy/dx = -x/y`, which is
-   `-3/4` at `(3, 4)` (CA 02C).
+   `-3/4` at `(3, 4)` (CA 02D).
 
 </details>
 

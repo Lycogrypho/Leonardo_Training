@@ -1,7 +1,7 @@
 ---
 title: "CA 04B - The fundamental theorem and substitution"
 permalink: /ca/04b/
-nav_order: 10
+nav_order: 15
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -15,7 +15,7 @@ Leonardo cannot.
 **Before you start**
 
 - **Prerequisites:** [CA 04A](../04a/) (antiderivatives and Riemann sums) and
-  [CA 02B](../02b/) (the chain rule, which substitution runs backwards).
+  [CA 02C](../02c/) (the chain rule, which substitution runs backwards).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus*,
   [section 1.3, The fundamental theorem of calculus](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_fundamental.html),
   subsection 1.3.1, and

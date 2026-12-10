@@ -1,13 +1,15 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>A Taylor polynomial is a suit made to measure</title>
-  <desc id='desc'>Two panels. Left: a solid arch-shaped curve labelled f, with a dashed parabola
-  labelled T2 hugging it at its top, where a dot marks the point a; a tailor stands under the arch
-  holding a tape measure up to the point a, and says that value, slope and curve all match at a,
-  a perfect fit. Right: the same curve and parabola; far from a, at both ends, the dashed
-  parabola has pulled away from the curve, the gaps are marked loose, and the tailor says that
-  far from a it is loose, and asks for more measurements.</desc>
+  <title id='title'>A quantity that sets its own pace</title>
+  <desc id='desc'>Two panels. Left: a stick figure stands beside three piles of blocks, eight, four
+  and two blocks high, with an arrow marked 5730 years from each pile to the next, and says: every
+  5730 years, half of what's left goes. Right: a glass of iced tea in a room at 30 degrees, beside
+  three bars that show its gap to the room, 25, 20 and 16 degrees, with an arrow marked 5 minutes
+  from each bar to the next; a stick figure says: every 5 minutes, the gap to the room shrinks to
+  4/5. The caption says that when a quantity sets its own rate, the more there is the faster it
+  changes; that equal times then multiply it by equal factors, a half every 5730 years, 4/5 every
+  5 minutes; and that a quantity that does that is an exponential.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -22,46 +24,67 @@
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: the fit at the point of measurement -->
-    <path d='M24,22 Q22,17 28,17 L296,18 Q302,18 302,24 L301,58 Q301,64 295,64 L196,64 L186,80 L182,64 L29,63 Q23,63 23,57 Z'/>
+    <!-- PANEL 1: every 5730 years, half of the carbon-14 goes -->
+    <path d='M24,22 Q22,17 28,17 L296,18 Q302,18 302,24 L301,58 Q301,64 295,64 L80,64 L56,104 L66,64 L29,63 Q23,63 23,57 Z'/>
     <path d='M22,214 L306,212'/>
-    <path d='M40,200 C90,60 190,60 280,190'/>
-    <path d='M60,143.6 Q155,32.2 250,169.9' stroke-dasharray='7 6' stroke-width='2'/>
-    <circle cx='150' cy='150' r='11'/>
-    <path d='M150,161 L151,192'/>
-    <path d='M151,192 L140,212 M151,192 L163,211'/>
-    <path d='M151,172 L126,150 M151,172 L176,150'/>
-    <path d='M126,150 L141,100 M176,150 L150,100' stroke='#888' stroke-width='3'/>
+    <path d='M95,118 L125,118 L125,214 L95,214 Z'/>
+    <path d='M95,130 L125,130 M95,142 L125,142 M95,154 L125,154 M95,166 L125,166 M95,178 L125,178 M95,190 L125,190 M95,202 L125,202' stroke-width='1.8'/>
+    <path d='M170,166 L200,166 L200,214 L170,214 Z'/>
+    <path d='M170,178 L200,178 M170,190 L200,190 M170,202 L200,202' stroke-width='1.8'/>
+    <path d='M245,190 L275,190 L275,214 L245,214 Z'/>
+    <path d='M245,202 L275,202' stroke-width='1.8'/>
+    <path d='M128,114 Q150,100 168,150' stroke-width='2'/>
+    <path d='M162,146 L168,150 L169,143' stroke-width='2'/>
+    <path d='M203,160 Q225,146 243,176' stroke-width='2'/>
+    <path d='M237,172 L243,176 L244,169' stroke-width='2'/>
+    <circle cx='50' cy='128' r='12'/>
+    <path d='M50,140 L50,188'/>
+    <path d='M50,188 L38,212 M50,188 L62,212'/>
+    <path d='M50,154 L82,138 M50,154 L36,172'/>
 
-    <!-- PANEL 2: loose far from a -->
-    <path d='M338,22 Q336,17 342,17 L596,18 Q602,18 602,24 L601,58 Q601,64 595,64 L480,64 L468,126 L464,64 L343,63 Q337,63 337,57 Z'/>
+    <!-- PANEL 2: every 5 minutes, the tea's gap to the room shrinks to 4/5 -->
+    <path d='M338,22 Q336,17 342,17 L596,18 Q602,18 602,24 L601,58 Q601,64 595,64 L590,64 L600,102 L576,64 L343,63 Q337,63 337,57 Z'/>
     <path d='M336,214 L618,212'/>
-    <path d='M354,200 C404,60 504,60 594,190'/>
-    <path d='M374,143.6 Q469,32.2 564,169.9' stroke-dasharray='7 6' stroke-width='2'/>
-    <circle cx='464' cy='150' r='11'/>
-    <path d='M464,161 L465,192'/>
-    <path d='M465,192 L454,212 M465,192 L477,211'/>
-    <path d='M464,172 L440,182 M464,172 L532,164'/>
-    <path d='M374,147 L374,156 M370,151 L374,147 L378,151 M370,152 L374,156 L378,152' stroke-width='1.6'/>
-    <path d='M567,158 L567,166 M563,162 L567,158 L571,162 M563,162 L567,166 L571,162' stroke-width='1.6'/>
+    <path d='M345,150 L385,150 L380,213 L350,213 Z'/>
+    <path d='M353,168 L362,166 L364,175 L355,177 Z M367,180 L376,177 L379,186 L369,189 Z' stroke-width='1.8'/>
+    <path d='M372,152 L388,126' stroke-width='2'/>
+    <path d='M401,124 L409,124 L409,158 L401,158 Z' stroke-width='2'/>
+    <circle cx='405' cy='164' r='6' stroke-width='2'/>
+    <path d='M430,114 L450,114 L450,213 L430,213 Z'/>
+    <path d='M490,134 L510,134 L510,213 L490,213 Z'/>
+    <path d='M550,150 L570,150 L570,213 L550,213 Z'/>
+    <path d='M452,120 Q470,108 488,136' stroke-width='2'/>
+    <path d='M482,132 L488,136 L489,129' stroke-width='2'/>
+    <path d='M512,138 Q530,126 548,152' stroke-width='2'/>
+    <path d='M542,148 L548,152 L549,145' stroke-width='2'/>
+    <circle cx='602' cy='116' r='12'/>
+    <path d='M602,128 L602,180'/>
+    <path d='M602,180 L590,212 M602,180 L614,211'/>
+    <path d='M602,146 L576,138 M602,146 L616,166'/>
   </g>
-  <circle cx='145' cy='94' r='4' fill='black'/>
-  <circle cx='459' cy='94' r='4' fill='black'/>
   <g font-size='14' text-anchor='middle'>
-    <text x='162' y='37'>Value, slope and curve all</text>
-    <text x='162' y='55'>match at a: a perfect fit!</text>
-    <text x='145' y='84' font-size='13'>a</text>
-    <text x='268' y='164' font-size='13'>f</text>
-    <text x='72' y='120' font-size='13'>T₂</text>
-    <text x='470' y='37'>Far from a it's loose.</text>
-    <text x='470' y='55'>More measurements, please!</text>
-    <text x='459' y='84' font-size='13'>a</text>
-    <text x='352' y='138' font-size='12'>loose</text>
-    <text x='596' y='150' font-size='12'>loose</text>
+    <text x='162' y='37'>Every 5730 years, half</text>
+    <text x='162' y='55'>of what's left goes!</text>
+    <text x='148' y='96' font-size='11'>5730 years</text>
+    <text x='225' y='140' font-size='11'>5730 years</text>
+    <text x='110' y='232' font-size='12'>1</text>
+    <text x='185' y='232' font-size='12'>1/2</text>
+    <text x='260' y='232' font-size='12'>1/4</text>
+    <text x='185' y='250' font-size='12'>carbon-14 left</text>
+    <text x='470' y='37'>Every 5 minutes, the gap</text>
+    <text x='470' y='55'>to the room shrinks to 4/5.</text>
+    <text x='398' y='116' font-size='11'>room 30°</text>
+    <text x='440' y='108' font-size='12'>25°</text>
+    <text x='500' y='128' font-size='12'>20°</text>
+    <text x='560' y='144' font-size='12'>16°</text>
+    <text x='470' y='100' font-size='11'>5 min</text>
+    <text x='530' y='120' font-size='11'>5 min</text>
+    <text x='365' y='232' font-size='12'>iced tea</text>
+    <text x='500' y='232' font-size='12'>gap to the room</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>A Taylor polynomial is a suit made to measure at one point a.</text>
-    <text x='320' y='308'>Each derivative matched at a is one more measurement: there, the fit is perfect.</text>
-    <text x='320' y='326'>Far from a the suit grows loose, and more measurements push the good fit further.</text>
+    <text x='320' y='290'>When a quantity sets its own rate, the more there is, the faster it changes.</text>
+    <text x='320' y='308'>Equal times multiply it by equal factors: 1/2 every 5730 years, 4/5 every 5 minutes.</text>
+    <text x='320' y='326'>A quantity that does that is an exponential.</text>
   </g>
 </svg>

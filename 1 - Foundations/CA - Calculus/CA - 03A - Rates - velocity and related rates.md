@@ -1,41 +1,36 @@
 ---
-title: "CA 03A - Rates: velocity, related rates, growth and decay"
+title: "CA 03A - Rates: velocity and related rates"
 permalink: /ca/03a/
-nav_order: 6
+nav_order: 8
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
 
-# CA 03A - Rates: velocity, related rates, growth and decay
+# CA 03A - Rates: velocity and related rates
 
-**Goal:** read velocity and acceleration from a position, find the rate of one quantity from the
-rate of another tied to it, and solve the equations of decay, cooling and growth.
+**Goal:** read velocity and acceleration from a position, and find the rate of one quantity from
+the rate of another tied to it.
 
 **Before you start**
 
-- **Prerequisites:** [CA 02B](../02b/) (the chain rule, exponentials and logarithms) and
-  [CA 02C](../02c/) (implicit and higher derivatives); [CA 01B](../01b/) for `solve` on an
+- **Prerequisites:** [CA 02C](../02c/) (the chain rule, exponentials and logarithms),
+  [CA 02D](../02d/) (implicit derivatives) and [CA 02E](../02e/) (higher derivatives); [CA 01B](../01b/) for `solve` on an
   inequality.
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*,
-  [section 3.1, Velocity and Acceleration](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_vel_acc.html),
-  [section 3.2, Related Rates](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_rrates.html),
-  and [section 3.3, Exponential Growth and Decay](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_ExpGthDecay.html),
-  subsections 3.3.1 to 3.3.3.
+  [section 3.1, Velocity and Acceleration](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_vel_acc.html)
+  and [section 3.2, Related Rates](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_rrates.html).
 - **Alternatives:** Hartman et al., *APEX Calculus*,
   [2.2, Interpretations of the Derivative](https://opentext.uleth.ca/apex-calculus/sec_interp_deriv.html#subsec-derivative-motion)
-  (the derivative and motion),
-  [4.2, Related Rates](https://opentext.uleth.ca/apex-calculus/sec_related_rates.html), and
-  [8.4, Modeling with Differential Equations](https://opentext.uleth.ca/apex-calculus/sec_Modeling.html),
-  subsection 8.4.1.
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
+  (the derivative and motion), and
+  [4.2, Related Rates](https://opentext.uleth.ca/apex-calculus/sec_related_rates.html).
+- **Time:** two sessions of about 25 minutes, ten minutes for "Where the habit fails", and
   fifteen for the warm-up, the recall and the mixed practice.
 
-**You will use:**
-[`ode`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#ordinary-differential-equations),
-new in this lesson, with
+**You will use:** no new command;
 [`derive`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#differentiation) and
 [`solve`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--single-equation), on
-equations and on [inequalities](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--inequalities).
+equations and on [inequalities](https://lycogrypho.github.io/Leonardo/cheatsheet.html#solve--inequalities),
+do the work.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
@@ -66,23 +61,20 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 
 ## Introduction
 
-CA 02A to 02C built the derivative as a rate of change. This lesson puts it to work on three kinds of
-question that every science asks. How fast is a body moving, and is it speeding up? When two
-quantities are tied by an equation, how fast does one change when the other does? And when a
-quantity changes at a rate set by the quantity itself, as a radioactive sample, a cooling cup or
-a growing population does, what is its formula?
+CA 02A to 02E built the derivative as a rate of change. This lesson puts it to work on two kinds
+of question that every science asks. How fast is a body moving, and is it speeding up? And when
+two quantities are tied by an equation, how fast does one change when the other does?
 
 Think of a derivative as a speedometer fitted to a changing quantity: it reads how fast the
 quantity moves at this instant, not how far it has gone. Tie two quantities together, as a
 ladder ties its foot to its top, and their speedometers are tied too: the reading of one fixes
-the reading of the other. Make the speedometer's reading depend on the quantity itself, as a cup
-of tea warms faster the colder it is than the room, and the equation that results has an
-exponential for its answer.
+the reading of the other. The next part, [CA 03B](../03b/), makes the speedometer's reading
+depend on the quantity itself, as a glass of iced tea warms faster the colder it is than the
+room, and the equation that results has an exponential for its answer.
 
 ![Two panels. Left: a stick figure pulls the foot of a ladder away from a wall, holding a speedometer that reads 1 m/s; a second figure riding the top of the ladder holds a speedometer that reads 3/4 m/s down, and says that their speedometers are tied by the ladder. Right: a glass of iced tea with a speedometer on a stand beside it, next to a thermometer showing the room at 30 degrees; a stick figure says the tea warms fast while it is cold, and slower as it nears the room.](CA%20-%2003A%20-%20Comic.svg)
 
-The lesson has three cycles: **velocity and acceleration**, **related rates**, then **growth,
-decay and cooling**.
+The lesson has two cycles: **velocity and acceleration**, then **related rates**.
 
 ## Velocity and acceleration
 
@@ -196,7 +188,7 @@ Study it before going on.
 - The recipe: name the quantities, write the equation that holds at **every** instant,
   differentiate it in `t`, and only then put in the values of the instant asked about.
 - For an equation `F(x, y) = 0`, differentiating in `t` gives `F_x·x' + F_y·y' = 0`, so
-  `y' = -F_x·x'/F_y`: CA 02C's implicit derivative, times the known rate.
+  `y' = -F_x·x'/F_y`: CA 02D's implicit derivative, times the known rate.
 - Leonardo has no unknown functions such as `x(t)`, so there are two routes: write each quantity
   as a formula in `t` and `derive` it, or use the partial derivatives above, with the known rate
   as a name.
@@ -279,95 +271,6 @@ lesson.show("P := exp(t/10)", "Q := exp(-t/20)", "t := 2", "derive(P/Q, t)/(P/Q)
 
 </details>
 
-## Growth, decay and cooling
-
-**Read:** CLP-1,
-[section 3.3](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_ExpGthDecay.html), subsections
-3.3.1 to 3.3.3. Study them before going on.
-
-**Key idea.**
-
-- **Decay:** `Q' = -kQ` exactly when `Q(t) = Q(0)·e^(-kt)` (CLP-1, Theorem 3.3.2 and Corollary
-  3.3.4). The **half-life** is `ln 2/k`. CLP writes `log` for the natural logarithm; Leonardo
-  writes `ln`.
-- **Newton's law of cooling:** `T' = K(T - A)`, with `A` the temperature around, exactly when
-  `T(t) = (T(0) - A)·e^(Kt) + A` (Corollary 3.3.8).
-- **Malthusian growth:** `P' = bP`, so `P(t) = P(0)·e^(bt)`.
-- Each model has one constant, fixed by a second measurement: take logarithms and solve for it.
-- `ode(f, y, t, t0, y0, t1)` integrates `y' = f` from `y(t0) = y0` and answers `y(t1)`: a
-  check from a second direction, which never uses the formula.
-- In exact mode a logarithm enters as a decimal, so these answers come in decimals
-  ([R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)).
-
-**Worked example.** Carbon dating, CLP-1's Examples 3.3.3 and 3.3.5. ¹⁴C has a half-life of
-5730 years, and a parchment holds 64% of the ¹⁴C of living plants. *Predict* its age to the
-nearest thousand years.
-
-```scala mdoc:passthrough
-lesson.show("k := ln(2)/5730", "ln(2)/k", "solve(exp(-k*t) = 64/100, t)", "unset t",
-            "ode(-k*Y, Y, t, 0, 1, 3689)")
-```
-
-The echo shows `k` rounded, as `1.2E-4`; the stored value keeps all its digits, as `ln(2)/k`
-confirms. `solve` takes the logarithm of `e^(-kt) = 0.64` itself. The parchment is about 3700
-years old, and `ode`, integrating
-`Y' = -kY` from `Y(0) = 1`, lands on `0.64` at that age.
-
-CLP-1's Example 3.3.9: a glass of iced tea at 5° stands in a room at 30°, and after 5 minutes it
-is at 10°. Then `25·e^(5K) = 20`, so `K = ln(4/5)/5`. *Predict* the tea's temperature at 10
-minutes, then find when it reaches 20°:
-
-```scala mdoc:passthrough
-lesson.show("K := ln(4/5)/5", "T(t) := 30 - 25*exp(K*t)", "T(10)", "solve(T(t) = 20, t)", "unset t",
-            "ode(K*(Y - 30), Y, t, 0, 5, 10)")
-```
-
-After 10 minutes the tea is at 14°: each 5 minutes multiplies its gap to the room by `4/5`, and
-`25·(4/5)² = 16`. It reaches 20° after about 20.5 minutes. `ode` integrates Newton's law itself
-and agrees.
-
-**Your turn.**
-
-1. *By hand, then check.* 6 g of polonium-210 decay to 1 g in one year. What is the half-life?
-   (CLP-1, exercises for § 3.3.1, exercise 8.)
-2. *With the tool.* A stone heated to 500 °C is left outside at 0 °C. After 10 minutes it is at
-   100 °C, and now it is at 50 °C. How long ago was it taken from the fire? (CLP-1, exercises for
-   § 3.3.2, exercise 6.) Work it in the
-   [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-3. *Explain why.* CLP-1's Example 3.3.13 fits world population with 2 billion in 1927 and 4
-   billion in 1974, and predicts about 25.4 billion for 2100. Leonardo predicts more. Why?
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** The half-life is `ln 2/ln 6` years, about 0.387 years or 141 days. One year multiplies
-the mass by `1/6`, so `e^(-k) = 1/6` and `k = ln 6`:
-
-```scala mdoc:passthrough
-lesson.show("ln(2)/ln(6)", "365*ln(2)/ln(6)")
-```
-
-**2.** About 14.3 minutes ago. The air is at 0 °C, so `T = 500·e^(Kt)`, and 10 minutes give
-`e^(10K) = 1/5`. The stone is at 50 °C when `e^(Kt) = 1/10`, that is `Kt = ln(1/10)`. `ode`
-checks it from the other end: integrating Newton's law for 14.31 minutes brings 500 °C down to
-50 °C.
-
-```scala mdoc:passthrough
-lesson.show("K2 := ln(1/5)/10", "solve(500*exp(K2*t) = 50, t)", "unset t",
-            "ode(K2*Y, Y, t, 0, 500, 14.30677)")
-```
-
-**3.** Because CLP rounds the growth rate before using it. The doubling time of 47 years gives
-`b = ln 2/47 = 0.014748...`, and 2100 is `t = 173`. With all its digits, `2·e^(173b)` is about
-25.6 billion; with `b` rounded to `0.0147`, it is 25.4 billion. The exponent multiplies the
-rounding error of `b` by 173:
-
-```scala mdoc:passthrough
-lesson.show("b := ln(2)/47", "2*exp(173*b)", "2*exp(0.0147*173)")
-```
-
-</details>
-
 ## Where the habit fails
 
 With numbers, putting the data in early is a good habit: fewer letters, fewer slips. In a
@@ -389,8 +292,7 @@ Close this page and write down, without looking:
 
 1. how velocity and acceleration follow from position, and when a body speeds up;
 2. the steps of a related-rates problem;
-3. the solutions of `Q' = -kQ` and `T' = K(T - A)`, and the half-life;
-4. what `ode` answers.
+3. why the values of the instant go in only after differentiating.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -398,9 +300,8 @@ Close this page and write down, without looking:
 1. `v = x'` and `a = v' = x''`; the body speeds up when `v` and `a` have the same sign.
 2. Name the quantities, write the equation that holds at every instant, differentiate it in
    `t`, then put in the values of the instant and solve for the unknown rate.
-3. `Q = Q(0)·e^(-kt)`, with half-life `ln 2/k`; `T = (T(0) - A)·e^(Kt) + A`.
-4. `ode(f, y, t, t0, y0, t1)` gives the value at `t1` of the solution of `y' = f` with
-   `y(t0) = y0`, found without the formula.
+3. The values hold at one instant only: put in first, they turn a quantity into a number, whose
+   derivative is zero.
 
 </details>
 
@@ -408,13 +309,9 @@ Close this page and write down, without looking:
 
 1. A body moves along a line with `x(t) = t·e^(-t)`, `t ≥ 0`. When does it halt, and how far
    from the origin is it then?
-2. Bacteria triple every 9 hours. How long do they take to double? (CLP-1, further problems for
-   § 3.3, exercise 7.)
-3. A spherical balloon is inflated at 10 cm³/s. How fast is its radius growing when the radius is
+2. A spherical balloon is inflated at 10 cm³/s. How fast is its radius growing when the radius is
    5 cm?
-4. Coffee at 200 °F cools in a room at 72 °F, and after 3 minutes it is at 190 °F. When is it at
-   165 °F? (APEX, Example 8.4.3.)
-5. From [CA 02A](../02a/): compute the velocity of the worked example's body at `t = 1` as the
+3. From [CA 02A](../02a/): compute the velocity of the worked example's body at `t = 1` as the
    limit of average velocities over `[1, 1 + h]`.
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
@@ -431,14 +328,7 @@ root comes back as the decimal `1.0`:
 lesson.show("w(t) := t*exp(-t)", "derive(w, t)", "solve(derive(w, t) = 0, t)", "unset t", "w(1)")
 ```
 
-**2.** About 5.68 hours. The count is `P(0)·3^(t/9)`, so it doubles when `3^(t/9) = 2`, that is
-`t = 9·ln 2/ln 3`:
-
-```scala mdoc:passthrough
-lesson.show("9*ln(2)/ln(3)", "solve(3^(t/9) = 2, t)", "unset t")
-```
-
-**3.** At `1/(10π) ≈ 0.0318` cm/s. From `V = (4/3)πr³`, `V' = 4πr²·r'`, so `r' = 10/(4πr²)`,
+**2.** At `1/(10π) ≈ 0.0318` cm/s. From `V = (4/3)πr³`, `V' = 4πr²·r'`, so `r' = 10/(4πr²)`,
 and at `r = 5` that is `10/(100π)`. `pi` stays exact, and Leonardo leaves the quotient as
 `10/(4π·25)`, which is `1/(10π)`:
 
@@ -446,14 +336,7 @@ and at `r = 5` that is `10/(100π)`. `pi` stays exact, and Leonardo leaves the q
 lesson.show("V := 4/3*pi*r^3", "derive(V, r)", "r := 5", "10/derive(V, r)", "unset r")
 ```
 
-**4.** After about 11.8 minutes. The gap to the room starts at 128 °F and is 118 °F after 3
-minutes, so `e^(-3k) = 118/128`; the coffee is at 165 °F when the gap is 93 °F:
-
-```scala mdoc:passthrough
-lesson.show("kc := ln(128/118)/3", "solve(72 + 128*exp(-kc*t) = 165, t)", "unset t")
-```
-
-**5.** The velocity at `t = 1` is `0`, as the worked example found from `derive`. The average
+**3.** The velocity at `t = 1` is `0`, as the worked example found from `derive`. The average
 velocity over `[1, 1 + h]` is `(x(1 + h) - x(1))/h`, written with the function `pos`. This
 `limit` answers in decimals, with a note:
 
@@ -467,16 +350,14 @@ lesson.show("limit((pos(1 + h) - pos(1))/h, h, 0)")
 
 CLP-1's exercises at the end of
 [section 3.1](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_vel_acc.html) (subsection
-3.1.2), [section 3.2](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_rrates.html)
-(subsection 3.2.2), and
-[section 3.3](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_ExpGthDecay.html) (subsection
-3.3.4).
+3.1.2) and [section 3.2](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_rrates.html)
+(subsection 3.2.2).
 
 ## Next
 
-[CA 03B](../03b/) turns the tangent line into a family of better and better approximations, the
-Taylor polynomials, and uses derivatives again to compute limits of the form `0/0`: l'Hôpital's
-rule.
+[CA 03B](../03b/) takes the quantities whose rate is set by the quantity itself, a radioactive
+sample, a cooling cup, a growing population, and solves their equations: the answer is an
+exponential.
 
 ## Sources and licence
 
@@ -484,15 +365,11 @@ This lesson adapts Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*
 British Columbia, CC BY-NC-SA 4.0,
 [personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), and is shared under the same
 licence. The worked examples and some exercises take their data from CLP-1: Examples 3.1.1,
-3.1.3, 3.2.2, 3.2.3, 3.2.5, 3.3.3, 3.3.5, 3.3.9 and 3.3.13; exercises 1 and 5 of section 3.1;
-exercises 2, 4 and 5 of section 3.2; exercise 8 for § 3.3.1, exercise 6 for § 3.3.2, and further
-problem 7 of section 3.3. Mixed practice 4 takes its data from Hartman et al., *APEX Calculus*
-(CC BY-NC 4.0, [opentext.uleth.ca/apex-calculus](https://opentext.uleth.ca/apex-calculus/)),
-Example 8.4.3. **Changes:** the computations are done with Leonardo, and `ode` checks each model
-from its differential equation; the ladder of Example 3.2.2 is also worked as a formula in time;
-the percentage-rate exercise uses sample exponentials; and the prose is this course's own. No
-passage of either book is reproduced. The warm-up, "Where the habit fails", and mixed practice 1,
-3 and 5 are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font
-License 1.1).
+3.1.3, 3.2.2, 3.2.3 and 3.2.5; exercises 1 and 5 of section 3.1; and exercises 2, 4 and 5 of
+section 3.2. **Changes:** the computations are done with Leonardo; the ladder of Example 3.2.2 is
+also worked as a formula in time; the percentage-rate exercise uses sample exponentials; and the
+prose is this course's own. No passage of the book is reproduced. The warm-up, "Where the habit
+fails", and the mixed practice are the course's own. The comic is the course's own, set in
+Comic Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

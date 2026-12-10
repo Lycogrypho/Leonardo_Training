@@ -1,7 +1,7 @@
 ---
 title: "CA 11A - Curves and integrals along curves"
 permalink: /ca/11a/
-nav_order: 25
+nav_order: 34
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -14,8 +14,8 @@ acceleration and arc length, and integrate a function along a curve as an ordina
 
 **Before you start**
 
-- **Prerequisites:** [CA 10B](../10b/) (changes of variables), [CA 04B](../04b/) (the
-  fundamental theorem), [CA 02B](../02b/) (the chain rule), and [LA 01C](../../la/01c/) (the dot
+- **Prerequisites:** [CA 10D](../10d/) (changes of variables), [CA 04B](../04b/) (the
+  fundamental theorem), [CA 02C](../02c/) (the chain rule), and [LA 01C](../../la/01c/) (the dot
   product and the length of a vector).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-4 Vector Calculus*,
   [section 1.1, Derivatives, Velocity, Etc.](https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_curve_derivs.html),

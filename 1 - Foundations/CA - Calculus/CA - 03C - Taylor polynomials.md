@@ -1,36 +1,33 @@
 ---
-title: "CA 03B - Taylor polynomials and l'Hôpital's rule"
-permalink: /ca/03b/
-nav_order: 7
+title: "CA 03C - Taylor polynomials"
+permalink: /ca/03c/
+nav_order: 10
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
 
-# CA 03B - Taylor polynomials and l'Hôpital's rule
+# CA 03C - Taylor polynomials
 
-**Goal:** approximate a function near a point by its Taylor polynomials, bound the error of the
-approximation, and compute limits of indeterminate forms with l'Hôpital's rule.
+**Goal:** approximate a function near a point by its Taylor polynomials, and bound the error of
+the approximation.
 
 **Before you start**
 
-- **Prerequisites:** [CA 03A](../03a/) (rates and the tangent line at work),
-  [CA 02C](../02c/) (higher derivatives and the mean value theorem), and [CA 01A](../01a/)
-  (limits).
+- **Prerequisites:** [CA 03B](../03b/) (growth and decay) and [CA 02E](../02e/) (higher
+  derivatives and the mean value theorem).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*,
   [section 3.4, Taylor Polynomials](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_DIFFTaylor.html),
-  subsections 3.4.1 to 3.4.9, and
-  [section 3.7, L'Hôpital's Rule, Indeterminate Forms](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_4_7.html).
+  subsections 3.4.1 to 3.4.9.
 - **Alternatives:** Hartman et al., *APEX Calculus*,
-  [9.7, Taylor Polynomials](https://opentext.uleth.ca/apex-calculus/sec_taylor_poly.html),
-  [4.4, Differentials](https://opentext.uleth.ca/apex-calculus/sec_differentials.html), and
-  [6.7, L'Hospital's Rule](https://opentext.uleth.ca/apex-calculus/sec_lhopitals_rule.html).
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
-  fifteen for the warm-up, the recall and the mixed practice.
+  [9.7, Taylor Polynomials](https://opentext.uleth.ca/apex-calculus/sec_taylor_poly.html) and
+  [4.4, Differentials](https://opentext.uleth.ca/apex-calculus/sec_differentials.html).
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
 
 **You will use:**
 [`taylor` and `maclaurin`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#series-expansions)
 and [`fact`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#special-functions), new in
-this lesson, with [`limit`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#limits) and
+this lesson, with
 [`tabulate`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#tabulate--a-row-of-terms).
 
 ```scala mdoc:invisible
@@ -65,21 +62,19 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 A calculator, or Leonardo, computes `e^0.1` or `sin 46°` from additions and multiplications
 alone. The Taylor polynomial is how: a polynomial that agrees with the function at one point in
 value, slope, curvature and as many further derivatives as you wish. It turns hard functions into
-easy ones near a point, it says how large the error is, and it explains why a limit of the form
-`0/0` is often just a ratio of derivatives, which is l'Hôpital's rule.
+easy ones near a point, and it says how large the error is. The next part, [CA 03D](../03d/),
+uses it to explain why a limit of the form `0/0` is often just a ratio of derivatives.
 
 Think of a tailor fitting a suit. The tailor measures the customer at one point, the shoulders:
 first the height, then the slope, then the curve, and each extra measurement makes the suit fit
 better around that point. At the shoulders the fit is perfect; down at the ankles it is loose,
 and more measurements push the good fit further down. A Taylor polynomial is that suit: each
 derivative matched at `a` is one more measurement, and the error grows with the distance from
-`a`. L'Hôpital's rule is the tailor's view of a `0/0` limit: near `a`, the top and the bottom
-both wear their linear suits, and the ratio of the suits is the ratio of the slopes.
+`a`.
 
-![Two panels. Left: an arch-shaped curve f, with a dashed parabola T2 hugging it at its top, the point a; a tailor under the arch holds a tape measure up to a and says that value, slope and curve all match at a, a perfect fit. Right: the same curve and parabola, which has pulled away from the curve at both ends, marked loose; the tailor says that far from a it is loose, and asks for more measurements.](CA%20-%2003B%20-%20Comic.svg)
+![Two panels. Left: an arch-shaped curve f, with a dashed parabola T2 hugging it at its top, the point a; a tailor under the arch holds a tape measure up to a and says that value, slope and curve all match at a, a perfect fit. Right: the same curve and parabola, which has pulled away from the curve at both ends, marked loose; the tailor says that far from a it is loose, and asks for more measurements.](CA%20-%2003C%20-%20Comic.svg)
 
-The lesson has three cycles: **Taylor polynomials**, **the error of an approximation**, then
-**l'Hôpital's rule**.
+The lesson has two cycles: **Taylor polynomials**, then **the error of an approximation**.
 
 ## Taylor polynomials
 
@@ -270,116 +265,13 @@ lesson.show("L6 := taylor(ln(x), x, 1, 6)", "x := 2", "L6", "ln(x)", "ln(x) - L6
 
 </details>
 
-## L'Hôpital's rule
-
-**Read:** CLP-1, [section 3.7](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_4_7.html).
-Study it before going on.
-
-**Key idea.**
-
-- If `f(x) → 0` and `g(x) → 0` as `x → a`, the limit of `f/g` is a `0/0` **indeterminate form**
-  (CLP-1, Definition 3.7.1). Then `lim f/g = f'(a)/g'(a)` when `g'(a) ≠ 0`, and more generally
-  `lim f/g = lim f'/g'` when the second limit exists (Theorem 3.7.2). The same holds for `∞/∞`
-  and at `±∞`.
-- The other forms are rewritten first: `0·∞` and `∞ - ∞` as a quotient; `1^∞`, `0⁰` and `∞⁰`
-  by taking the logarithm, since `f^g = e^(g·ln f)`.
-- A second route: replace `f` and `g` by their Taylor polynomials about `a`, and compare the
-  lowest powers. It is the tailor's view of the rule.
-- `limit` answers some forms exactly and some in decimals, and leaves others as written
-  ([R4](https://lycogrypho.github.io/Leonardo/lessons/r4.html)); the rule and the Taylor route
-  check it from a second direction.
-- The usual trap: the rule applies only to an indeterminate form. Check the form before
-  differentiating, and differentiate the top and the bottom separately, not the quotient.
-
-**Worked example.** CLP-1's Example 3.7.4: `sin x/sin 2x` as `x → 0` is `0/0`. *Predict* the
-limit from the slopes at `0`, then compare the rule with `limit`:
-
-```scala mdoc:passthrough
-lesson.show("derive(sin(x), x)/derive(sin(2*x), x)", "x := 0", "derive(sin(x), x)/derive(sin(2*x), x)",
-            "unset x", "limit(sin(x)/sin(2*x), x, 0)")
-```
-
-CLP-1's Example 3.7.6, `sin(x²)/(1 - cos x)`, needs the rule twice. The Taylor route sees it at
-once: the top starts with `x²`, the bottom with `x²/2`, so the limit is `2`.
-
-```scala mdoc:passthrough
-lesson.show("limit(sin(x^2)/(1 - cos(x)), x, 0)", "maclaurin(sin(x^2), x, 4)",
-            "maclaurin(1 - cos(x), x, 4)")
-```
-
-A `0⁰` form, CLP-1's Example 3.7.22: `xˣ = e^(x·ln x)`, and `x·ln x` is a `0·∞` form whose
-limit at `0⁺` is `0` (Example 3.7.15). So `xˣ → e⁰ = 1`:
-
-```scala mdoc:passthrough
-lesson.show("limit(x*ln(x), x, 0, +)", "limit(x^x, x, 0, +)")
-```
-
-**Your turn.**
-
-1. *By hand, then check.* Compute the limit of `(1 - cos x)/sin²x` as `x → 0`. (CLP-1, section
-   3.7, exercise 11.)
-2. *With the tool.* Compute the limit of `(x - x·cos x)/(x - sin x)` as `x → 0` by the Taylor
-   route, and check it with `limit`. (CLP-1, section 3.7, exercise 8.)
-3. *Explain why.* `limit(ln(x)/x, x, inf)` answers `0`. Why may the rule be applied, and how
-   does it reach the same answer? (CLP-1, Example 3.7.11.)
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** The limit is `1/2`. The form is `0/0`; the rule gives `sin x/(2·sin x·cos x)`, which is
-`1/(2·cos x)` for `x ≠ 0` and tends to `1/2`:
-
-```scala mdoc:passthrough
-lesson.show("limit((1 - cos(x))/sin(x)^2, x, 0)")
-```
-
-**2.** The limit is `3`. The top starts with `x³/2` and the bottom with `x³/6`, and their ratio
-is `3`. By the rule it takes three rounds of differentiation:
-
-```scala mdoc:passthrough
-lesson.show("maclaurin(x - x*cos(x), x, 5)", "maclaurin(x - sin(x), x, 5)",
-            "limit((x - x*cos(x))/(x - sin(x)), x, 0)")
-```
-
-**3.** The rule applies because both `ln x` and `x` tend to `∞`, an `∞/∞` form. The ratio of the
-derivatives is `(1/x)/1 = 1/x`, which tends to `0`, so `ln x` grows more slowly than `x`.
-Leonardo writes that ratio unsimplified, `1/x/1`:
-
-```scala mdoc:passthrough
-lesson.show("limit(ln(x)/x, x, inf)", "derive(ln(x), x)/derive(x, x)", "limit(1/x, x, inf)")
-```
-
-</details>
-
-## Where the habit fails
-
-A table of values is a good way to guess a limit, and CA 01A used it often. It fails when the
-interesting behaviour starts late. CLP-1's Example 3.7.16 says that `xⁿ·e^(-x) → 0` as `x → ∞`
-for every `n`. *Predict* what a table of `n¹⁰/eⁿ` for `n = 1, …, 10` suggests.
-
-```scala mdoc:passthrough
-lesson.show("tabulate(n^10/exp(n), n, 1, 10)")
-```
-
-The values climb to almost half a million: the table says "to infinity". Further out, in steps of
-ten, the exponential takes over:
-
-```scala mdoc:passthrough
-lesson.show("tabulate((10*j)^10/exp(10*j), j, 1, 6)", "limit(x^10/exp(x), x, inf)")
-```
-
-The rule, applied ten times, settles it: each round lowers the power of `x` by one and leaves
-`eˣ`, until `10!/eˣ → 0`. A table shows where the values are; only an argument, or a limit,
-says where they are going.
-
 ## Recall
 
 Close this page and write down, without looking:
 
 1. the Taylor polynomial of order `n` of `f` about `a`, and what it shares with `f`;
 2. the formula for the error, and how it is used;
-3. l'Hôpital's rule, and when it applies;
-4. how to handle `0·∞`, `∞ - ∞`, `1^∞`, `0⁰` and `∞⁰`.
+3. how a small change in `x` changes `y`, to first and to second order.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -388,22 +280,21 @@ Close this page and write down, without looking:
    derivatives as `f` at `a`.
 2. `f(x) - Tₙ(x) = f⁽ⁿ⁺¹⁾(c)(x - a)ⁿ⁺¹/(n + 1)!` for some `c` between `a` and `x`. Bound the
    derivative on that interval to bound the error, or to choose `n`.
-3. For a `0/0` or `∞/∞` form, `lim f/g = lim f'/g'` when the second limit exists. Check the form
-   first.
-4. Rewrite `0·∞` and `∞ - ∞` as a quotient; for the powers, take the logarithm, find the limit
-   of `g·ln f`, and exponentiate.
+3. `Δy ≈ f'(a)Δx`, and `Δy ≈ f'(a)Δx + f''(a)Δx²/2` one order better: the Taylor polynomials
+   of orders 1 and 2, read as changes.
 
 </details>
 
 ## Mixed practice
 
-1. Compute the limit of `(3ˣ - 1)/x` as `x → 0`. (After CLP-1, Example 3.7.5.)
-2. Compute the limit of `(eˣ - 1 - x)/x²` as `x → 0` by the Taylor route.
-3. The radius of a sphere is measured with an error of at most 1%. About how large can the
+1. The radius of a sphere is measured with an error of at most 1%. About how large can the
    percentage error of its volume be? (After CLP-1, Example 3.4.26.)
-4. Compute the limit of `x^(1/x)` as `x → ∞`, an `∞⁰` form.
-5. From [CA 02B](../02b/): compute the limit of `ln(cos x)/x²` as `x → 0`, by the rule and by the
-   Taylor route.
+2. From [CA 03B](../03b/): what fraction of its ¹⁴C does a sample keep after 100 years? Estimate
+   it with the linear approximation of `e^(-kt)` about `t = 0`, with `k = ln 2/5730`, and compare
+   with the exact fraction.
+3. From [CA 03A](../03a/): the body at `x(t) = t³ - 3t + 2` halts at `t = 1`. Write the Taylor
+   polynomial of order 2 of its position about `t = 1`. What does it say about the body near that
+   instant?
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
 numbers are small.
@@ -411,37 +302,28 @@ numbers are small.
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** The limit is `ln 3 ≈ 1.0986`. The rule gives `3ˣ·ln 3/1` at `0`:
-
-```scala mdoc:passthrough
-lesson.show("limit((3^x - 1)/x, x, 0)", "ln(3)")
-```
-
-**2.** The limit is `1/2`: the top starts with `x²/2`.
-
-```scala mdoc:passthrough
-lesson.show("maclaurin(exp(x) - 1 - x, x, 3)", "limit((exp(x) - 1 - x)/x^2, x, 0)")
-```
-
-**3.** About 3%. `ΔV ≈ V'(r)Δr = 4πr²Δr`, so `ΔV/V ≈ 3·Δr/r`. The factor `r·V'/V` is `3`
+**1.** About 3%. `ΔV ≈ V'(r)Δr = 4πr²Δr`, so `ΔV/V ≈ 3·Δr/r`. The factor `r·V'/V` is `3`
 at every radius, as `simplify` shows with `r` left free:
 
 ```scala mdoc:passthrough
 lesson.show("V(r) := 4/3*pi*r^3", "derive(V, r)*r/V", "simplify derive(V, r)*r/V")
 ```
 
-**4.** The limit is `1`. `x^(1/x) = e^(ln(x)/x)`, and `ln(x)/x → 0` by Your turn 3 of the last
-cycle, so the limit is `e⁰`:
+**2.** About `0.9879` by the linear approximation `1 - 100k`, against an exact `0.98798`: the
+error is `7.0 · 10⁻⁵`. The derivative of `e^(-kt)` at `0` is `-k`, so `T₁(t) = 1 - kt`. As in
+CA 03B, the echo shows `k` rounded, and so does `D1`; the stored value keeps all its digits:
 
 ```scala mdoc:passthrough
-lesson.show("limit(x^(1/x), x, inf)")
+lesson.show("k := ln(2)/5730", "D1 := taylor(exp(-k*t), t, 0, 1)", "D1", "t := 100", "D1", "exp(-k*t)",
+            "exp(-k*t) - D1", "unset t")
 ```
 
-**5.** The limit is `-1/2`. By the rule, the chain rule gives `-tan x/(2x)`, again `0/0`, and
-once more `-sec²x/2 → -1/2`. By Taylor, `ln(cos x)` starts with `-x²/2`:
+**3.** `T₂(t) = 3(t - 1)²`: near `t = 1` the body is at about `3(t - 1)²`, so it comes to the
+origin, rests there for an instant, and turns back to the right. At `t = 1` the position and the
+velocity are `0` and the acceleration is `6`, so the coefficient is `6/2! = 3`:
 
 ```scala mdoc:passthrough
-lesson.show("maclaurin(ln(cos(x)), x, 4)", "limit(ln(cos(x))/x^2, x, 0)")
+lesson.show("taylor(t^3 - 3*t + 2, t, 1, 2)")
 ```
 
 </details>
@@ -450,15 +332,14 @@ lesson.show("maclaurin(ln(cos(x)), x, 4)", "limit(ln(cos(x))/x^2, x, 0)")
 
 CLP-1's exercises at the end of
 [section 3.4](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_DIFFTaylor.html) (subsection
-3.4.11) and of [section 3.7](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_4_7.html)
-(subsection 3.7.4). APEX's exercises 5 to 20 of
+3.4.11). APEX's exercises 5 to 20 of
 [section 9.7](https://opentext.uleth.ca/apex-calculus/sec_taylor_poly.html) give more Taylor
 polynomials to check.
 
 ## Next
 
-[CA 03C](../03c/) uses the first and second derivatives to find where a function is largest and
-smallest, and to sketch its graph.
+[CA 03D](../03d/) uses derivatives, and the Taylor polynomials of this lesson, to compute limits
+of the form `0/0`: l'Hôpital's rule.
 
 ## Sources and licence
 
@@ -466,14 +347,13 @@ This lesson adapts Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*
 British Columbia, CC BY-NC-SA 4.0,
 [personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), and is shared under the same
 licence. The worked examples and some exercises take their functions from CLP-1: Examples 3.4.2,
-3.4.4, 3.4.7, 3.4.12, 3.4.13, 3.4.14, 3.4.26, 3.4.34, 3.4.36, 3.7.4, 3.7.5, 3.7.6, 3.7.11, 3.7.15,
-3.7.16 and 3.7.22, and exercises 8 and 11 of section 3.7. Two exercises take their data from
-Hartman et al., *APEX Calculus* (CC BY-NC 4.0,
+3.4.4, 3.4.7, 3.4.12, 3.4.13, 3.4.14, 3.4.26, 3.4.34 and 3.4.36. Two exercises take their data
+from Hartman et al., *APEX Calculus* (CC BY-NC 4.0,
 [opentext.uleth.ca/apex-calculus](https://opentext.uleth.ca/apex-calculus/)), Examples 9.7.9 and
-9.7.15. **Changes:** the computations are done with Leonardo, and each limit is checked by a
-second route; Example 3.7.5 is taken with `q = 3`; Example 3.4.26 is asked with a 1% error; and
-the prose is this course's own. No passage of either book is reproduced. The warm-up, "Your
-turn" 1 of the first two cycles, and mixed practice 4 and 5 are the course's own. The picture is
-the course's own, set in Comic Neue (SIL Open Font License 1.1).
+9.7.15. **Changes:** the computations are done with Leonardo, and each estimate is compared with
+the actual error; Example 3.4.26 is asked with a 1% error; and the prose is this course's own. No
+passage of either book is reproduced. The warm-up, "Your turn" 1 of both cycles, and mixed
+practice 2 and 3 are the course's own. The picture is the course's own, set in Comic Neue (SIL
+Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

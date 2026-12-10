@@ -1,12 +1,13 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>The mean value theorem is the average-speed camera</title>
-  <desc id='desc'>Two panels. Left: a car speeds along a road past two roadside cameras, the first
-  marked 12:00 at kilometre 0 and the second 13:00 at kilometre 100, under a caption box reading
-  100 km in one hour, average speed 100 km/h. Right: a police officer beside the stopped car says
-  that at some instant the speedometer read exactly 100; the driver asks which instant, and the
-  officer answers that the theorem does not say.</desc>
+  <title id='title'>The chain rule is a train of gears</title>
+  <desc id='desc'>Two panels. Left: a stick figure turns a crank on a large gear labelled x, which
+  drives a middle gear labelled u, which drives a small gear labelled y; labels read: u turns 2
+  times per turn of x, and y turns 3 times per turn of u. Right: the figure points at the small
+  gear and says: so y turns 2 × 3 = 6 times per turn of x. The caption says that gears in a train
+  multiply their rates, as the chain rule multiplies derivatives, dy/dx = dy/du · du/dx, and that
+  counting only the outer pair, forgetting the inner factor, is the usual mistake.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -21,52 +22,59 @@
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: two cameras, one hour apart -->
+    <!-- PANEL 1: the gear train and the crank -->
     <path d='M24,18 L300,17 L301,62 L23,63 Z'/>
     <path d='M22,216 L306,214'/>
-    <path d='M48,216 L48,122'/>
-    <path d='M34,104 L64,104 L64,122 L34,122 Z'/>
-    <circle cx='70' cy='113' r='5'/>
-    <path d='M280,214 L280,122'/>
-    <path d='M266,104 L296,104 L296,122 L266,122 Z'/>
-    <circle cx='261' cy='113' r='5'/>
-    <path d='M120,205 L120,182 L142,180 L155,160 L205,160 L218,180 L236,182 L236,205 Z'/>
-    <path d='M160,164 L158,178 L200,178 L198,164 Z'/>
-    <circle cx='142' cy='206' r='9'/>
-    <circle cx='214' cy='206' r='9'/>
-    <path d='M86,176 L108,176 M80,190 L108,190 M92,200 L110,200'/>
+    <circle cx='196' cy='170' r='40'/>
+    <circle cx='196' cy='170' r='44' stroke-width='7' stroke-dasharray='4 4'/>
+    <circle cx='196' cy='170' r='4'/>
+    <circle cx='130' cy='170' r='18'/>
+    <circle cx='130' cy='170' r='22' stroke-width='7' stroke-dasharray='4 4'/>
+    <circle cx='130' cy='170' r='3'/>
+    <circle cx='101' cy='170' r='5'/>
+    <circle cx='101' cy='170' r='8' stroke-width='6' stroke-dasharray='3 3'/>
+    <path d='M196,170 L252,150'/>
+    <circle cx='256' cy='149' r='4'/>
+    <circle cx='286' cy='128' r='12'/>
+    <path d='M281,131 Q286,136 291,131'/>
+    <path d='M286,140 L286,182'/>
+    <path d='M286,182 L276,214 M286,182 L296,214'/>
+    <path d='M286,152 L260,150 M286,155 L299,172'/>
+    <path d='M232,128 Q252,118 266,132'/>
+    <path d='M262,124 L266,132 L257,133'/>
 
-    <!-- PANEL 2: the officer and the driver -->
-    <path d='M338,22 Q336,17 342,17 L582,18 Q588,18 588,24 L587,58 Q587,64 581,64 L468,64 L448,132 L454,64 L343,63 Q337,63 337,57 Z'/>
-    <path d='M506,78 Q504,73 510,73 L612,74 Q618,74 618,80 L617,98 Q617,104 611,104 L574,104 L566,144 L562,104 L511,103 Q505,103 505,97 Z'/>
-    <path d='M334,98 Q332,93 338,93 L426,94 Q432,94 432,100 L431,118 Q431,124 425,124 L422,124 L430,140 L408,124 L339,123 Q333,123 333,117 Z'/>
+    <!-- PANEL 2: the count -->
+    <path d='M338,22 Q336,17 342,17 L582,18 Q588,18 588,24 L587,58 Q587,64 581,64 L566,64 L560,128 L546,64 L343,63 Q337,63 337,57 Z'/>
     <path d='M336,216 L618,214'/>
-    <circle cx='440' cy='152' r='12'/>
-    <path d='M426,143 L454,143 L450,133 L430,133 Z'/>
-    <path d='M440,164 L441,192'/>
-    <path d='M441,192 L431,214 M441,192 L451,214'/>
-    <path d='M440,172 L482,164 M440,174 L426,190'/>
-    <path d='M492,205 L492,182 L514,180 L530,156 L594,156 L608,180 L622,182 L622,205 Z'/>
-    <path d='M538,160 L536,180 L590,180 L586,160 Z'/>
-    <circle cx='563' cy='170' r='8'/>
-    <circle cx='516' cy='206' r='9'/>
-    <circle cx='598' cy='206' r='9'/>
+    <circle cx='398' cy='180' r='30'/>
+    <circle cx='398' cy='180' r='34' stroke-width='7' stroke-dasharray='4 4'/>
+    <circle cx='398' cy='180' r='4'/>
+    <circle cx='449' cy='180' r='13'/>
+    <circle cx='449' cy='180' r='17' stroke-width='7' stroke-dasharray='4 4'/>
+    <circle cx='449' cy='180' r='3'/>
+    <circle cx='472' cy='180' r='3'/>
+    <circle cx='472' cy='180' r='6' stroke-width='5' stroke-dasharray='3 3'/>
+    <circle cx='560' cy='142' r='12'/>
+    <ellipse cx='560' cy='147' rx='3.5' ry='2.5'/>
+    <path d='M560,154 L560,190'/>
+    <path d='M560,190 L550,214 M560,190 L570,214'/>
+    <path d='M560,166 L490,178 M560,168 L574,186'/>
   </g>
   <g font-size='14' text-anchor='middle'>
-    <text x='162' y='37'>100 km in one hour:</text>
-    <text x='162' y='55'>average speed 100 km/h.</text>
-    <text x='49' y='84' font-size='12'>12:00</text>
-    <text x='49' y='98' font-size='12'>km 0</text>
-    <text x='281' y='84' font-size='12'>13:00</text>
-    <text x='281' y='98' font-size='12'>km 100</text>
-    <text x='462' y='37'>Then at some instant your</text>
-    <text x='462' y='55'>speedometer read exactly 100.</text>
-    <text x='561' y='94'>Which instant?</text>
-    <text x='382' y='114'>It doesn't say.</text>
+    <text x='162' y='37'>u turns 2 times per turn of x;</text>
+    <text x='162' y='55'>y turns 3 times per turn of u.</text>
+    <text x='196' y='118'>x</text>
+    <text x='130' y='140'>u</text>
+    <text x='101' y='154'>y</text>
+    <text x='462' y='37'>So y turns 2 × 3 = 6 times</text>
+    <text x='462' y='55'>for each turn of x!</text>
+    <text x='398' y='138'>x</text>
+    <text x='449' y='155'>u</text>
+    <text x='472' y='166'>y</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>Average speed 100 km/h between the cameras means the speedometer read 100 at some instant.</text>
-    <text x='320' y='308'>That is the mean value theorem: f'(c) = (f(b) - f(a))/(b - a) for some c between a and b.</text>
-    <text x='320' y='326'>It promises that c exists, but not where it is: finding it is a job for solve.</text>
+    <text x='320' y='290'>Gears in a train multiply their rates, and the chain rule multiplies derivatives the same way:</text>
+    <text x='320' y='308'>dy/dx = dy/du · du/dx, here 3 · 2 = 6 turns of y for each turn of x.</text>
+    <text x='320' y='326'>Count only the outer pair and you get 3: forgetting the inner factor is the usual mistake.</text>
   </g>
 </svg>

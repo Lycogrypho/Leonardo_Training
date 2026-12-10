@@ -1,42 +1,34 @@
 ---
-title: "CA 05B - Work, averages, centres of mass and separable equations"
+title: "CA 05B - Work, averages and centres of mass"
 permalink: /ca/05b/
-nav_order: 12
+nav_order: 17
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
 
-# CA 05B - Work, averages, centres of mass and separable equations
+# CA 05B - Work, averages and centres of mass
 
 **Goal:** compute the work done by a varying force, the average of a function and the centre of
-mass of a rod or a flat region, and solve a separable differential equation by hand and check it
-with `ode`.
+mass of a rod or a flat region.
 
 **Before you start**
 
-- **Prerequisites:** [CA 05A](../05a/) (setting up an integral by slicing), [CA 04B](../04b/)
-  (the exact value from the antiderivative at both ends) and [CA 03A](../03a/) (`ode` for growth
-  and decay).
+- **Prerequisites:** [CA 05A](../05a/) (setting up an integral by slicing) and [CA 04B](../04b/)
+  (the exact value from the antiderivative at both ends).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus*,
   [section 2.1, Work](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_work.html),
-  [section 2.2, Averages](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_avg.html),
+  [section 2.2, Averages](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_avg.html), and
   [section 2.3, Centre of mass and torque](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_com.html),
-  subsection 2.3.1, and
-  [section 2.4, Separable differential equations](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_sep_de.html),
-  subsection 2.4.1 and the optional subsections 2.4.3 (Newton's law of cooling) and 2.4.4
-  (population growth).
+  subsection 2.3.1.
 - **Alternatives:** Hartman et al., *APEX Calculus*,
-  [7.5 Work](https://opentext.uleth.ca/apex-calculus/sec_work.html),
-  [5.4.5 The mean value theorem and average value](https://opentext.uleth.ca/apex-calculus/sec_FTC.html#sec_FTC-7)
-  and [8.2 Separable differential equations](https://opentext.uleth.ca/apex-calculus/sec_Separable.html).
+  [7.5 Work](https://opentext.uleth.ca/apex-calculus/sec_work.html)
+  and [5.4.5 The mean value theorem and average value](https://opentext.uleth.ca/apex-calculus/sec_FTC.html#sec_FTC-7).
   APEX treats the centre of mass only with double integrals, in
   [14.4](https://opentext.uleth.ca/apex-calculus/sec_center_of_mass.html).
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
-  fifteen for the warm-up, the recall and the mixed practice.
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
 
 **You will use:**
-[`ode`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#ordinary-differential-equations)
-to check a solution, and
 [`tabulate`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#tabulate--a-row-of-terms) for
 a parameter sweep, beside the definite and indefinite `integral` of [CA 05A](../05a/).
 
@@ -60,7 +52,7 @@ Answer on paper before opening the answers.
 
 1. `1/6`: the line is on top, and `∫₀¹ (x - x²) dx = 1/2 - 1/3` ([CA 05A](../05a/)).
 2. `(1/2)·ln(1 + x²) + C`, with `u = 1 + x²` ([CA 04B](../04b/)).
-3. `2x/(x² + 2)`, by the chain rule ([CA 02B](../02b/)).
+3. `2x/(x² + 2)`, by the chain rule ([CA 02C](../02c/)).
 
 </details>
 
@@ -72,9 +64,7 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 slicing and gives each slice a physical meaning. Pumping a tank, the slice is a layer of water,
 and what it costs is
 its weight times the height it is lifted. Balancing a rod, the slice is a short piece, and what it
-contributes is its mass times its position. An average is the total divided by the length. The
-last cycle turns to equations: a separable differential equation is solved by moving everything
-in `y` to one side and everything in `x` to the other, then integrating each side.
+contributes is its mass times its position. An average is the total divided by the length.
 
 Think of each slice as carrying its own price tag. Every layer of water pays for its own trip to
 the top, and the bottom layer travels furthest, so it pays the most; the work is the total bill.
@@ -83,8 +73,7 @@ balances where the bills on the two sides are equal.
 
 ![Two panels. Left: a worker pumps water out of a tank whose water is drawn as stacked layers; the top layer carries a tag saying lift 1 m, the bottom one a tag saying lift 3 m, and the worker says that each layer pays for its own trip. Right: a plank with blocks of different sizes balances on a fulcrum, and a stick figure says that the balance point is where mass times distance adds up the same on both sides.](CA%20-%2005B%20-%20Comic.svg)
 
-The lesson has three cycles: **work**, **averages and centres of mass**, and **separable
-equations**. A last section shows a separable equation whose formula outlives its solution.
+The lesson has two cycles: **work**, then **averages and centres of mass**.
 
 ## Work
 
@@ -289,130 +278,13 @@ lesson.show("(2*1 + 1*4)/(2 + 1)")
 
 </details>
 
-## Separable equations
-
-**Read:** CLP-2,
-[section 2.4](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_sep_de.html), subsection 2.4.1,
-with the optional subsections 2.4.3 and 2.4.4. Study them before going on.
-
-**Key idea.**
-
-- An equation `dy/dx = f(x)·g(y)` is **separable** (CLP-2, Definition 2.4.1). Divide by `g(y)`
-  and integrate both sides, `∫ dy/g(y) = ∫ f(x) dx`, then solve for `y`. The initial condition
-  fixes the constant.
-- `dy/dx = a(y - b)` has the solution `y = (y(0) - b)e^(ax) + b` (Theorem 2.4.4): growth, decay
-  and Newton's law of cooling are all this equation.
-- To check a solution, compare it with
-  [`ode(f, y, x, x0, y0, x1)`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#ordinary-differential-equations),
-  which answers `y(x1)` for `y' = f`, `y(x0) = y0`. It solves some linear equations in closed
-  form and others numerically, by a Runge-Kutta method.
-- CLP writes `log` for the natural logarithm. In Leonardo that is `ln`, and `log` is base 10.
-- The usual trap: the constant goes in when you integrate, before you solve for `y`.
-  `ln y = x + C` gives `y = A·eˣ`, not `eˣ + C`.
-
-**Worked example.** CLP-2, Example 2.4.2: `dy/dx = x·e⁻ʸ` with `y(0) = 1`. Separating gives
-`eʸ dy = x dx`, so `eʸ = x²/2 + C`; at `x = 0`, `C = e`, and `y = ln(x²/2 + e)`. *Predict* `y(2)`
-from the formula, then let `ode` solve the equation itself, at `x = 2` and `x = 5`:
-
-```scala mdoc:passthrough
-lesson.show("ode(x*exp(-y), y, x, 0, 1, 2)", "ln(2 + e)", "ode(x*exp(-y), y, x, 0, 1, 5)",
-            "ln(25/2 + e)")
-```
-
-The solver never saw the formula, and the two agree at both points.
-
-CLP-2, Example 2.4.14: iced tea at 5° in a room at 30° warms to 10° in 5 minutes. Newton's law of
-cooling is `dT/dt = K(T - 30)`, so by Theorem 2.4.4 `T = 30 - 25e^(Kt)`. The reading at 5 minutes
-fixes `K`; `solve` binds it, and the next lines use it. *Predict* the temperature at 10 minutes.
-
-```scala mdoc:passthrough
-lesson.show("solve(30 - 25*exp(5*K) = 10, K)", "ln(4/5)/5", "ode(K*(T - 30), T, t, 0, 5, 10)",
-            "solve(30 - 25*exp(K*t) = 20, t)", "unset t", "unset K")
-```
-
-`K = (1/5)·ln(4/5) ≈ -0.04463`, the tea is at 14° after 10 minutes, and it reaches 20° after
-about 20.5 minutes, as in CLP.
-
-CLP-2, Example 2.4.20 models the world population, in billions, `t` years after 1986, by the
-logistic equation `dy/dt = (2/9500)·y·(100 - y)` with `y(0) = 5`. Separating, with partial
-fractions on the left, gives `y = 100/(1 + 19e^(-2t/95))`. *Predict* the population in 2000:
-
-```scala mdoc:passthrough
-lesson.show("ode(2/9500*y*(100 - y), y, t, 0, 5, 14)", "100/(1 + 19*exp(-2*14/95))",
-            "ode(2/9500*y*(100 - y), y, t, 0, 5, 114)", "100/(1 + 19*exp(-2*114/95))")
-```
-
-About 6.6 billion in 2000 and 36.7 billion in 2100, from the solver and from the formula.
-
-**Your turn.**
-
-1. *By hand, then check.* Solve `dy/dx = 2x/eʸ` with `y(0) = ln 2`. (CLP-2, section 2.4,
-   exercise 10.)
-2. *With the tool.* `P(t)` satisfies `dP/dt = 4P - P²` with `P(0) = 2`. Find `P(t)`, its value at
-   `t = 0.5`, and its limit as `t` grows. (CLP-2, section 2.4, exercise 27.)
-3. *Explain why.* `y = f(x)` solves `dy/dx = xy`. Is `f(x) + C` a solution too, for every
-   constant `C`? (CLP-2, section 2.4, exercise 4.)
-
-Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** `y = ln(x² + 2)`. Separating gives `eʸ dy = 2x dx`, so `eʸ = x² + C`, and `y(0) = ln 2`
-gives `C = 2`. At `x = 1` the solver and the formula agree:
-
-```scala mdoc:passthrough
-lesson.show("ode(2*x/exp(y), y, x, 0, ln(2), 1)", "ln(3)")
-```
-
-**2.** `P = 4/(1 + e⁻⁴ᵗ)`, `P(0.5) ≈ 3.523`, and the limit is 4. Separating gives
-`dP/(P(4 - P)) = dt`. Since `1/(P(4 - P)) = (1/4)(1/P + 1/(4 - P))`, which adding the two
-fractions confirms, integrating gives `(1/4)·ln(P/(4 - P)) = t + C`. At `t = 0`, `P/(4 - P) = 1`,
-so `P/(4 - P) = e⁴ᵗ`, and solving for `P` gives the formula. `ode` at `t = 0.5` agrees with it:
-
-```scala mdoc:passthrough
-lesson.show("ode(4*P - P^2, P, t, 0, 2, 0.5)", "4/(1 + exp(-2))", "limit(4/(1 + exp(-4*t)), t, inf)")
-```
-
-**3.** No: only `C = 0` works. If `f' = xf`, then `(f + C)' = f' = xf`, but the equation asks for
-`x(f + C)`. Multiples of `f` are solutions instead, `y = A·e^(x²/2)`, because the constant enters
-as `ln|y| = x²/2 + C` and leaves as a factor. Starting from `y(0) = 2` instead of 1 doubles the
-value at `x = 1`; it does not add 1:
-
-```scala mdoc:passthrough
-lesson.show("ode(x*y, y, x, 0, 1, 1)", "ode(x*y, y, x, 0, 2, 1)", "1 + exp(1/2)", "2*exp(1/2)")
-```
-
-</details>
-
-## Where the habit fails
-
-The habit is to separate, integrate, solve for `y`, and trust the formula wherever it is defined.
-CLP-2, Example 2.4.5 separates `dy/dx = y²`: `-1/y = x + C`. With `y(0) = 1` this gives
-`y = 1/(1 - x)`. The formula is defined at `x = 2`, where it gives `-1`. *Predict* what `ode`
-answers there.
-
-```scala mdoc:passthrough
-lesson.show("ode(y^2, y, x, 0, 1, 0.9)", "yf(x) := 1/(1 - x)", "yf(0.9)", "ode(y^2, y, x, 0, 1, 2)",
-            "yf(2)", "ode(y^2, y, x, 0, 0, 5)")
-```
-
-At `x = 0.9` the solver and the formula agree on 10. At `x = 2` the solver declines, and the call
-comes back as itself ([R4](https://lycogrypho.github.io/Leonardo/lessons/r4.html)). It is right
-to: the solution through `(0, 1)` grows without bound as `x` approaches 1 and does not exist
-beyond it. The `-1` at `x = 2` belongs to another branch of the hyperbola, which no solution
-starting at `(0, 1)` reaches. The last line shows the other loss: dividing by `y²` assumed
-`y ≠ 0`, and the constant solution `y = 0`, which `ode` finds from `y(0) = 0`, is missing from the
-formula.
-
 ## Recall
 
 Close this page and write down, without looking:
 
 1. the integral for the work done by a varying force, and how to set up a pumping problem;
 2. the average of a function on an interval, and the centre of mass of a rod;
-3. the steps that solve a separable equation, and two ways to check the answer;
-4. what separating can lose.
+3. the centroid of a flat region between two curves.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -421,11 +293,8 @@ Close this page and write down, without looking:
    layer costs its weight, density times volume times `g`, times that distance.
 2. The average is `(1/(b - a))∫ₐᵇ f dx`. The centre of mass is `∫ xρ dx / ∫ ρ dx`, moment over
    mass.
-3. Separate as `dy/g(y) = f(x) dx`, integrate both sides with one constant, use the initial
-   condition, solve for `y`. Check by substituting into the equation, or against `ode` at a few
-   points.
-4. The constant solutions where `g(y) = 0`, and the interval: a formula can stay defined past the
-   point where the solution stops existing.
+3. With `T(x)` above, `B(x)` below and area `A`: `x̄ = ∫ x(T - B) dx / A` and
+   `ȳ = ∫ (T² - B²) dx / (2A)`.
 
 </details>
 
@@ -435,7 +304,8 @@ Close this page and write down, without looking:
    average temperature. (CLP-2, section 2.2, exercise 11.)
 2. Find the average of `cos² x` on `[0, 2π]`. (CLP-2, section 2.2, exercise 13.)
 3. Find the centroid of the region between `y = x` and `y = x²`.
-4. Solve `dy/dx = x³y` with `y(0) = 1`, and check `y(1)`. (CLP-2, section 2.4, exercise 18.)
+4. Stretching a spring from its natural length to 0.1 m beyond it takes 2 J. How much work
+   stretches it on from 0.1 m to 0.2 m?
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
 numbers are small.
@@ -471,11 +341,12 @@ lesson.show("integral(cos(x)^2, x)", "integral(cos(x)^2, x, 0, 2*pi)", "integral
 lesson.show("integral(x*(x - x^2), x, 0, 1)/(1/6)", "integral((x^2 - x^4)/2, x, 0, 1)/(1/6)")
 ```
 
-**4.** `y = e^(x⁴/4)`, so `y(1) = e^(1/4)`. Separating gives `dy/y = x³ dx`, so
-`ln|y| = x⁴/4 + C`, and `y(0) = 1` gives `C = 0`:
+**4.** 6 J, three times as much. The first stretch gives `k·0.1²/2 = 2`, so `k = 400` N/m, and
+`∫_0.1^0.2 400x dx = 200(0.2² - 0.1²)`. Hooke's force grows with the stretch, so the second
+0.1 m costs more than the first:
 
 ```scala mdoc:passthrough
-lesson.show("ode(x^3*y, y, x, 0, 1, 1)", "exp(1/4)")
+lesson.show("solve(k*0.1^2/2 = 2, k)", "integral(k*x, x, 0.1, 0.2)", "unset k")
 ```
 
 </details>
@@ -485,28 +356,25 @@ lesson.show("ode(x^3*y, y, x, 0, 1, 1)", "exp(1/4)")
 CLP-2's exercises at the end of
 [section 2.1](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_work.html), numbers 9 to 16,
 [section 2.2](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_avg.html), numbers 7 to 18,
-[section 2.3](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_com.html), numbers 12 to 21, and
-[section 2.4](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_sep_de.html), numbers 10 to 28.
+and [section 2.3](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/sec_com.html), numbers 12 to 21.
 The answers are in the book's appendix.
 
 ## Next
 
-[CA 06A](../06a/) returns to finding antiderivatives: integration by parts, which undoes the
-product rule, and the integrals of powers of sines and cosines. Some of CLP's exercises on this
-lesson's topics need it, such as the average of `x²·log x` on `[1, e]` (section 2.2, exercise 8).
+[CA 05C](../05c/) integrates for another reason: to solve a separable differential equation,
+whose unknown is a function, and to check the solution with `ode`.
 
 ## Sources and licence
 
 This lesson adapts Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus* (University of
 British Columbia, CC BY-NC-SA 4.0, [personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)),
 and is shared under the same licence. The worked examples and most exercises take their numbers
-from CLP-2: Examples 2.1.3, 2.1.4, 2.1.6, 2.2.3, 2.2.4, 2.2.11, 2.3.8, 2.4.2, 2.4.5, 2.4.14 and
-2.4.20; exercises 10, 20 and 26 of section 2.1, 11 and 13 of section 2.2, 3, 12 and 13 of section
-2.3, and 4, 10, 18 and 27 of section 2.4. Hartman et al., *APEX Calculus* (CC BY-NC 4.0,
+from CLP-2: Examples 2.1.3, 2.1.4, 2.1.6, 2.2.3, 2.2.4, 2.2.11 and 2.3.8; exercises 10, 20 and 26
+of section 2.1, 11 and 13 of section 2.2, and 3, 12 and 13 of section 2.3. Hartman et al., *APEX Calculus* (CC BY-NC 4.0,
 [opentext.uleth.ca/apex-calculus](https://opentext.uleth.ca/apex-calculus/)) is cited as an
 alternative reading. **Changes:** the computations are done with Leonardo, the numeric check of
 Example 2.1.4 and the parameter sweep of Example 2.2.11 are added, and the prose is this course's
-own; no passage of either book is reproduced. The warm-up, mixed-practice exercise 3 and the
-solutions are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+own; no passage of either book is reproduced. The warm-up, mixed-practice exercises 3 and 4 and
+the solutions are the course's own. The comic is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

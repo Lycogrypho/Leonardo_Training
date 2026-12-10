@@ -1,7 +1,7 @@
 ---
 title: "CA 05A - Areas and volumes"
 permalink: /ca/05a/
-nav_order: 11
+nav_order: 16
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---

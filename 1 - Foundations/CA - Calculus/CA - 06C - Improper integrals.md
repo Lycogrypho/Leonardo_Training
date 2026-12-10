@@ -1,7 +1,7 @@
 ---
 title: "CA 06C - Improper integrals"
 permalink: /ca/06c/
-nav_order: 15
+nav_order: 21
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -359,7 +359,7 @@ lesson.show("integral(ln(x), x)", "limit(t*ln(t) - t, t, 0, +)", "integral(ln(x)
 
 **3.** `1`. By parts with `u = ln x` and `dv = dx/x²`, the antiderivative is `-ln x/x - 1/x`,
 which is `-1` at `1` and tends to `0` at infinity, since `ln x/x → 0` by l'Hôpital's rule
-(CA 03B). Leonardo finds that limit, and the integral:
+(CA 03D). Leonardo finds that limit, and the integral:
 
 ```scala mdoc:passthrough
 lesson.show("limit(ln(x)/x, x, inf)", "integral(ln(x)/x^2, x, 1, inf)")

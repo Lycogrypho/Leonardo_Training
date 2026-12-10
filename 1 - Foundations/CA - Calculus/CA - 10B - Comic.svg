@@ -1,14 +1,8 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>A change of variables stretches every tile by |det J|</title>
-  <desc id='desc'>Two panels. Left: a stick figure points at a small square grid with one shaded
-  tile labelled du dv; an arrow labelled map leads to the same grid drawn slanted and
-  stretched, the shaded tile now a larger parallelogram labelled |det J| du dv. A speech bubble
-  says every little tile is stretched by the same rule, and its area is multiplied by |det J|.
-  Right: a tile with the letter F is mapped by swapping x and y to a tile with the F mirrored. A
-  child asks whether the flipped tile now has a negative area, and an adult answers that it is
-  flipped, not negative, since area takes |det J|.</desc>
+  <title id='title'>Raked flat, and balanced on a fingertip</title>
+  <desc id='desc'>Two panels. Left: a child rakes a dome-shaped heap of sand on a half-round tray, and a dashed line marks the level it settles at when flat, two thirds as high as the top of the heap; the child says that raked flat, the heap stands at its average height. Right: a figure balances a quarter of a round tray on one fingertip, under a point a little less than halfway out from the corner, and says that it balances here, a little less than halfway out. Caption: an average spreads a double integral evenly over the region, and a centre of mass is the point where the region balances.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -18,61 +12,47 @@
   </style>
   <!-- font:end -->
   <rect width='640' height='336' fill='white'/>
-  <!-- shaded tiles, under the grid lines -->
-  <rect x='84' y='154' width='24' height='24' fill='#999'/>
-  <path d='M220,176 L250,168 L262,140 L232,148 Z' fill='#999'/>
   <g fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>
     <!-- panel frames, slightly uneven like a hand-drawn border -->
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: the grid, before and after -->
-    <path d='M24,22 Q22,17 28,17 L298,18 Q304,18 304,24 L303,70 Q303,76 297,76 L60,76 L38,118 L44,76 L29,75 Q23,75 23,69 Z'/>
-    <circle cx='34' cy='140' r='10'/>
-    <path d='M34,150 L34,190'/>
-    <path d='M34,190 L26,214 M34,190 L42,214'/>
-    <path d='M34,162 L56,154 M34,166 L22,182'/>
-    <path d='M60,130 L132,130 L132,202 L60,202 Z M84,130 L84,202 M108,130 L108,202 M60,154 L132,154 M60,178 L132,178' stroke-width='1.8'/>
-    <path d='M140,166 L168,166 M160,160 L168,166 L160,172'/>
-    <path d='M178,212 L268,188 M190,184 L280,160 M202,156 L292,132 M214,128 L304,104' stroke-width='1.8'/>
-    <path d='M178,212 L214,128 M208,204 L244,120 M238,196 L274,112 M268,188 L304,104' stroke-width='1.8'/>
+    <!-- PANEL 1: the heap raked flat stands at its average height -->
+    <path d='M24,22 Q22,17 28,17 L200,18 Q206,18 206,24 L205,82 Q205,88 199,88 L66,88 L54,134 L56,88 L29,87 Q23,87 23,81 Z'/>
+    <path d='M22,214 L306,212'/>
+    <path d='M82,213 L290,213 M82,213 L80,204 M290,213 L292,204' stroke-width='3'/>
+    <path d='M95,212 Q185,100 275,212'/>
+    <path d='M88,175 L284,175' stroke-dasharray='6 5' stroke-width='1.8'/>
+    <circle cx='50' cy='148' r='10'/>
+    <path d='M50,158 L50,192'/>
+    <path d='M50,192 L42,213 M50,192 L59,213'/>
+    <path d='M50,168 L70,164 M50,172 L66,182'/>
+    <path d='M62,148 L112,196' stroke-width='2'/>
+    <path d='M104,202 L120,188 M106,204 L102,208 M112,198 L108,202 M118,192 L114,196' stroke-width='1.8'/>
 
-    <!-- PANEL 2: the flipped tile -->
-    <path d='M338,22 Q336,17 342,17 L466,18 Q472,18 472,24 L471,62 Q471,68 465,68 L372,68 L356,144 L358,68 L343,67 Q337,67 337,61 Z'/>
-    <path d='M484,22 Q482,17 488,17 L612,18 Q618,18 618,24 L617,80 Q617,86 611,86 L604,86 L594,114 L590,86 L489,85 Q483,85 483,79 Z'/>
-    <path d='M380,128 L430,128 L430,178 L380,178 Z'/>
-    <path d='M488,128 L538,128 L538,178 L488,178 Z'/>
-    <path d='M440,153 L478,153 M470,147 L478,153 L470,159'/>
-    <path d='M336,214 L618,212'/>
-    <circle cx='352' cy='160' r='10'/>
-    <path d='M352,170 L352,194'/>
-    <path d='M352,194 L344,213 M352,194 L360,213'/>
-    <path d='M352,180 L372,170 M352,180 L340,194'/>
-    <circle cx='592' cy='128' r='12'/>
-    <path d='M592,140 L593,180'/>
-    <path d='M593,180 L582,212 M593,180 L604,211'/>
-    <path d='M592,154 L560,150 M592,156 L606,174'/>
+    <!-- PANEL 2: the quarter disc balances at its centre of mass -->
+    <path d='M500,22 Q498,17 504,17 L612,18 Q618,18 618,24 L617,104 Q617,110 611,110 L530,110 L460,160 L512,110 L505,109 Q499,109 499,103 Z'/>
+    <path d='M382,158 L482,158 A100,100 0 0,0 382,58 Z'/>
+    <circle cx='440' cy='175' r='11'/>
+    <path d='M440,186 L440,225'/>
+    <path d='M440,225 L430,248 M440,225 L451,248'/>
+    <path d='M440,197 L418,182 L424,120 M440,197 L458,214'/>
+    <path d='M336,248 L618,246'/>
   </g>
-  <text x='405' y='164' font-size='34' font-weight='700' text-anchor='middle'>F</text>
-  <text transform='translate(513,164) scale(-1,1)' font-size='34' font-weight='700' text-anchor='middle'>F</text>
+  <circle cx='424' cy='116' r='3.5' fill='black'/>
   <g font-size='14' text-anchor='middle'>
-    <text x='164' y='40'>Every little tile is stretched by the same rule:</text>
-    <text x='164' y='60'>its area gets multiplied by |det J|.</text>
-    <text x='404' y='38'>It's flipped! Is its</text>
-    <text x='404' y='56'>area negative now?</text>
-    <text x='550' y='38'>Flipped, not negative:</text>
-    <text x='550' y='56'>area takes |det J|,</text>
-    <text x='550' y='74'>and here that is 1.</text>
-  </g>
-  <g font-size='12' text-anchor='middle'>
-    <text x='154' y='154'>map</text>
-    <text x='96' y='222'>du dv</text>
-    <text x='246' y='232'>|det J| du dv</text>
-    <text x='459' y='176'>swap x, y</text>
+    <text x='114' y='40'>Raked flat, the heap</text>
+    <text x='114' y='58'>stands at its</text>
+    <text x='114' y='76'>average height.</text>
+    <text x='558' y='42'>It balances</text>
+    <text x='558' y='60'>here, a little</text>
+    <text x='558' y='78'>less than</text>
+    <text x='558' y='96'>halfway out.</text>
+    <text x='262' y='168' font-size='12'>flat level</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>A change of variables redraws the grid, and every tile du dv lands stretched.</text>
-    <text x='320' y='308'>Its area is multiplied by |det J|: r for polar coordinates, ρ² sin φ for spherical.</text>
-    <text x='320' y='326'>A tile that lands flipped has a negative det J, but never a negative area.</text>
+    <text x='320' y='290'>Raked flat, the heap stands at its average height: its volume spread evenly over the tray.</text>
+    <text x='320' y='308'>The plate balances at its centre of mass: x̄ = ∬ x dA / ∬ dA, and ȳ alike.</text>
+    <text x='320' y='326'>Each is a double integral divided by another, and stands for the whole region.</text>
   </g>
 </svg>

@@ -1,7 +1,7 @@
 ---
 title: "CA 04A - Antiderivatives and the definite integral"
 permalink: /ca/04a/
-nav_order: 9
+nav_order: 14
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -14,7 +14,7 @@ integral by Riemann sums that close in on the value Leonardo's definite `integra
 **Before you start**
 
 - **Prerequisites:** [CA 02B](../02b/) (the rules of differentiation, which check every
-  antiderivative), [CA 03A](../03a/) (growth and decay) and [CA 01B](../01b/) (limits as a
+  antiderivative), [CA 03B](../03b/) (growth and decay) and [CA 01B](../01b/) (limits as a
   variable grows without bound).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*,
   [section 4.1, Introduction to antiderivatives](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_antidiff.html);
@@ -368,7 +368,7 @@ Close this page and write down, without looking:
 4. `∫₂³ f(x) dx = -1` and `∫₂³ g(x) dx = 5`. What is `∫₂³ (6f(x) - 3g(x)) dx`? (CLP-2,
    section 1.2, exercise 5.)
 5. For `e⁻ˣ` on `[0, 1]` with four rectangles, which is larger, the left sum or the right sum?
-   Answer from the sign of the derivative ([CA 03C](../03c/)), then compute both.
+   Answer from the sign of the derivative ([CA 03E](../03e/)), then compute both.
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
 numbers are small.

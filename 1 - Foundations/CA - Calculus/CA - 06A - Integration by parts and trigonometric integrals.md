@@ -1,7 +1,7 @@
 ---
 title: "CA 06A - Integration by parts and trigonometric integrals"
 permalink: /ca/06a/
-nav_order: 13
+nav_order: 19
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---

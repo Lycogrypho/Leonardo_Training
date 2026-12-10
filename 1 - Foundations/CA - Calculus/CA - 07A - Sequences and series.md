@@ -1,7 +1,7 @@
 ---
 title: "CA 07A - Sequences and series"
 permalink: /ca/07a/
-nav_order: 16
+nav_order: 22
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -330,7 +330,7 @@ Close this page and write down, without looking:
 ## Mixed practice
 
 1. Find the limit of `n^(1/n)`. (Hint: take logarithms, and use l'Hôpital's rule from
-   [CA 03B](../03b/).)
+   [CA 03D](../03d/).)
 2. Find `Σₙ₌₂^∞ (3/4)ⁿ`. (APEX, Example 9.2.6.)
 3. Find `Σₙ₌₀^∞ (-1/2)ⁿ`. (APEX, Example 9.2.6.)
 4. Check `1² + 2² + … + N² = N(N + 1)(2N + 1)/6` at `N = 10`. (CLP-2, Example 3.2.12.)

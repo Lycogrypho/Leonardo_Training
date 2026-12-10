@@ -1,16 +1,16 @@
 ---
-title: "CA 07B - Convergence tests"
+title: "CA 07B - The divergence, integral and comparison tests"
 permalink: /ca/07b/
-nav_order: 17
+nav_order: 23
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
 
-# CA 07B - Convergence tests
+# CA 07B - The divergence, integral and comparison tests
 
-**Goal:** decide whether a series converges with the divergence, integral, comparison,
-alternating-series and ratio tests, compute the limit each test needs, and bound how far a
-partial sum is from the sum.
+**Goal:** decide whether a series of positive terms converges with the divergence, integral and
+comparison tests, compute the limit each test needs, and bound how far a partial sum is from the
+sum.
 
 **Before you start**
 
@@ -18,25 +18,20 @@ partial sum is from the sum.
   (improper integrals, for the integral test).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-2 Integral Calculus*,
   [section 3.3, Convergence Tests](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-5.html),
-  subsections 3.3.1 to 3.3.6, and
-  [section 3.4, Absolute and Conditional Convergence](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-6.html).
+  subsections 3.3.1 to 3.3.3.
 - **Alternatives:** Hartman et al., *APEX Calculus*,
-  [9.3, Integral and Comparison Tests](https://opentext.uleth.ca/apex-calculus/sec_int_comp_tests.html),
-  [9.4, Ratio and Root Tests](https://opentext.uleth.ca/apex-calculus/sec_ratio_root_tests.html),
-  and [9.5, Alternating Series and Absolute Convergence](https://opentext.uleth.ca/apex-calculus/sec_alt_series.html);
+  [9.3, Integral and Comparison Tests](https://opentext.uleth.ca/apex-calculus/sec_int_comp_tests.html);
   the divergence test is APEX's nth-term test, at the end of
   [9.2](https://opentext.uleth.ca/apex-calculus/sec_series.html).
-- **Time:** three sessions of about 25 minutes, ten minutes for "Where the habit fails", and
-  fifteen for the warm-up, the recall and the mixed practice.
+- **Time:** two sessions of about 25 minutes, and fifteen minutes for the warm-up, the recall and
+  the mixed practice.
 
 **You will use:** [`limit`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#limits) at
 `inf` for the limit each test needs;
 [`sum`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#sum--product--the-terms-folded)
 for a partial sum to hold against the sum;
-[`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#indefinite-integration) for
-the integral test; and
-[`fact`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#special-functions), the
-factorial `n!`.
+and [`integral`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#indefinite-integration)
+for the integral test.
 
 ```scala mdoc:invisible
 // BUILD-TIME SCAFFOLDING, NOT PART OF THE LESSON: every transcript below runs against a real
@@ -71,7 +66,7 @@ Most series have no formula for their partial sums, so the method of [CA 07A](..
 `S_N` and its limit, rarely applies. The convergence tests answer a smaller question: does the
 series converge at all? Each test compares the series with something already understood: an
 integral, a geometric series, a `p`-series. When the answer is yes, a partial sum computed
-numerically approximates the sum, and two of the tests also say how close it is. Leonardo fits
+numerically approximates the sum, and the integral test also says how close it is. Leonardo fits
 this division of labour: it computes partial sums and the limits the tests need, not the sum of
 an infinite series.
 
@@ -79,13 +74,13 @@ The walk of CA 07A goes on. A convergence test is a way to know that a walker st
 without following him to the spot. If every step he takes is shorter than the matching step of a
 walker known to stop at a wall, he cannot get past the wall either: that is the comparison test.
 And a walker who steps forward, then back, then forward, each step shorter than the last, keeps
-overshooting and undershooting one point, ever more closely: that is the alternating series test.
+overshooting and undershooting one point, ever more closely: that is the alternating series test,
+which [CA 07C](../07c/) takes up.
 
 ![Two panels. Left: a man walks towards a wall with a small dog on a leash; the dog says that every step of his is shorter than the man's, and the man says that he stops at the wall, so the dog will too. Right: a walker steps forward and back around a flag, each step shorter than the last, and says that she keeps overshooting, but by less every time. Caption: a test knows that the walk ends without following it to the end.](CA%20-%2007B%20-%20Comic.svg)
 
-The lesson has three cycles: **the divergence and integral tests**, **comparison and limit
-comparison**, and **alternating series, absolute convergence and the ratio test**. A last
-section adds up the same numbers in a different order, and gets a different sum.
+The lesson has two cycles: **the divergence and integral tests**, and **comparison and limit
+comparison**.
 
 ## The divergence and integral tests
 
@@ -270,131 +265,6 @@ lesson.show("limit(b/(1/n), n, inf)")
 
 </details>
 
-## Alternating series, absolute convergence and the ratio test
-
-**Read:** CLP-2,
-[section 3.3](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-5.html), subsections
-3.3.4 to 3.3.6, and
-[section 3.4](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-6.html), subsection
-3.4.1. Study them before going on.
-
-**Key idea.**
-
-- **Alternating series test:** if `Aₙ ≥ 0` decreases to `0`, then `Σ (-1)ⁿ⁻¹Aₙ` converges, and
-  `S - S_N` lies between `0` and the first term left out (CLP-2, Theorem 3.3.14).
-- **Absolute convergence:** if `Σ |aₙ|` converges, so does `Σ aₙ` (Theorem 3.4.2). A series that
-  converges while `Σ |aₙ|` diverges converges **conditionally** (Definition 3.4.1).
-- **Ratio test:** if `|aₙ₊₁/aₙ| → L`, the series converges for `L < 1` and diverges for `L > 1`
-  (Theorem 3.3.18). For `L = 1` it says nothing (Warning 3.3.19).
-- In Leonardo, `limit` leaves a quotient of factorials unevaluated: cancel by hand first, then
-  take the limit of what remains.
-- The usual trap: reading `L = 1` as convergence, or as divergence.
-
-**Worked example.** The alternating harmonic series `1 - 1/2 + 1/3 - …` (CLP-2, Example
-3.3.15) has partial sums that go up and down. Its sum is `ln 2`, which CLP-2 proves in Example
-3.5.20. *Predict* how far `S_1000` can be from `ln 2`.
-
-```scala mdoc:passthrough
-lesson.show("tabulate(sum((-1)^(k - 1)/k, k, 1, N), N, 1, 8)", "sum((-1)^(k - 1)/k, k, 1, 1000)",
-            "ln(2)")
-```
-
-Each partial sum overshoots or undershoots the last. The error after 1000 terms is at most the
-first term left out, `1/1001`; in fact it is about half of that. Example 3.3.16 sums
-`Σₙ₌₀^∞ (-1)ⁿ/n! = 1/e`, and the bound is far smaller there. The partial sum up to `n = 9` misses
-by at most `1/10!`:
-
-```scala mdoc:passthrough
-lesson.show("sum((-1)^k/fact(k), k, 0, 9)", "exp(-1)", "sum((-1)^k/fact(k), k, 0, 9) - exp(-1)",
-            "1/fact(10)")
-```
-
-The error is about `2.5·10⁻⁷`, below `1/10! ≈ 2.8·10⁻⁷`, and its sign is right: the first term
-left out is positive, so the sum lies above `S₉`.
-
-The ratio test suits terms built from factorials and powers. APEX, Example 9.4.3, takes
-`Σₙ₌₁^∞ n!·n!/(2n)!`. *Predict* what `limit` does with the ratio as typed.
-
-```scala mdoc:passthrough
-lesson.show("limit((fact(n + 1)^2/fact(2*n + 2))/(fact(n)^2/fact(2*n)), n, inf)",
-            "limit((n + 1)^2/((2*n + 1)*(2*n + 2)), n, inf)", "sum(fact(k)^2/fact(2*k), k, 1, 30)")
-```
-
-`limit` declines the quotient of factorials. Cancelled by hand, `(n + 1)! = (n + 1)·n!` and
-`(2n + 2)! = (2n + 2)(2n + 1)·(2n)!` leave `(n + 1)²/((2n + 1)(2n + 2))`, whose limit is
-`1/4 < 1`. The series converges, and its terms shrink so fast that 30 of them pin the sum down.
-
-**Your turn.**
-
-1. *By hand, then check.* What is the smallest `N` for which the partial sum `S_N` of
-   `Σₙ₌₁^∞ (-1)ⁿ/(n·10ⁿ)` is guaranteed within `10⁻⁶` of the sum? The sum is `-ln(11/10)`.
-   (CLP-2, section 3.3, exercise 42.)
-2. *With the tool.* Apply the ratio test to `Σ 2ⁿ/n!` and to `Σ 3ⁿ/n³`. (APEX, Example
-   9.4.2.)
-3. *Explain why.* The ratio test gives `L = 1` for both `Σ 1/n` and `Σ 1/n²`. Why can it not
-   tell them apart? And which of `Σ (-1)ⁿ⁻¹/n` and `Σ (-1)ⁿ⁻¹/n²` converges absolutely? (CLP-2,
-   Examples 3.3.22, 3.4.3 and 3.4.4.)
-
-These exercises need no data: work them in the
-[browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-
-<details markdown="1">
-<summary>Solutions</summary>
-
-**1.** `N = 5`. The terms `1/(n·10ⁿ)` decrease to `0`, so the error is at most the first term
-left out, `1/((N + 1)·10ᴺ⁺¹)`. For `N = 4` that is `1/500000 = 2·10⁻⁶`, too large; for `N = 5`
-it is `1/6000000 ≈ 1.7·10⁻⁷`. The sum is the series of `ln(1 + x)` at `x = 1/10`, with the sign
-changed (CLP-2, Example 3.3.17), and the true error of `S₅` is about `1.5·10⁻⁷`:
-
-```scala mdoc:passthrough
-lesson.show("tabulate(1/(k*10^k), k, 4, 6)", "sum((-1)^k/(k*10^k), k, 1, 5) + ln(11/10)")
-```
-
-**2.** `Σ 2ⁿ/n!` converges and `Σ 3ⁿ/n³` diverges. Cancelled by hand, the first ratio is
-`2ⁿ⁺¹n!/(2ⁿ(n + 1)!) = 2/(n + 1)`, with limit `0`. The second has no factorial, and `limit`
-takes it as typed: `3n³/(n + 1)³ → 3`. The first series sums to `e² - 1`, as CA 08B will show;
-thirty terms already agree with it:
-
-```scala mdoc:passthrough
-lesson.show("limit(2/(n + 1), n, inf)", "limit((3^(n + 1)/(n + 1)^3)/(3^n/n^3), n, inf)",
-            "sum(2^k/fact(k), k, 1, 30)", "exp(2) - 1")
-```
-
-**3.** The ratios `n/(n + 1)` and `n²/(n + 1)²` both tend to `1`. The ratio test compares the
-series with a geometric one, and `L = 1` is the borderline ratio, where the geometric series
-itself diverges but slower terms may converge. It cannot see the difference between `1/n` and
-`1/n²`; the `p`-test can. `Σ (-1)ⁿ⁻¹/n²` converges absolutely, since `Σ 1/n²` converges.
-`Σ (-1)ⁿ⁻¹/n` converges only conditionally: by the alternating series test, while `Σ 1/n`
-diverges.
-
-```scala mdoc:passthrough
-lesson.show("limit(n/(n + 1), n, inf)", "limit(n^2/(n + 1)^2, n, inf)")
-```
-
-</details>
-
-## Where the habit fails
-
-The habit: the order of the terms does not change a sum. For a finite sum it does not. CLP-2,
-Example 3.4.6, takes the terms of the alternating harmonic series and writes them in another
-order, one positive term and then two negative ones:
-
-`1 - 1/2 - 1/4 + 1/3 - 1/6 - 1/8 + 1/5 - 1/10 - 1/12 + …`
-
-Every term of the original appears exactly once. In each group of three, the first term is
-twice the second, so `1/(2k - 1) - 1/(4k - 2) - 1/(4k)` is `1/(4k - 2) - 1/(4k)`. Adding 1000
-groups:
-
-```scala mdoc:passthrough
-lesson.show("sum(1/(4*k - 2) - 1/(4*k), k, 1, 1000)", "ln(2)/2")
-```
-
-The rearranged series sums to `ln(2)/2`, half of `ln 2`. Each group is half of a pair
-`1/(2k - 1) - 1/(2k)` of the original series. This can happen only because the series converges
-conditionally. Its positive terms alone add up to infinity, and so do its negative terms, so
-an ordering that takes more of one kind can steer the partial sums anywhere (CLP-2, Example
-3.4.7). An absolutely convergent series has the same sum in every order.
-
 ## Recall
 
 Close this page and write down, without looking:
@@ -402,9 +272,7 @@ Close this page and write down, without looking:
 1. the divergence test, and what it cannot do;
 2. the integral test, with its bound on the error;
 3. the comparison and limit comparison tests, and how to choose the series to compare with;
-4. the alternating series test, with its bound on the error;
-5. the ratio test, and the case it leaves open;
-6. the difference between absolute and conditional convergence.
+4. what Leonardo computes for a test, and what it does not.
 
 <details markdown="1">
 <summary>Compare with</summary>
@@ -415,22 +283,18 @@ Close this page and write down, without looking:
 3. Smaller than a convergent series converges; larger than a divergent one diverges. If
    `aₙ/bₙ` tends to a finite nonzero limit, the two behave alike. Choose `bₙ` from the dominant
    powers, usually a `p`-series or a geometric series.
-4. If `Aₙ ≥ 0` decreases to `0`, `Σ (-1)ⁿ⁻¹Aₙ` converges, and the error of `S_N` is at most the
-   first term left out, with that term's sign.
-5. `|aₙ₊₁/aₙ| → L`: convergence for `L < 1`, divergence for `L > 1`, no conclusion for `L = 1`.
-6. Absolute: `Σ |aₙ|` converges, and every rearrangement has the same sum. Conditional: `Σ aₙ`
-   converges but `Σ |aₙ|` does not, and a rearrangement can change the sum.
+4. The limits the tests need (`limit` at `inf`), the integrals of the integral test, and partial
+   sums with `sum`, to hold against a bound. Not the sum of an infinite series: a test says only
+   whether it is finite.
 
 </details>
 
 ## Mixed practice
 
 1. Does `Σₖ₌₁^∞ 5ᵏ/(4ᵏ + 3ᵏ)` converge? (CLP-2, section 3.3, exercise 17.)
-2. Does `Σₙ₌₁^∞ (-1)ⁿ/(9n + 5)` converge absolutely, conditionally, or not at all? (CLP-2,
-   section 3.4, exercise 3.)
+2. Does `Σₙ₌₂^∞ ln(n)/n` converge? Settle it twice: with the integral test, and by comparison.
 3. Does `Σₖ₌₁^∞ (k⁴ - 2k³ + 2)/(k⁵ + k² + k)` converge? (CLP-2, section 3.3, exercise 35.)
 4. Find `Σₙ₌₃^∞ (-1/5)ⁿ`. (CLP-2, section 3.3, exercise 21.)
-5. Does `Σₙ₌₁^∞ ((3n + 1)/(5n - 2))ⁿ` converge? (APEX, Example 9.4.5.)
 
 Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
 numbers are small.
@@ -445,12 +309,14 @@ grows without bound. `limit` answers `inf`, and the terms show the growth:
 lesson.show("limit(5^n/(4^n + 3^n), n, inf)", "tabulate(5^k/(4^k + 3^k), k, 1, 6)")
 ```
 
-**2.** Conditionally. The terms `1/(9n + 5)` decrease to `0`, so the alternating series test
-gives convergence. Their sizes, compared with `1/n`, give the limit `1/9`, so `Σ 1/(9n + 5)`
-diverges with the harmonic series:
+**2.** No, it diverges. *Integral test:* `ln(x)/x` is positive, and decreasing from `x = 3` on,
+where `ln x > 1` makes its derivative `(1 - ln x)/x²` negative; leaving out the first term does
+not change convergence. Its antiderivative `ln(x)²/2` grows without bound, so the integral
+diverges, and the series with it. *Comparison:* from `n = 3` on, `ln n > 1`, so each term is
+larger than `1/n`, and the harmonic series diverges:
 
 ```scala mdoc:passthrough
-lesson.show("limit(n/(9*n + 5), n, inf)", "sum((-1)^k/(9*k + 5), k, 1, 1000)")
+lesson.show("integral(ln(x)/x, x)", "limit(ln(x)^2/2, x, inf)")
 ```
 
 **3.** No. The dominant powers give `k⁴/k⁵ = 1/k`, and the quotient with `1/k` tends to `1`, so
@@ -467,45 +333,34 @@ is `(-1/125)/(1 + 1/5)`. The index starts at 3, so the first term is not `1`:
 lesson.show("(-1/125)/(1 + 1/5)", "sum((-1/5)^k, k, 3, 40)")
 ```
 
-**5.** Yes. The `n`-th root of the term is `(3n + 1)/(5n - 2)`, which tends to `3/5`. So from
-some `n` on it is below `2/3`, the term is below `(2/3)ⁿ`, and the series converges by
-comparison with a geometric series. That is the root test, an optional subsection of CLP-2
-(3.3.8):
-
-```scala mdoc:passthrough
-lesson.show("limit((3*n + 1)/(5*n - 2), n, inf)")
-```
-
 </details>
 
 ## More practice
 
 CLP-2's exercises at the end of
-[section 3.3](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-5.html) (3.3.11:
-Stage 1, exercises 1 to 15, and Stage 2, exercises 16 to 44) and of
-[section 3.4](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-6.html) (3.4.3:
-exercises 3 to 12).
+[section 3.3](https://personal.math.ubc.ca/~CLP/CLP2/clp_2_ic/chap_seq_ser-5.html) (3.3.11):
+Stage 1, exercises 1 to 15, and those of Stage 2, exercises 16 to 44, that call for the
+divergence, integral or comparison tests.
 
 ## Next
 
-[CA 08A](../08a/) applies the ratio test to series whose terms carry a power `xⁿ`: the test then
-says for which `x` the series converges, and gives the radius of convergence.
+[CA 07C](../07c/) turns to series whose terms change sign. Cancellation can make such a series
+converge although the sizes of its terms do not, and the alternating series test bounds its
+error as the integral test does here. The ratio test then compares a series with a geometric one.
 
 ## Sources and licence
 
 This lesson adapts Joel Feldman, Andrew Rechnitzer and Elyse Yeager, *CLP-2 Integral Calculus*
 (University of British Columbia, CC BY-NC-SA 4.0,
-[personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), sections 3.3 and 3.4, and is
-shared under the same licence, CC BY-NC-SA 4.0. The worked examples and some exercises take
-their numbers from CLP-2: Examples 3.3.2, 3.3.6, 3.3.7, 3.3.9, 3.3.12, 3.3.15, 3.3.16, 3.3.17,
-3.3.22, 3.4.3, 3.4.4 and 3.4.6, and exercises 16, 17, 21, 27, 35 and 42 of section 3.3 and 3 of
-section 3.4. Other exercises take theirs from Gregory Hartman et al., *APEX Calculus*
+[personal.math.ubc.ca/~CLP](https://personal.math.ubc.ca/~CLP/)), section 3.3, and is shared
+under the same licence, CC BY-NC-SA 4.0. The worked examples and some exercises take their
+numbers from CLP-2: Examples 3.3.2, 3.3.6, 3.3.7, 3.3.9 and 3.3.12, and exercises 16, 17, 21, 27
+and 35 of section 3.3. Other exercises take theirs from Gregory Hartman et al., *APEX Calculus*
 (CC BY-NC 4.0, [opentext.uleth.ca/apex-calculus](https://opentext.uleth.ca/apex-calculus/)):
-Examples 9.3.7, 9.3.8, 9.3.10, 9.4.2, 9.4.3 and 9.4.5. **Changes:** the computations are done with
-Leonardo; the error bounds of the integral and alternating series tests are checked against
-partial sums; the ratio test of APEX's Example 9.4.3 is carried out as a worked example; and the
-prose is this course's own. No passage of either book is reproduced. The warm-up, the third
-"explain why" exercise of the first cycle and the walk metaphor are the course's own. The
-picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
+Examples 9.3.7, 9.3.8 and 9.3.10. **Changes:** the computations are done with Leonardo; the
+error bound of the integral test is checked against partial sums; and the prose is this
+course's own. No passage of either book is reproduced. The warm-up, the third "explain why"
+exercise of the first cycle, the second mixed exercise and the walk metaphor are the course's
+own. The picture is the course's own, set in Comic Neue (SIL Open Font License 1.1).
 
 *Checked against Leonardo 3.9.0.*

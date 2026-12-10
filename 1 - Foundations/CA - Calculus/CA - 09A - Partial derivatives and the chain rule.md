@@ -1,7 +1,7 @@
 ---
 title: "CA 09A - Partial derivatives and the chain rule"
 permalink: /ca/09a/
-nav_order: 20
+nav_order: 27
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -15,8 +15,9 @@ substitution.
 
 **Before you start**
 
-- **Prerequisites:** [CA 02B](../02b/) (the rules of differentiation, the one-variable chain
-  rule) and [CA 02C](../02c/) (implicit derivatives, higher derivatives).
+- **Prerequisites:** [CA 02B](../02b/) and [CA 02C](../02c/) (the rules of differentiation, the
+  one-variable chain rule), [CA 02D](../02d/) (implicit derivatives) and [CA 02E](../02e/) (higher
+  derivatives).
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-3 Multivariable Calculus*,
   [section 2.1, Limits](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_limits.html),
   [section 2.2, Partial Derivatives](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_partials.html),
@@ -62,7 +63,7 @@ Answer on paper before opening the answers.
    is `1` at `0` (CA 08B).
 2. `2x·cos(x²)`, by the chain rule: the outer derivative `cos` at `x²`, times the inner
    derivative `2x` (CA 02B).
-3. `-3/4`. Differentiating implicitly, `2x + 2y·y' = 0`, so `y' = -x/y` (CA 02C).
+3. `-3/4`. Differentiating implicitly, `2x + 2y·y' = 0`, so `y' = -x/y` (CA 02D).
 
 </details>
 
@@ -364,7 +365,7 @@ Close this page and write down, without looking:
 2. For `f = x²y³`, find `f_xx`, `f_xyy` and `f_yxy`. Why are the last two equal? (CLP-3,
    exercise 2.3.3.3(a).)
 3. Find the slope of the curve `x² + xy + y³ = 3` at `(1, 1)` as `-F_x/F_y`, as in
-   [CA 02C](../02c/).
+   [CA 02D](../02d/).
 4. Does `xy/(x² + y²)` have a limit at the origin? Follow the lines `y = x` and `y = -x`.
 5. Find `f_xxy` for `f = e^(2x + 3y)` without differentiating three times.
 

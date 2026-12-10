@@ -1,7 +1,7 @@
 ---
 title: "CA 11B - Vector fields and line integrals"
 permalink: /ca/11b/
-nav_order: 26
+nav_order: 35
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -97,7 +97,7 @@ Study them before going on.
 - **Screening test** (Theorem 2.3.9): if `F = (F₁, F₂)` is conservative, then
   `∂F₁/∂y = ∂F₂/∂x`; if `F = (F₁, F₂, F₃)` is conservative, then its **curl** `∇ × F` is zero
   (Definition 2.3.8). A plane field is tested as `(F₁, F₂, 0)`: the third entry of the curl is
-  `∂F₂/∂x - ∂F₁/∂y`. What the curl measures is [CA 11D](../11d/)'s subject; here it is a test.
+  `∂F₂/∂x - ∂F₁/∂y`. What the curl measures is [CA 11E](../11e/)'s subject; here it is a test.
 - The usual trap: the test only goes one way (Warning 2.3.10). A curl that is not zero proves
   that `F` is not conservative; a zero curl alone does not prove that it is.
 - **Finding a potential:** integrate `F₁` in `x`, with a "constant" that may depend on `y` and
@@ -409,9 +409,9 @@ exercises 2 and 5 to 11, and at the end of
 
 ## Next
 
-[CA 11C](../11c/) moves from curves to surfaces: parametrised surfaces, their normals, and the
-flux of a field through them. [CA 11D](../11d/) then gives the curl its meaning, and turns the
-whirlpool's `2π` into a theorem.
+[CA 11C](../11c/) moves from curves to surfaces: parametrised surfaces, their normals and their
+area; [CA 11D](../11d/) lets a field flow through them. [CA 11E](../11e/) then gives the curl its
+meaning, and [CA 11F](../11f/) turns the whirlpool's `2π` into a theorem.
 
 ## Sources and licence
 

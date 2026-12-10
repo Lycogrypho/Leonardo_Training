@@ -1,12 +1,13 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>A hiker in the fog on a fenced plot</title>
-  <desc id='desc'>Two panels. Left: in thick fog, a hiker stands on the flat top of a hilly path
-  inside a fenced plot, and says that flat ground can be a top, a hollow, or just a ledge. Right:
-  the path keeps climbing up to the fence at the edge of the plot; the hiker stands there, where
-  the ground is still sloping, and says that the highest point of the plot is at the
-  fence.</desc>
+  <title id='title'>A Taylor polynomial is a suit made to measure</title>
+  <desc id='desc'>Two panels. Left: a solid arch-shaped curve labelled f, with a dashed parabola
+  labelled T2 hugging it at its top, where a dot marks the point a; a tailor stands under the arch
+  holding a tape measure up to the point a, and says that value, slope and curve all match at a,
+  a perfect fit. Right: the same curve and parabola; far from a, at both ends, the dashed
+  parabola has pulled away from the curve, the gaps are marked loose, and the tailor says that
+  far from a it is loose, and asks for more measurements.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -16,52 +17,51 @@
   </style>
   <!-- font:end -->
   <rect width='640' height='336' fill='white'/>
-  <g fill='none' stroke='#bbb' stroke-width='2' stroke-linecap='round'>
-    <!-- fog -->
-    <path d='M44,100 Q60,92 76,100 T108,100'/>
-    <path d='M170,96 Q186,88 202,96 T234,96 T266,96'/>
-    <path d='M190,124 Q206,116 222,124 T254,124'/>
-    <path d='M380,96 Q396,88 412,96 T444,96 T476,96'/>
-    <path d='M400,124 Q416,116 432,124 T464,124 T496,124'/>
-  </g>
   <g fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>
     <!-- panel frames, slightly uneven like a hand-drawn border -->
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: flat ground on a hilltop -->
-    <path d='M24,22 Q22,17 28,17 L296,18 Q302,18 302,24 L301,58 Q301,64 295,64 L134,64 L122,76 L120,64 L29,63 Q23,63 23,57 Z'/>
-    <path d='M22,200 C60,200 80,140 120,140 S180,200 220,190 S270,150 306,140'/>
-    <path d='M32,200 L32,168 M28,178 L36,178 M28,190 L36,190'/>
-    <path d='M296,143 L296,111 M292,121 L300,121 M292,133 L300,133'/>
-    <circle cx='120' cy='88' r='10'/>
-    <path d='M120,98 L120,122'/>
-    <path d='M120,122 L112,140 M120,122 L128,140'/>
-    <path d='M120,106 L104,116 M120,106 L136,114'/>
+    <!-- PANEL 1: the fit at the point of measurement -->
+    <path d='M24,22 Q22,17 28,17 L296,18 Q302,18 302,24 L301,58 Q301,64 295,64 L196,64 L186,80 L182,64 L29,63 Q23,63 23,57 Z'/>
+    <path d='M22,214 L306,212'/>
+    <path d='M40,200 C90,60 190,60 280,190'/>
+    <path d='M60,143.6 Q155,32.2 250,169.9' stroke-dasharray='7 6' stroke-width='2'/>
+    <circle cx='150' cy='150' r='11'/>
+    <path d='M150,161 L151,192'/>
+    <path d='M151,192 L140,212 M151,192 L163,211'/>
+    <path d='M151,172 L126,150 M151,172 L176,150'/>
+    <path d='M126,150 L141,100 M176,150 L150,100' stroke='#888' stroke-width='3'/>
 
-    <!-- PANEL 2: the highest point is at the fence -->
-    <path d='M338,22 Q336,17 342,17 L554,18 Q560,18 560,24 L560,36 L576,54 L560,46 L559,58 Q559,64 553,64 L343,63 Q337,63 337,57 Z'/>
-    <path d='M336,200 C376,200 396,160 430,165 S490,195 530,160 S580,120 606,110'/>
-    <path d='M346,200 L346,168 M342,178 L350,178 M342,190 L350,190'/>
-    <path d='M606,110 L606,78 M602,88 L610,88 M602,100 L610,100'/>
-    <circle cx='588' cy='64' r='10'/>
-    <path d='M588,74 L588,96'/>
-    <path d='M588,96 L580,116 M588,96 L596,113'/>
-    <path d='M588,82 L604,90 M588,82 L574,92'/>
+    <!-- PANEL 2: loose far from a -->
+    <path d='M338,22 Q336,17 342,17 L596,18 Q602,18 602,24 L601,58 Q601,64 595,64 L480,64 L468,126 L464,64 L343,63 Q337,63 337,57 Z'/>
+    <path d='M336,214 L618,212'/>
+    <path d='M354,200 C404,60 504,60 594,190'/>
+    <path d='M374,143.6 Q469,32.2 564,169.9' stroke-dasharray='7 6' stroke-width='2'/>
+    <circle cx='464' cy='150' r='11'/>
+    <path d='M464,161 L465,192'/>
+    <path d='M465,192 L454,212 M465,192 L477,211'/>
+    <path d='M464,172 L440,182 M464,172 L532,164'/>
+    <path d='M374,147 L374,156 M370,151 L374,147 L378,151 M370,152 L374,156 L378,152' stroke-width='1.6'/>
+    <path d='M567,158 L567,166 M563,162 L567,158 L571,162 M563,162 L567,166 L571,162' stroke-width='1.6'/>
   </g>
+  <circle cx='145' cy='94' r='4' fill='black'/>
+  <circle cx='459' cy='94' r='4' fill='black'/>
   <g font-size='14' text-anchor='middle'>
-    <text x='162' y='37'>Flat ground: a top, a</text>
-    <text x='162' y='55'>hollow, or just a ledge.</text>
-    <text x='448' y='37'>The highest point of my</text>
-    <text x='448' y='55'>plot is at the fence!</text>
-    <text x='34' y='160' font-size='12'>fence</text>
-    <text x='294' y='104' font-size='12'>fence</text>
-    <text x='348' y='160' font-size='12'>fence</text>
-    <text x='604' y='130' font-size='12'>fence</text>
+    <text x='162' y='37'>Value, slope and curve all</text>
+    <text x='162' y='55'>match at a: a perfect fit!</text>
+    <text x='145' y='84' font-size='13'>a</text>
+    <text x='268' y='164' font-size='13'>f</text>
+    <text x='72' y='120' font-size='13'>T₂</text>
+    <text x='470' y='37'>Far from a it's loose.</text>
+    <text x='470' y='55'>More measurements, please!</text>
+    <text x='459' y='84' font-size='13'>a</text>
+    <text x='352' y='138' font-size='12'>loose</text>
+    <text x='596' y='150' font-size='12'>loose</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>In fog, the hiker feels the slope: flat ground is a top, a hollow or a ledge.</text>
-    <text x='320' y='308'>On a fenced plot the highest point may sit at the fence, where the ground is not flat.</text>
-    <text x='320' y='326'>So list every flat spot, every kink and both fences, and compare their heights.</text>
+    <text x='320' y='290'>A Taylor polynomial is a suit made to measure at one point a.</text>
+    <text x='320' y='308'>Each derivative matched at a is one more measurement: there, the fit is perfect.</text>
+    <text x='320' y='326'>Far from a the suit grows loose, and more measurements push the good fit further.</text>
   </g>
 </svg>

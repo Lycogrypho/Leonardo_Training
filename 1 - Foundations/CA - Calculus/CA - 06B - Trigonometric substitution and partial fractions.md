@@ -1,7 +1,7 @@
 ---
 title: "CA 06B - Trigonometric substitution and partial fractions"
 permalink: /ca/06b/
-nav_order: 14
+nav_order: 20
 parent: "CA - Calculus"
 grand_parent: "Foundations"
 ---
@@ -55,7 +55,7 @@ Answer on paper before opening the answers.
 1. `u/2 + sin(2u)/4 + C`, lowering the power with `cos²u = (1 + cos 2u)/2`
    ([CA 06A](../06a/)).
 2. `x·eˣ - eˣ + C`, by parts with `u = x` ([CA 06A](../06a/)).
-3. `1/√(1 - x²)` ([CA 02C](../02c/)). Read backwards, `arcsin x` is an antiderivative of `1/√(1 - x²)`,
+3. `1/√(1 - x²)` ([CA 02D](../02d/)). Read backwards, `arcsin x` is an antiderivative of `1/√(1 - x²)`,
    and a trigonometric substitution is how that is found.
 
 </details>
