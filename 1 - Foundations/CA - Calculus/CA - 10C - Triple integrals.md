@@ -73,13 +73,13 @@ solid. Boxes and wedges suit Cartesian coordinates, solids with an axis suit cyl
 and balls and cones suit spherical ones. Each new coordinate system brings its own volume
 element, `r` or `ρ² sin φ`, and [CA 10D](../10d/) shows where they all come from.
 
-Think of a change of variables as redrawing a grid on a rubber sheet. Each little tile `du dv`
-of the new coordinates lands in the plane stretched, sheared or flipped, and the factor by which
-its area changes is the absolute value of a determinant, the **Jacobian**, which CA 10D
-computes. The `r` of polar coordinates is that factor; so is the `ρ² sin φ` of this lesson. A tile that lands flipped has a negative
-determinant but not a negative area, which is why the absolute value is there.
+Think of cutting a solid into small pieces to weigh it. A loaf cuts neatly into little boxes,
+`dx dy dz`. A round cake cuts better into rings and wedges, and a piece far from the centre is
+bigger than one near it: its volume is `r dr dθ dz`, and the `r` measures how much bigger. An
+orange cuts into segments and shells, and its pieces have volume `ρ² sin φ dρ dφ dθ`. Choosing the
+coordinates is choosing the cut that fits the solid.
 
-![Two panels. Left: a stick figure points at a small square grid with one shaded tile labelled du dv; an arrow labelled map leads to the same grid drawn slanted and stretched, the shaded tile now a larger parallelogram labelled with the absolute value of det J times du dv. A speech bubble says every little tile is stretched by the same rule, and its area is multiplied by the absolute value of det J. Right: a tile with the letter F is mapped by swapping x and y to a tile with the F mirrored. A child asks whether the flipped tile now has a negative area, and an adult answers that it is flipped, not negative, since area takes the absolute value of det J.](CA%20-%2010C%20-%20Comic.svg)
+![Two panels. Left: a baker with a knife stands by a loaf cut into little boxes, and says: a loaf, cut it into little boxes, dx dy dz. Right: a round cake cut into rings and wedges, with one outer piece and one inner piece shaded, and beside it an orange cut into segments, labelled rho squared sin phi d rho d phi d theta; a second baker points at the cake and says: a round cake, rings and wedges; the outer pieces are bigger, r dr d theta dz.](CA%20-%2010C%20-%20Comic.svg)
 
 The lesson has two cycles: **triple integrals**, and **cylindrical and spherical
 coordinates**.

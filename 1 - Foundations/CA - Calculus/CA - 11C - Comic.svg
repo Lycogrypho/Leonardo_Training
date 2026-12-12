@@ -1,13 +1,13 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='640' height='336' viewBox='0 0 640 336'
      font-family="'Comic Neue', 'Comic Sans MS', cursive"
      role='img' aria-labelledby='title desc'>
-  <title id='title'>Flux is how much of the river goes through the net</title>
-  <desc id='desc'>Two panels. Left: a stick figure on the bank of a river holds a round net on a
-  pole, face-on to the current, with its normal n pointing downstream; the flow arrows pass
-  through the net, and the figure says that face-on the whole stream goes through. Right: the
-  same figure holds the net edge-on, flat in the current, with its normal pointing up; the flow
-  arrows slide past it, and the figure says that edge-on nothing goes through, because only the
-  flow along n counts.</desc>
+  <title id='title'>Bend a net, and each mesh becomes a parallelogram</title>
+  <desc id='desc'>Two panels. Left: a stick figure holds up a flat net whose meshes are equal
+  squares along the directions u and v, one mesh shaded, and says that flat, each mesh is a
+  square du dv. Right: the same net is bent over a round frame; the shaded mesh is now a slanted
+  parallelogram, with the tangent arrows T_u and T_v along its sides and an arrow n standing out
+  of it, and the figure says that bent, each mesh is a parallelogram, with area the length of T_u
+  cross T_v times du dv, and normal along T_u cross T_v.</desc>
   <!-- font:begin. Comic Neue, Copyright 2014 The Comic Neue Project Authors
        (https://github.com/crozynski/comicneue), SIL Open Font License 1.1, embedded by
        .claudetools/embed-font.ps1. -->
@@ -17,66 +17,57 @@
   </style>
   <!-- font:end -->
   <rect width='640' height='336' fill='white'/>
+  <!-- the shaded mesh, flat and bent, under the line work -->
+  <path d='M110,150 L140,150 L140,180 L110,180 Z' fill='#bbbbbb'/>
+  <path d='M470,155 L496.5,153 L504.6,174 L470,176 Z' fill='#bbbbbb'/>
   <g fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'>
     <!-- panel frames, slightly uneven like a hand-drawn border -->
     <path d='M12,11 L314,9 L316,266 L10,268 Z'/>
     <path d='M326,10 L629,12 L627,267 L324,265 Z'/>
 
-    <!-- PANEL 1: face-on -->
-    <!-- banks of the river -->
-    <path d='M18,36 Q60,31 100,36 T180,36 T260,36 T310,35'/>
-    <path d='M18,150 Q60,145 100,150 T180,150 T260,150 T310,149'/>
-    <!-- flow arrows, passing through the net -->
-    <path d='M30,62 L290,62 M290,62 L280,56 M290,62 L280,68' stroke-width='2'/>
-    <path d='M30,93 L290,93 M290,93 L280,87 M290,93 L280,99' stroke-width='2'/>
-    <path d='M30,124 L290,124 M290,124 L280,118 M290,124 L280,130' stroke-width='2'/>
-    <!-- the net, face-on to the current -->
-    <ellipse cx='176' cy='93' rx='13' ry='42'/>
-    <path d='M168,64 L184,72 M166,80 L186,88 M166,96 L186,104 M168,112 L184,120 M170,58 L170,128 M182,58 L182,128' stroke-width='1.2'/>
-    <!-- its normal, downstream -->
-    <path d='M190,78 L242,78 M242,78 L233,72 M242,78 L233,84' stroke-width='3'/>
-    <!-- the pole and the figure on the bank -->
-    <path d='M176,135 L80,204'/>
-    <circle cx='58' cy='180' r='10'/>
-    <path d='M58,190 L59,226'/>
-    <path d='M59,226 L49,256 M59,226 L69,256'/>
-    <path d='M58,200 L80,204 M58,206 L78,212'/>
-    <!-- speech bubble -->
-    <path d='M118,198 Q116,193 122,193 L300,194 Q306,194 306,200 L305,246 Q305,252 299,252 L123,251 Q117,251 117,245 L117,232 L76,182 L117,214 Z'/>
+    <!-- PANEL 1: the flat net -->
+    <path d='M24,22 Q22,17 28,17 L296,18 Q302,18 302,24 L301,58 Q301,64 295,64 L262,64 L252,100 L246,64 L29,63 Q23,63 23,57 Z'/>
+    <path d='M80,120 L200,120 L200,210 L80,210 Z'/>
+    <path d='M110,120 L110,210 M140,120 L140,210 M170,120 L170,210 M80,150 L200,150 M80,180 L200,180' stroke-width='1.5'/>
+    <!-- the parameter directions -->
+    <path d='M80,228 L200,228 M200,228 L192,223 M200,228 L192,233' stroke-width='1.8'/>
+    <path d='M62,210 L62,120 M62,120 L57,128 M62,120 L67,128' stroke-width='1.8'/>
+    <!-- the figure, holding a corner -->
+    <circle cx='252' cy='118' r='11'/>
+    <path d='M252,129 L252,178'/>
+    <path d='M252,178 L241,211 M252,178 L264,210'/>
+    <path d='M252,146 L202,122 M252,146 L270,162'/>
 
-    <!-- PANEL 2: edge-on -->
-    <path d='M330,36 Q372,31 412,36 T492,36 T572,36 T622,35'/>
-    <path d='M330,150 Q372,145 412,150 T492,150 T572,150 T622,149'/>
-    <!-- flow arrows, sliding past the net -->
-    <path d='M342,62 L606,62 M606,62 L596,56 M606,62 L596,68' stroke-width='2'/>
-    <path d='M342,93 L446,93 M530,93 L606,93 M606,93 L596,87 M606,93 L596,99' stroke-width='2'/>
-    <path d='M342,124 L606,124 M606,124 L596,118 M606,124 L596,130' stroke-width='2'/>
-    <!-- the net, flat in the current -->
-    <ellipse cx='488' cy='93' rx='38' ry='7'/>
-    <path d='M462,88 L462,98 M476,86 L476,100 M490,86 L490,100 M504,86 L504,100 M516,88 L516,98' stroke-width='1.2'/>
-    <!-- its normal, straight up -->
-    <path d='M488,86 L488,44 M488,44 L482,53 M488,44 L494,53' stroke-width='3'/>
-    <!-- the pole and the figure on the bank -->
-    <path d='M452,97 L392,204'/>
-    <circle cx='370' cy='180' r='10'/>
-    <path d='M370,190 L371,226'/>
-    <path d='M371,226 L361,256 M371,226 L381,256'/>
-    <path d='M370,200 L392,204 M370,206 L390,212'/>
-    <!-- speech bubble -->
-    <path d='M408,198 Q406,193 412,193 L612,194 Q618,194 618,200 L617,246 Q617,252 611,252 L413,251 Q407,251 407,245 L407,232 L388,182 L407,214 Z'/>
+    <!-- PANEL 2: the net bent over a round frame -->
+    <path d='M338,22 Q336,17 342,17 L612,18 Q618,18 618,24 L617,66 Q617,72 611,72 L590,72 L586,104 L578,72 L343,71 Q337,71 337,65 Z'/>
+    <path d='M380,210 L560,210'/>
+    <path d='M390,210 A80,80 0 0 1 550,210'/>
+    <path d='M430,210 A40,80 0 0 1 510,210 M470,130 L470,210' stroke-width='1.5'/>
+    <path d='M417,150 Q470,160 523,150 M400.7,170 Q470,182 539.3,170 M392.5,190 Q470,202 547.5,190' stroke-width='1.5'/>
+    <!-- the tangent vectors and the normal -->
+    <path d='M470,176 L512,173 M512,173 L504,169 M512,173 L505,178' stroke-width='2.5'/>
+    <path d='M470,176 L470,146 M470,146 L466,154 M470,146 L474,154' stroke-width='2.5'/>
+    <path d='M488,162 L508,112 M508,112 L501,118 M508,112 L510,121' stroke-width='3'/>
+    <!-- the figure, pointing at the mesh -->
+    <circle cx='586' cy='118' r='11'/>
+    <path d='M586,129 L586,178'/>
+    <path d='M586,178 L575,211 M586,178 L598,210'/>
+    <path d='M586,146 L524,162 M586,146 L604,162'/>
   </g>
   <g font-size='14' text-anchor='middle'>
-    <text x='211' y='217'>Face-on, the whole</text>
-    <text x='211' y='237'>stream goes through.</text>
-    <text x='254' y='83' font-size='18'>n</text>
-    <text x='513' y='217' font-size='13'>Edge-on, nothing goes through:</text>
-    <text x='513' y='237' font-size='13'>only the flow along n counts.</text>
-    <text x='502' y='50' font-size='18'>n</text>
-    <text x='598' y='170' font-size='13'>river</text>
+    <text x='162' y='37'>Flat, each mesh is a square:</text>
+    <text x='162' y='55'>du dv.</text>
+    <text x='140' y='248' font-size='13'>u</text>
+    <text x='50' y='170' font-size='13'>v</text>
+    <text x='477' y='42' font-size='13'>Bent, each mesh is a parallelogram:</text>
+    <text x='477' y='62' font-size='13'>area |T<tspan font-size='9' dy='3'>u</tspan><tspan dy='-3'> × T</tspan><tspan font-size='9' dy='3'>v</tspan><tspan dy='-3'>| du dv, normal T</tspan><tspan font-size='9' dy='3'>u</tspan><tspan dy='-3'> × T</tspan><tspan font-size='9' dy='3'>v</tspan><tspan dy='-3'>.</tspan></text>
+    <text x='520' y='190' font-size='12'>T<tspan font-size='9' dy='3'>u</tspan></text>
+    <text x='456' y='150' font-size='12'>T<tspan font-size='9' dy='3'>v</tspan></text>
+    <text x='518' y='112' font-size='16'>n</text>
   </g>
   <g font-size='13' text-anchor='middle'>
-    <text x='320' y='290'>Flux adds up, patch by patch, the flow along the normal times the patch's area.</text>
-    <text x='320' y='308'>Face-on, the whole flow crosses the net; edge-on, none of it does.</text>
-    <text x='320' y='326'>Turn the net around and the same water crosses the other way: the flux changes sign.</text>
+    <text x='320' y='290'>A surface is a flat sheet of parameters (u, v), bent into space.</text>
+    <text x='320' y='308'>Each small square du dv becomes a parallelogram, spanned by the tangent vectors T<tspan font-size='9' dy='3'>u</tspan><tspan dy='-3'> and T</tspan><tspan font-size='9' dy='3'>v</tspan><tspan dy='-3'>.</tspan></text>
+    <text x='320' y='326'>Their cross product gives both: its length is the patch's area, its direction the normal.</text>
   </g>
 </svg>

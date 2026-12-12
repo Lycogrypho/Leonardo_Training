@@ -90,7 +90,7 @@
   </g>
   <g font-size='13' text-anchor='middle'>
     <text x='320' y='290'>The flow out across the boundary equals the sources inside, added up: the divergence theorem.</text>
-    <text x='320' y='308'>Stokes and Green say the same of the spin: the work around an edge is the curl inside it.</text>
+    <text x='320' y='308'>The farmer adds up the divergence inside; the inspector measures the flux across the fence.</text>
     <text x='320' y='326'>The one condition: no hidden point inside where the field breaks, like a spring.</text>
   </g>
 </svg>

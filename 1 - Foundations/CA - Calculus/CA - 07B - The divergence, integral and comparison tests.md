@@ -73,11 +73,11 @@ an infinite series.
 The walk of CA 07A goes on. A convergence test is a way to know that a walker stops somewhere
 without following him to the spot. If every step he takes is shorter than the matching step of a
 walker known to stop at a wall, he cannot get past the wall either: that is the comparison test.
-And a walker who steps forward, then back, then forward, each step shorter than the last, keeps
-overshooting and undershooting one point, ever more closely: that is the alternating series test,
-which [CA 07C](../07c/) takes up.
+Shrinking steps are needed, though not enough: a walker whose steps never shrink to nothing never
+stops (the divergence test), but one whose steps are `1`, `1/2`, `1/3`, ... shrinks them to nothing
+and still walks on for ever.
 
-![Two panels. Left: a man walks towards a wall with a small dog on a leash; the dog says that every step of his is shorter than the man's, and the man says that he stops at the wall, so the dog will too. Right: a walker steps forward and back around a flag, each step shorter than the last, and says that she keeps overshooting, but by less every time. Caption: a test knows that the walk ends without following it to the end.](CA%20-%2007B%20-%20Comic.svg)
+![Two panels. Left: a man walks towards a wall with a small dog on a leash; the dog says that every step of his is shorter than the man's, and the man says that he stops at the wall, so the dog stops too. Right: a walker's steps, marked 1, 1/2, 1/3 and so on, shrink along a path that runs on out of the picture, and she says that her steps shrink to nothing, yet she walks on for ever. Caption: a convergence test knows whether the walk ends without following it to the end.](CA%20-%2007B%20-%20Comic.svg)
 
 The lesson has two cycles: **the divergence and integral tests**, and **comparison and limit
 comparison**.

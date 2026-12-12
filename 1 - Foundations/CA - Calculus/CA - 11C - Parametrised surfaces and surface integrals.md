@@ -81,14 +81,13 @@ inner integral by hand, and Leonardo checks it and does the outer one. This part
 normal and the area; [CA 11D](../11d/) uses them for the flow through a surface, the flux, which
 the integral theorems of [CA 11E](../11e/) are about.
 
-Think of a fishing net held in a river. How much water passes through it depends on how you hold
-it: face-on to the current, the whole stream goes through; turned edge-on, nothing does. Only the
-part of the flow along the net's normal crosses it. A flux integral adds that up over the net,
-patch by patch: the flow along the normal, times the patch's area. Turn the net around and the
-same water crosses it the other way, so the flux changes sign. This part makes the net and
-measures it, its normal and its area; CA 11D lets the river through.
+Think of a fishing net. Laid flat, its meshes are equal little squares, one for each step `du`
+and `dv` of the parameters. Bent over a round frame, each mesh becomes a small slanted
+parallelogram, spanned by the two tangent vectors `T_u` and `T_v`. Their cross product measures
+the mesh at once: its length is the mesh's area, and its direction is the normal, the way the mesh
+faces. This part makes the net and measures it; CA 11D holds it in a flow.
 
-![Two panels. Left: two stick figures stand in a river holding a round net face-on to the current, and one says that face-on the whole stream goes through. Right: they hold the same net edge-on, the current slides past it, and the other says that edge-on nothing goes through, because only the flow along the normal counts.](CA%20-%2011C%20-%20Comic.svg)
+![Two panels. Left: a stick figure holds up a flat net whose meshes are equal squares along the directions u and v, one mesh shaded, and says that flat, each mesh is a square du dv. Right: the same net is bent over a round frame; the shaded mesh is now a slanted parallelogram, with the tangent arrows T_u and T_v along its sides and an arrow n standing out of it, and the figure says that bent, each mesh is a parallelogram, with area the length of T_u cross T_v times du dv, and normal along T_u cross T_v.](CA%20-%2011C%20-%20Comic.svg)
 
 The lesson has two cycles: **parametrised surfaces and their normals**, and **surface
 integrals**.

@@ -66,13 +66,14 @@ of question that every science asks. How fast is a body moving, and is it speedi
 two quantities are tied by an equation, how fast does one change when the other does?
 
 Think of a derivative as a speedometer fitted to a changing quantity: it reads how fast the
-quantity moves at this instant, not how far it has gone. Tie two quantities together, as a
-ladder ties its foot to its top, and their speedometers are tied too: the reading of one fixes
+quantity moves at this instant, not how far it has gone. Follow a braking car's speedometer down
+to zero, and you know where the car stops. Tie two quantities together, as a ladder ties its foot
+to its top, and their speedometers are tied too: the reading of one fixes
 the reading of the other. The next part, [CA 03B](../03b/), makes the speedometer's reading
 depend on the quantity itself, as a glass of iced tea warms faster the colder it is than the
 room, and the equation that results has an exponential for its answer.
 
-![Two panels. Left: a stick figure pulls the foot of a ladder away from a wall, holding a speedometer that reads 1 m/s; a second figure riding the top of the ladder holds a speedometer that reads 3/4 m/s down, and says that their speedometers are tied by the ladder. Right: a glass of iced tea with a speedometer on a stand beside it, next to a thermometer showing the room at 30 degrees; a stick figure says the tea warms fast while it is cold, and slower as it nears the room.](CA%20-%2003A%20-%20Comic.svg)
+![Two panels. Left: a car brakes hard towards a wall 50 m ahead, leaving skid marks, its speedometer reading 80 km/h, and the driver says that at 80 km/h the car stops within 50 m, and any faster it hits the wall. Right: a ladder leans on a wall; a stick figure pulls its foot away with a rope, holding a speedometer that reads 1 m/s, while a second figure sitting at the top of the ladder holds a speedometer that reads 3/4 m/s down, and says that their speedometers are tied together by the ladder.](CA%20-%2003A%20-%20Comic.svg)
 
 The lesson has two cycles: **velocity and acceleration**, then **related rates**.
 
