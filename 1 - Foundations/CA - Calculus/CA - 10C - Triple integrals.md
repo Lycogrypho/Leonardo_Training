@@ -79,7 +79,9 @@ bigger than one near it: its volume is `r dr dθ dz`, and the `r` measures how m
 orange cuts into segments and shells, and its pieces have volume `ρ² sin φ dρ dφ dθ`. Choosing the
 coordinates is choosing the cut that fits the solid.
 
-![Two panels. Left: a baker with a knife stands by a loaf cut into little boxes, and says: a loaf, cut it into little boxes, dx dy dz. Right: a round cake cut into rings and wedges, with one outer piece and one inner piece shaded, and beside it an orange cut into segments, labelled rho squared sin phi d rho d phi d theta; a second baker points at the cake and says: a round cake, rings and wedges; the outer pieces are bigger, r dr d theta dz.](CA%20-%2010C%20-%20Comic.svg)
+![Two smiling bakers at a counter. The first has cut a loaf into equal cubes; the second, mouth open, holds up a wedge from a round layer cake cut into rings and wedges like a dartboard, and beside it an orange lies open in its segments on a plate. The caption reads: Cut each solid by its shape. The pieces at the rim are bigger.](CA%20-%2010C%20-%20Comic.png)
+
+<!-- Alternative picture: CA - 10C - Comic.svg, the stick-figure version of the same metaphor, with the volume elements. -->
 
 The lesson has two cycles: **triple integrals**, and **cylindrical and spherical
 coordinates**.

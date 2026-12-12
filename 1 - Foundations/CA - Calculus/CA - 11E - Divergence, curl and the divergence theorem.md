@@ -80,7 +80,9 @@ get the same number: that is the divergence theorem. The bookkeeping has one con
 inspector measures water leaving a field where no sprinkler is to be seen, there is a source the
 farmer has not counted: a spring at a single point, where the field is not defined.
 
-![Two panels. Left: an inspector with a clipboard stands at the fence of a field with three sprinklers and says she measured everything that leaves across the fence; the farmer, among the sprinklers, answers that he added up his sprinklers and got the same number. Right: the field has no sprinklers, but water still leaves across the fence; the inspector asks where it comes from, and the farmer points at a spring bubbling up at one point in the middle.](CA%20-%2011E%20-%20Comic.svg)
+![A farmer in a straw hat stands in a round fenced meadow among sprinklers tagged 3, 4 and 5, with a fourth jet of water rising in the far corner, and water trickles out under the fence on every side; an inspector in a raincoat studies a clipboard. The caption reads: What leaves across the fence is what the sources inside give. Count the spring too.](CA%20-%2011E%20-%20Comic.png)
+
+<!-- Alternative picture: CA - 11E - Comic.svg, the stick-figure version of the same metaphor, with the spring in a field of its own. -->
 
 The lesson has two cycles: **divergence, curl and the Laplacian**, and **the divergence
 theorem**. A last section shows the spring: a field whose divergence is

@@ -77,7 +77,9 @@ Shrinking steps are needed, though not enough: a walker whose steps never shrink
 stops (the divergence test), but one whose steps are `1`, `1/2`, `1/3`, ... shrinks them to nothing
 and still walks on for ever.
 
-![Two panels. Left: a man walks towards a wall with a small dog on a leash; the dog says that every step of his is shorter than the man's, and the man says that he stops at the wall, so the dog stops too. Right: a walker's steps, marked 1, 1/2, 1/3 and so on, shrink along a path that runs on out of the picture, and she says that her steps shrink to nothing, yet she walks on for ever. Caption: a convergence test knows whether the walk ends without following it to the end.](CA%20-%2007B%20-%20Comic.svg)
+![Seen from behind, a smiling man in a long coat walks a dachshund on a leash along a park path that ends at a brick wall; the dog looks up at him with its mouth open, and their footprints trail behind them. The caption reads: If he stops at the wall, so does the dog.](CA%20-%2007B%20-%20Comic.png)
+
+<!-- Alternative picture: CA - 07B - Comic.svg, the stick-figure version of both pictures' metaphors. -->
 
 The lesson has two cycles: **the divergence and integral tests**, and **comparison and limit
 comparison**.
@@ -100,6 +102,8 @@ subsections 3.3.1 and 3.3.2. Study them before going on.
   unevaluated, take the antiderivative and its `limit` at the infinite end.
 - The usual trap: the integral's value is not the sum of the series; the test only says that
   both are finite.
+
+![A smiling woman in a tracksuit walks along a straight country road that runs to the horizon; chalk marks on the road show her steps, closer and closer together into the distance, and an old man on a bench with a thermos watches her, amused. The caption reads: Her steps shrink to nothing, and she never stops.](CA%20-%2007B_2%20-%20Comic.png)
 
 **Worked example.** First switch on exact arithmetic, so that a fraction you type stays a
 fraction ([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and the

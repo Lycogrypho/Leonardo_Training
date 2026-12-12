@@ -73,7 +73,9 @@ the reading of the other. The next part, [CA 03B](../03b/), makes the speedomete
 depend on the quantity itself, as a glass of iced tea warms faster the colder it is than the
 room, and the equation that results has an exponential for its answer.
 
-![Two panels. Left: a car brakes hard towards a wall 50 m ahead, leaving skid marks, its speedometer reading 80 km/h, and the driver says that at 80 km/h the car stops within 50 m, and any faster it hits the wall. Right: a ladder leans on a wall; a stick figure pulls its foot away with a rope, holding a speedometer that reads 1 m/s, while a second figure sitting at the top of the ladder holds a speedometer that reads 3/4 m/s down, and says that their speedometers are tied together by the ladder.](CA%20-%2003A%20-%20Comic.svg)
+![A small round car has braked hard and stopped just short of a brick wall, two long skid marks behind it and a big speedometer on its roof, its needle swung down. The driver grins at the wheel, and a cat on top of the wall looks down, smiling. The caption reads: Watch the speedometer fall to zero, and you know where you stop.](CA%20-%2003A%20-%20Comic.png)
+
+<!-- Alternative picture: CA - 03A - Comic.svg, the stick-figure version of both cycles' metaphors. -->
 
 The lesson has two cycles: **velocity and acceleration**, then **related rates**.
 
@@ -195,6 +197,10 @@ Study it before going on.
   as a name.
 - The usual trap: putting in the instant's values before differentiating. Those values hold at
   one instant only, and their derivative is zero.
+
+![At night, a man strolls away from a street lamp while the tip of his long shadow races ahead of him, as fast as the little dog running beside it. The caption reads: He strolls. The tip of his shadow runs. The lamp ties their speeds together.](CA%20-%2003A_2%20-%20Comic%20option%20A.png)
+
+<!-- Alternative picture: CA - 03A_2 - Comic option C.png, a balloon blown up with the same breath each time. -->
 
 **Worked example.** CLP-1's Example 3.2.2: a 5 m ladder leans on a wall, and its foot slides
 away at 1 m/s. With the foot at `x` and the top at height `y`, `x² + y² = 25`. *Predict* the

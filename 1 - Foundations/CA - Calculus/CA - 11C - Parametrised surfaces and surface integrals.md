@@ -87,7 +87,9 @@ parallelogram, spanned by the two tangent vectors `T_u` and `T_v`. Their cross p
 the mesh at once: its length is the mesh's area, and its direction is the normal, the way the mesh
 faces. This part makes the net and measures it; CA 11D holds it in a flow.
 
-![Two panels. Left: a stick figure holds up a flat net whose meshes are equal squares along the directions u and v, one mesh shaded, and says that flat, each mesh is a square du dv. Right: the same net is bent over a round frame; the shaded mesh is now a slanted parallelogram, with the tangent arrows T_u and T_v along its sides and an arrow n standing out of it, and the figure says that bent, each mesh is a parallelogram, with area the length of T_u cross T_v times du dv, and normal along T_u cross T_v.](CA%20-%2011C%20-%20Comic.svg)
+![An old net-maker holds up a flat net of square meshes, one patch tied off with a red ribbon; beside him the same net is stretched over a dome-shaped frame, the ribboned patch now a slanted diamond, and a smiling apprentice holding a ruler talks about it. The caption reads: Same net. Flat, every mesh is a square; bent, every mesh is its own parallelogram.](CA%20-%2011C%20-%20Comic.png)
+
+<!-- Alternative picture: CA - 11C - Comic.svg, the stick-figure version of the same metaphor, with the tangent vectors and the normal. -->
 
 The lesson has two cycles: **parametrised surfaces and their normals**, and **surface
 integrals**.
