@@ -324,10 +324,10 @@ the edge: at `10⁸`, `x̄²/σ² ≈ 4 × 10¹⁴`, so about 14.6 of the 16 dig
 survive; at `10⁹` none does. The failure gives no warning on the way: every friendly test passes, and the first
 sign is a wrong answer.
 
-Leonardo's own `variance` takes the two passes on purpose. Its test suite keeps five readings just
-above a billion, `10⁹ + 1` to `10⁹ + 5`, whose variance is `2.5`, and checks both that the
-two-pass formula gets it and that the one-pass formula does not, so that the choice rests on
-evidence rather than on a comment in the code.
+> **From Leonardo's development.** Leonardo's own `variance` takes the two passes on purpose. Its
+> test suite keeps five readings just above a billion, `10⁹ + 1` to `10⁹ + 5`, whose variance is
+> `2.5`, and checks both that the two-pass formula gets it and that the one-pass formula does not,
+> so that the choice rests on evidence rather than on a comment in the code.
 
 ## Recall
 

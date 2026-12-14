@@ -1,12 +1,12 @@
 ---
-title: "NM 06 - Interval arithmetic"
-permalink: /nm/06/
-nav_order: 6
+title: "NM 07 - Interval arithmetic"
+permalink: /nm/07/
+nav_order: 7
 parent: "NM - Numerical Methods"
 grand_parent: "Dynamics"
 ---
 
-# NM 06 - Interval arithmetic
+# NM 07 - Interval arithmetic
 
 **Goal:** compute with intervals in Leonardo, read each answer as a guaranteed enclosure, tell
 when an enclosure is wider than the true range, and narrow it by rewriting the formula or
@@ -78,9 +78,9 @@ reflection in the mirror, and she measures the two of you separately: you are be
 She is still not wrong, since 0 lies in that range, but she has forgotten that the two are the
 same person. Interval arithmetic does the same with every occurrence of a variable.
 
-![A tailor's fitting room. A smiling customer points at a tall mirror, where his smiling reflection looks back; between them a cheerful clerk with a clipboard holds up a ruler beside each of them, mouth open as she gives her verdict. The caption reads: You are between 170 and 180 centimetres tall, and so is your reflection. So you two may differ by up to 10.](NM%20-%2006_2%20-%20Comic.png)
+![A tailor's fitting room. A smiling customer points at a tall mirror, where his smiling reflection looks back; between them a cheerful clerk with a clipboard holds up a ruler beside each of them, mouth open as she gives her verdict. The caption reads: You are between 170 and 180 centimetres tall, and so is your reflection. So you two may differ by up to 10.](NM%20-%2007_2%20-%20Comic.png)
 
-<!-- Alternative pictures: NM - 06_1 - Comic.png (the reflection is not drawn); NM - 06 - Comic.svg, the stick-figure version, with x - x over [1, 2] and (x - 1)² - 1 in its caption. -->
+<!-- Alternative pictures: NM - 07_1 - Comic.png (the reflection is not drawn); NM - 07 - Comic.svg, the stick-figure version, with x - x over [1, 2] and (x - 1)² - 1 in its caption. -->
 
 The lesson has two cycles: **intervals and containment**, the arithmetic and its guarantee, then
 **dependency widening**, why the same quantity written twice widens the answer and how to narrow
@@ -427,10 +427,11 @@ the true range by less than a tenth of its width.
 
 ## Next
 
-NM 07 finds roots by bisection and by Newton's method. Bisection keeps an interval across which
-the function changes sign, which the intermediate value theorem guarantees holds a root. An
-enclosure of the function that excludes `0`, as in the second cycle, is the opposite
-certificate: no root there.
+NM 08 leaves enclosures for estimates: it measures a derivative by the difference quotient as
+the step shrinks, where the truncation error falls and the rounding error grows. Looking back,
+the bisection of NM 06 keeps an interval across which the function changes sign, which the
+intermediate value theorem guarantees holds a root. An enclosure of the function that excludes
+`0`, as in the second cycle, is the opposite certificate: no root there.
 
 ## Sources and licence
 
