@@ -26,6 +26,8 @@ cycles of reading, a worked example and exercises, then recall and mixed practic
 - **LA - Linear Algebra:** 20 lessons, LA 01A to LA 10.
 - **CA - Calculus:** 39 parts, CA 01A to CA 11F, a computational companion to *CLP Calculus*.
 - **BL - Binary Logic:** 8 parts, BL 01 to BL 07B.
-- **Syllabus only so far:** DE, NM, CT, ST, TL, FL, FP, BP, SI and DL.
+- **NM - Numerical Methods:** 3 lessons so far, NM 03 (cancellation in the variance), NM 06
+  (interval arithmetic) and NM 13 (Monte Carlo); the others follow.
+- **Syllabus only so far:** DE, CT, ST, TL, FL, FP, BP, SI and DL.
 
 **Leonardo.** Every lesson is checked against Leonardo 3.9.0.

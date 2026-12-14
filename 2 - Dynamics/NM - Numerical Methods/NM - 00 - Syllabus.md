@@ -3,6 +3,7 @@ title: "NM - Numerical Methods"
 permalink: /nm/
 parent: "Dynamics"
 nav_order: 1
+has_children: true
 ---
 # NM - Numerical Methods: preliminary syllabus
 
