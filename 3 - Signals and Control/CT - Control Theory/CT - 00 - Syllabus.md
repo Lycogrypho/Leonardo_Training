@@ -3,6 +3,7 @@ title: "CT - Control Theory"
 permalink: /ct/
 parent: "Signals and Control"
 nav_order: 2
+has_children: true
 ---
 # CT - Control Theory: preliminary syllabus
 
@@ -31,13 +32,14 @@ every exercise in this course is original.
 | 04 | Time response | Iqbal §2.2, §2.4-2.5, §4.2 | `step(G, s, t)`, `impulse`, overshoot and settling read off the response |
 | 05 | Steady-state error | Iqbal §4.3 (with §5.4, §6.3) | final values by `limit` |
 | 06 | Controller structures: P, PI, PD, PID | Iqbal Ch 3 | the closed loop for each structure, gains swept with `tabulate` |
-| 07 | Root locus | Iqbal Ch 5 | the locus drawn in the browser |
+| 07 | Root locus | Iqbal §5.1-5.2 | `rlocus` drawn in the browser, the closed-loop poles over a gain sweep, breakaway points by `solve`; the compensators of §5.3-5.5 in a later part |
 | 08 | Frequency-response design | Iqbal Ch 6 | `bode`, `nyquist`, gain and phase margins, lead and lag compensators |
-| 09 | Sampled-data control | Iqbal Ch 7 | `c2d` (zoh, tustin), `ztrans`, `isStableDiscrete`, `dlsim` |
+| 09A | Sampled-data control: the zero-order hold | Iqbal §7.2-7.4 | `c2d` (zoh), `dlsim`, `isStableDiscrete`, the critical gain against the sampling period |
+| 09B | Sampled-data control: the z-transform and emulation | Iqbal §7.1, §7.5-7.7 | `ztrans`, `invztrans`, `c2d` (tustin and the other methods) |
 | 10 | State space | Iqbal Ch 8, §1.7 | `stateSpace`, `expm`, `eig`, controllability and observability, `linearize` |
 | 11 | State feedback and pole placement | Iqbal Ch 9-10 | pole placement, tracking, discrete state feedback |
-| 12 | Optimal control and estimation | beyond Iqbal | `dlqr`, `dare`, `kalmanGain`, `kalmanStep` |
-| 13 | Toward model predictive control | beyond Iqbal | `mpcMatrices`, `qp`, `arx` |
+| 12 | Optimal control and estimation | none | `dlqr`, `dare`, `kalmanGain`, `kalmanStep` |
+| 13 | Toward model predictive control | none | `mpcMatrices`, `qp`, `arx` |
 
 ## Outside the course
 
@@ -55,9 +57,9 @@ every exercise in this course is original.
   MIMO and MPC in process control.
 - Dahleh, Dahleh and Verghese, *Dynamic Systems and Control* (MIT, CC BY-NC-SA 4.0), Ch 7-24: the
   graduate sequel (its Ch 25-30 are empty in the LibreTexts edition).
-- Lessons 12 and 13 still need a reading: no open textbook found so far covers LQR or the Kalman
-  filter.
+- Lessons 12 and 13 go beyond Iqbal and have no base text, as NM has none: no open textbook found
+  so far covers LQR or the Kalman filter. Each lesson carries its own explanation.
 
 ## Open questions
 
-- Whether lessons 12 and 13 form a sequel course rather than the end of this one.
+None.

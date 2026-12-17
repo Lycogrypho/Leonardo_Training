@@ -28,6 +28,9 @@ cycles of reading, a worked example and exercises, then recall and mixed practic
 - **BL - Binary Logic:** 8 parts, BL 01 to BL 07B.
 - **NM - Numerical Methods:** 3 lessons so far, NM 03 (cancellation in the variance), NM 07
   (interval arithmetic) and NM 13 (Monte Carlo); the others follow.
-- **Syllabus only so far:** DE, CT, ST, TL, FL, FP, BP, SI and DL.
+- **CT - Control Theory:** 2 lessons so far, CT 07 (root locus) and CT 09A (sampled-data
+  control: the zero-order hold), companions to Iqbal's *Introduction to Control Systems*; the
+  others follow.
+- **Syllabus only so far:** DE, ST, TL, FL, FP, BP, SI and DL.
 
 **Leonardo.** Every lesson is checked against Leonardo 3.9.0.
