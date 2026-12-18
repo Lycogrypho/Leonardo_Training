@@ -38,7 +38,8 @@ every exercise in this course is original.
 | 09B | Sampled-data control: the z-transform and emulation | Iqbal §7.1, §7.5-7.7 | `ztrans`, `invztrans`, `c2d` (tustin and the other methods) |
 | 10 | State space | Iqbal Ch 8, §1.7 | `stateSpace`, `expm`, `eig`, controllability and observability, `linearize` |
 | 11 | State feedback and pole placement | Iqbal Ch 9-10 | pole placement, tracking, discrete state feedback |
-| 12 | Optimal control and estimation | none | `dlqr`, `dare`, `kalmanGain`, `kalmanStep` |
+| 12A | Optimal control and estimation: LQR and the Kalman gain | none | `dlqr`, `dare`, `dlyap`, `kalmanGain`, the closed loop by `dlsim` |
+| 12B | Optimal control and estimation: the Kalman filter at work | none | `kalmanStep`, the filter run on measured data |
 | 13 | Toward model predictive control | none | `mpcMatrices`, `qp`, `arx` |
 
 ## Outside the course
