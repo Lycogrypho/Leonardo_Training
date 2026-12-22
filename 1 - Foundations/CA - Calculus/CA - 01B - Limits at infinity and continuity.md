@@ -8,12 +8,14 @@ grand_parent: "Foundations"
 
 # CA 01B - Limits at infinity and continuity
 
-**Goal:** find the limit of a function as `x` grows without bound, decide where a function is
-continuous, and use the intermediate value theorem to trap a root in a short interval.
+**Goal:** after this lesson you can find the limit of a function as `x` grows without bound,
+decide where a function is continuous, and use the intermediate value theorem to trap a root in a
+short interval.
 
 **Before you start**
 
-- **Prerequisites:** [CA 01A](../01a/) (limits at a point, one-sided limits and the limit laws).
+- **Prerequisites:** [CA 01A](../01a/), for limits at a point, one-sided limits and the limit
+  laws.
 - **Study first:** Feldman, Rechnitzer and Yeager, *CLP-1 Differential Calculus*,
   [section 1.5, Limits at Infinity](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_1_5.html),
   and [section 1.6, Continuity](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_1_6.html).
@@ -21,7 +23,7 @@ continuous, and use the intermediate value theorem to trap a root in a short int
   [1.6, Limits Involving Infinity](https://opentext.uleth.ca/apex-calculus/sec_limits_infty.html),
   subsection 1.6.4, and [1.5, Continuity](https://opentext.uleth.ca/apex-calculus/sec_continuity.html).
 - **Time:** two sessions of about 25 minutes, ten minutes for "Where the habit fails", and
-  fifteen for the warm-up, the recall and the mixed practice.
+  fifteen minutes for the warm-up, the recall and the mixed practice.
 
 **You will use:** [`limit`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#limits) at
 `inf` and `-inf`;
@@ -41,7 +43,7 @@ val lesson = Lesson()
 
 ## Warm-up
 
-Answer on paper before opening the answers.
+Answer on paper before you open the answers.
 
 1. Find `lim_{x→2} (x² - 4)/(x - 2)`.
 2. Find the one-sided limits of `1/(x - 1)` at 1.
@@ -50,36 +52,40 @@ Answer on paper before opening the answers.
 <details markdown="1">
 <summary>Answers</summary>
 
-1. `4`: the quotient is `x + 2` for `x ≠ 2` ([CA 01A](../01a/), the limit laws).
-2. `-∞` from the left and `+∞` from the right: `x - 1` is a small negative number just left
-   of 1, and a small positive one just right of it.
-3. It samples finitely many points, and different points can suggest different limits, as the
-   two tables of `sin(π/x)` near 0 did ([CA 01A](../01a/), "Where the habit fails").
+1. `4`. The quotient is `x + 2` for `x ≠ 2` ([CA 01A](../01a/), the limit laws).
+2. `-∞` from the left and `+∞` from the right. Just left of 1, `x - 1` is a small negative
+   number. Just right of 1, it is a small positive one.
+3. A table samples finitely many points, and different points can suggest different limits. The
+   two tables of `sin(π/x)` near 0 did exactly that ([CA 01A](../01a/), "Where the habit fails").
 
 </details>
 
-To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
+To check your answers in Leonardo, open the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
 
 ## Introduction
 
-CA 01A let `x` approach a point. This lesson first lets it run off to infinity, which describes
-long-run behaviour: the level a concentration settles at, the horizontal asymptote of a graph.
-Then it names the functions whose limit at a point is simply their value there, the
-**continuous** ones. Continuity is what makes substitution legitimate, and it carries a
-guarantee, the intermediate value theorem: a continuous function that is negative at one end of
-an interval and positive at the other has a root in between. That guarantee is the basis of the
-bisection method, and of every claim that "an equation has a solution" which no formula proves.
+CA 01A let `x` approach a point. What happens when `x` runs off to infinity instead? The answer
+describes long-run behaviour: the level a concentration settles at, or the horizontal asymptote
+of a graph. This lesson starts there.
 
-Think of a hiker climbing from a valley at 500 metres to a summit at 1500. Whatever the path,
-she crosses the 1000-metre line somewhere, even if no sign marks the spot: a continuous path
-cannot skip a height. A frog crossing a stream is another matter. It jumps from one bank to the
-other and never touches the water: a jump can skip any value. Continuity is what forbids the
-jump, and the theorem needs it.
+Then it names the functions whose limit at a point is their value there. These are the
+*continuous* functions. Continuity is what makes substitution legitimate. It also carries a
+guarantee, the intermediate value theorem. Suppose a continuous function is negative at one end
+of an interval and positive at the other. Then it has a root in between. This guarantee is the
+basis of the bisection method. It also stands behind every claim that "an equation has a
+solution" when no formula proves it.
+
+Think of a hiker climbing from a valley at 500 metres to a summit at 1500. Whatever the path, she
+crosses the 1000-metre line somewhere, even if no sign marks the spot. A continuous path cannot
+skip a height. A frog crossing a stream is another matter. It jumps from one bank to the other
+and never touches the water, because a jump can skip any value. The hiker's path is a continuous
+function, and the frog's leap is a function with a jump. Continuity is what forbids the jump, and
+the theorem needs it.
 
 ![Two panels. Left: a stick-figure hiker on a winding path from a valley marked 500 m to a summit marked 1500 m; a dashed line marks 1000 m, and the hiker says she never saw the 1000 m sign, but she must have crossed it. Right: a frog in mid-leap over a stream from one bank to the other, saying that it went from one side to the other and never touched the water.](CA%20-%2001B%20-%20Comic.svg)
 
-The lesson has two cycles: **limits at infinity**, then **continuity and the intermediate value
-theorem**. A last section shows a sign change that hides no root.
+The lesson has two cycles. The first covers limits at infinity. The second covers continuity and
+the intermediate value theorem. A last section shows a sign change that hides no root.
 
 ## Limits at infinity
 
@@ -89,18 +95,19 @@ Study it before going on.
 **Key idea.**
 
 - `lim_{x→∞} f(x) = L` means that `f(x)` is as close to `L` as you like for every large enough
-  `x` (CLP-1, Definition 1.5.1); `x → -∞` likewise. `1/x` tends to 0 at both (Theorem 1.5.3),
-  and the limit laws hold as before (Theorem 1.5.4).
-- A rational function: factor the highest power of `x` out of numerator and denominator. Equal
-  degrees give the ratio of the leading coefficients, a lower numerator gives 0, a higher one
-  gives `±∞`.
-- A square root: `√(x²) = |x|`, which is `-x` for negative `x`. Limits at `+∞` and `-∞` can
-  then differ in sign (Examples 1.5.6 and 1.5.7).
-- `∞ - ∞` and `∞/∞` are undetermined (Theorem 1.5.9): the limit may be anything, or not exist.
-- In Leonardo, `limit` answers a rational function or a polynomial directly. A difference of two
-  roots it may leave unevaluated: multiply by the conjugate, as the book does, and it answers.
+  `x` (CLP-1, Definition 1.5.1). The limit as `x → -∞` works the same way. `1/x` tends to 0 at
+  both ends (Theorem 1.5.3), and the limit laws hold as before (Theorem 1.5.4).
+- For a rational function, factor the highest power of `x` out of the numerator and the
+  denominator. Equal degrees give the ratio of the leading coefficients. A numerator of lower
+  degree gives 0, and one of higher degree gives `±∞`.
+- With a square root, remember that `√(x²) = |x|`, which is `-x` for negative `x`. So the limits
+  at `+∞` and `-∞` can differ in sign (Examples 1.5.6 and 1.5.7).
+- `∞ - ∞` and `∞/∞` are undetermined (Theorem 1.5.9). The limit may be anything, or not exist.
+- In Leonardo, `limit` answers a rational function or a polynomial directly. It may leave a
+  difference of two roots unevaluated. Then multiply by the conjugate, as the book does, and it
+  answers.
 
-**Worked example.** First switch on the two settings this course uses throughout: exact
+**Worked example.** First, switch on the two settings that this course uses throughout: exact
 arithmetic ([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)) and the display
 with the fewest brackets ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
 
@@ -108,9 +115,9 @@ with the fewest brackets ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.
 lesson.show("exact on", "pretty on")
 ```
 
-CLP-1 Example 1.5.5, `q(x) = (x² - 3x + 4)/(3x² + 8x + 1)`. As a function, as in CA 01A,
-`q(10^k)` lets `tabulate` read `q` at 10, 100, 1000 and 10000. *Predict* the limit from the
-leading terms before you open the block.
+Where does `q(x) = (x² - 3x + 4)/(3x² + 8x + 1)` settle for large `x`? This is CLP-1
+Example 1.5.5. We define `q` as a function, as in CA 01A. Then `q(10^k)` lets `tabulate` read `q`
+at 10, 100, 1000 and 10000. *Predict* the limit from the leading terms before you open the block.
 
 ```scala mdoc:passthrough
 lesson.show("q(x) := (x^2 - 3*x + 4)/(3*x^2 + 8*x + 1)", "tabulate(q(10^k), k, 1, 4)",
@@ -118,26 +125,27 @@ lesson.show("q(x) := (x^2 - 3*x + 4)/(3*x^2 + 8*x + 1)", "tabulate(q(10^k), k, 1
 ```
 
 The values creep up towards `1/3`, the ratio of the leading coefficients, at both ends. A root
-changes that: CLP-1 Examples 1.5.6 and 1.5.7 take `√(4x² + 1)/(5x - 1)`. *Predict* the sign at
+changes that. CLP-1 Examples 1.5.6 and 1.5.7 take `√(4x² + 1)/(5x - 1)`. *Predict* the sign at
 `-∞`.
 
 ```scala mdoc:passthrough
 lesson.show("limit((4*x^2 + 1)^(1/2)/(5*x - 1), x, inf)", "limit((4*x^2 + 1)^(1/2)/(5*x - 1), x, -inf)")
 ```
 
-The limits are `2/5` and `-2/5`, in decimals with the fractions in the notes. For large `x` the
-numerator is about `2|x|` and the denominator about `5x`: at `-∞` they have opposite signs.
+The limits are `2/5` and `-2/5`. They come in decimals, with the fractions in the notes. Why does
+the sign flip? For large `x` the numerator is about `2|x|`, and the denominator is about `5x`. At
+`-∞` these two have opposite signs.
 
-The numerator of `q` on its own is a polynomial whose terms pull in opposite directions, an
-`∞ - ∞` term by term. Factoring out `x²`, the book's first step for `q`, shows why the highest
-power wins, and `limit` agrees with both forms:
+Now look at the numerator of `q` on its own. It is a polynomial whose terms pull in opposite
+directions, so term by term it is an `∞ - ∞`. The book's first step for `q` is to factor out
+`x²`. That step shows why the highest power wins, and `limit` agrees with both forms:
 
 ```scala mdoc:passthrough
 lesson.show("limit(x^2 - 3*x + 4, x, inf)", "limit(x^2*(1 - 3/x + 4/x^2), x, inf)")
 ```
 
-Finally `∞ - ∞`, from CLP-1 Example 1.5.10. `F = x⁻²`, `G = 2x⁻²` and `H = x⁻² - 1` all tend to
-`+∞` at 0. *Predict* the three differences, then read them at `x = 10^(-k)`:
+Finally, `∞ - ∞` itself, from CLP-1 Example 1.5.10. `F = x⁻²`, `G = 2x⁻²` and `H = x⁻² - 1`
+all tend to `+∞` at 0. *Predict* the three differences, then read them at `x = 10^(-k)`:
 
 ```scala mdoc:passthrough
 lesson.show("F(x) := x^(-2)", "G(x) := 2*x^(-2)", "H(x) := x^(-2) - 1",
@@ -145,9 +153,9 @@ lesson.show("F(x) := x^(-2)", "G(x) := 2*x^(-2)", "H(x) := x^(-2) - 1",
             "tabulate(G(10^(-k)) - H(10^(-k)), k, 1, 4)")
 ```
 
-Three differences of the same kind, `∞ - ∞`, and three answers: `F - G = -x⁻²` tends to `-∞`,
-`F - H = 1` is 1 everywhere, and `G - H = x⁻² + 1` tends to `+∞`. The algebra decides; the
-shape `∞ - ∞` does not.
+The three differences have the same form, `∞ - ∞`, and give three different answers.
+`F - G = -x⁻²` tends to `-∞`. `F - H = 1` is 1 everywhere. `G - H = x⁻² + 1` tends to `+∞`.
+**The algebra decides the limit; the form `∞ - ∞` does not.**
 
 **Your turn.**
 
@@ -159,7 +167,7 @@ shape `∞ - ∞` does not.
    (CLP-1, section 1.5, exercises 18 and 19.)
 
 Exercises 1 and 3 need only the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-Exercise 2 opens with the difference defined as `d`:
+Exercise 2 opens with the difference already defined as `d`:
 
 ```scala mdoc:passthrough
 lesson.prepare("d := (x^2 + x)^(1/2) - x")
@@ -168,24 +176,24 @@ lesson.prepare("d := (x^2 + x)^(1/2) - x")
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** The limit is `5/3`. Numerator and denominator both have degree 2, so the limit is the
-ratio of the leading coefficients:
+**1.** The limit is `5/3`. The numerator and the denominator both have degree 2, so the limit is
+the ratio of the leading coefficients:
 
 ```scala mdoc:passthrough
 lesson.show("limit((5*x^2 - 3*x + 1)/(3*x^2 + x + 7), x, inf)")
 ```
 
-**2.** The limit is `1/2`. As written it is `∞ - ∞`, and Leonardo leaves it unevaluated.
-Multiplying above and below by the conjugate `√(x² + x) + x` turns the difference into
+**2.** The limit is `1/2`. As written, the difference is `∞ - ∞`, and Leonardo leaves it
+unevaluated. Multiply above and below by the conjugate `√(x² + x) + x`. The difference becomes
 `x/(√(x² + x) + x)`, an `∞/∞` with leading terms `x` and `2x`:
 
 ```scala mdoc:passthrough
 lesson.show("limit(d, x, inf)", "limit(x/((x^2 + x)^(1/2) + x), x, inf)")
 ```
 
-**3.** The limit is `-1` at `-∞` and 1 at `+∞`. `√(x²) = |x|`, so the quotient is
-`(x + 1)/|x|`: for large negative `x` that is `-(x + 1)/x`, close to `-1`, and for large positive
-`x` it is close to 1.
+**3.** The limit is `-1` at `-∞` and 1 at `+∞`. Since `√(x²) = |x|`, the quotient is
+`(x + 1)/|x|`. For large negative `x` that is `-(x + 1)/x`, which is close to `-1`. For large
+positive `x` it is close to 1.
 
 ```scala mdoc:passthrough
 lesson.show("limit((x + 1)/(x^2)^(1/2), x, -inf)", "limit((x + 1)/(x^2)^(1/2), x, inf)")
@@ -200,71 +208,72 @@ Study it before going on.
 
 **Key idea.**
 
-- `f` is **continuous at `a`** when `lim_{x→a} f(x) = f(a)` (CLP-1, Definition 1.6.1): `f(a)`
-  exists, the limit exists, and the two agree. One-sided continuity and continuity on `[a, b]`
-  use the one-sided limits (Definitions 1.6.2 and 1.6.3).
-- A discontinuity is **removable** (the limit exists but is not the value), a **jump** (the
-  one-sided limits differ) or **infinite** (Example 1.6.4).
+- `f` is *continuous at `a`* when `lim_{x→a} f(x) = f(a)` (CLP-1, Definition 1.6.1). This needs
+  three things: `f(a)` exists, the limit exists, and the two agree. One-sided continuity and
+  continuity on `[a, b]` use the one-sided limits (Definitions 1.6.2 and 1.6.3).
+- A discontinuity comes in three kinds (Example 1.6.4). It is *removable* when the limit exists
+  but is not the value. It is a *jump* when the one-sided limits differ. It is *infinite* when
+  the function is unbounded.
 - Sums, products, quotients with a nonzero denominator, and compositions of continuous functions
-  are continuous (Theorems 1.6.5 and 1.6.10), and so are the usual functions on their domains
-  (Theorem 1.6.8). A formula is continuous wherever it is defined, so finding where it is
-  continuous means solving for where a denominator vanishes or a square root meets a negative
+  are continuous (Theorems 1.6.5 and 1.6.10). So are the usual functions on their domains
+  (Theorem 1.6.8). A formula is continuous wherever it is defined. So to find where it is
+  continuous, you solve for where a denominator vanishes or a square root meets a negative
   number.
-- **The intermediate value theorem** (Theorem 1.6.12): if `f` is continuous on `[a, b]` and `Y`
-  lies between `f(a)` and `f(b)`, then `f(c) = Y` for some `c` in `[a, b]`. Halving the interval
-  and keeping the half where the sign changes is **bisection** (Example 1.6.15).
-- The usual trap: the theorem says that `c` exists, not where, and only for a function
-  continuous on the whole closed interval.
+- *The intermediate value theorem* (Theorem 1.6.12): if `f` is continuous on `[a, b]` and `Y`
+  lies between `f(a)` and `f(b)`, then `f(c) = Y` for some `c` in `[a, b]`. *Bisection* halves
+  the interval and keeps the half where the sign changes (Example 1.6.15).
+- **The usual trap: the theorem says that `c` exists, not where. And it holds only for a
+  function continuous on the whole closed interval.**
 
-**Worked example.** The three discontinuities of CLP-1 Example 1.6.4. The jump, `x` left of 1
-and `x + 2` from 1 on, is `x + 2·step(x - 1)`, as in CA 01A. *Predict* its one-sided limits and
-its value at 1.
+**Worked example.** How does a function break? CLP-1 Example 1.6.4 shows the three ways. The
+jump is `x` left of 1 and `x + 2` from 1 on. As in CA 01A, we write it as `x + 2·step(x - 1)`.
+*Predict* its one-sided limits and its value at 1.
 
 ```scala mdoc:passthrough
 lesson.show("f(x) := x + 2*step(x - 1)", "limit(f(x), x, 1, -)", "limit(f(x), x, 1, +)", "f(1)")
 ```
 
-The value at 1 is 3, the right-hand limit, so `f` is continuous from the right at 1 and not
-from the left: a jump. The other two, the removable `(x³ - x²)/(x - 1)` of CA 01A and the
-infinite `1/x²`:
+The value at 1 is 3, the right-hand limit. So `f` is continuous from the right at 1, and not from
+the left: this is a jump. The other two kinds are the removable `(x³ - x²)/(x - 1)` of CA 01A,
+and the infinite `1/x²`:
 
 ```scala mdoc:passthrough
 lesson.show("h := (x^3 - x^2)/(x - 1)", "limit(h, x, 1)", "limit(1/x^2, x, 0)")
 ```
 
-`h` has a limit at 1 and no value there; giving it the value 1 removes the break. `1/x²` has
-neither a finite limit nor a value at 0, and no choice of value can help.
+`h` has a limit at 1 and no value there. If you give it the value 1, the break goes away. `1/x²`
+has neither a finite limit nor a value at 0, and no choice of value can help.
 
-Where is `sin(x)/(x² - 5x + 6)` continuous? (CLP-1 Example 1.6.9.) Everywhere its denominator is
-not 0. `solve` finds those points and binds them as `x_1` and `x_2`
-([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)), and `unset` frees the names:
+Where is `sin(x)/(x² - 5x + 6)` continuous? (CLP-1 Example 1.6.9.) It is continuous wherever its
+denominator is not 0. `solve` finds the points where it is 0, and binds them as `x_1` and `x_2`
+([R5](https://lycogrypho.github.io/Leonardo/lessons/r5.html)). `unset` frees the names again:
 
 ```scala mdoc:passthrough
 lesson.show("solve(x^2 - 5*x + 6 = 0, x)", "unset x_1", "unset x_2",
             "limit(sin(x)/(x^2 - 5*x + 6), x, 2, -)", "limit(sin(x)/(x^2 - 5*x + 6), x, 2, +)")
 ```
 
-The function is continuous except at 2 and 3, where it has infinite discontinuities: `sin` is
-not 0 there. At a point of continuity the limit is the value, which `==` can check. CLP-1
-Example 1.6.11's `sin(x² + cos x)`, at 1:
+The function is continuous except at 2 and 3. There it has infinite discontinuities, because
+`sin` is not 0 at those points. At a point of continuity the limit is the value, and `==` can
+check that. Here is CLP-1 Example 1.6.11's `sin(x² + cos x)`, at 1:
 
 ```scala mdoc:passthrough
 lesson.show("limit(sin(x^2 + cos(x)), x, 1) == sin(1 + cos(1))")
 ```
 
-Now the intermediate value theorem, on CLP-1 Examples 1.6.14 and 1.6.15:
-`v(x) = x - 1 + sin(πx/2)` on `[0, 1]`. *Predict* the sign at each midpoint before you open the
-block.
+Now let's use the intermediate value theorem, on CLP-1 Examples 1.6.14 and 1.6.15. The function
+is `v(x) = x - 1 + sin(πx/2)` on `[0, 1]`. *Predict* the sign at each midpoint before you open
+the block.
 
 ```scala mdoc:passthrough
 lesson.show("v(x) := x - 1 + sin(pi*x/2)", "v(0)", "v(1)", "v(1/2)", "v(1/4)", "v(3/8)", "v(7/16)")
 ```
 
-The function is continuous, `-1` at 0 and 1 at 1, so it has a root in `[0, 1]`. At `1/2` the
-value is exact, `√2/2 - 1/2`, positive since `√2/2 ≈ 0.707`. The midpoints keep the half where
-the sign changes: `[0, 1/2]`, `[1/4, 1/2]`, `[3/8, 1/2]`, `[3/8, 7/16]`. After
-four steps the root is trapped in an interval of length `1/16`. `solve` finishes the job
-numerically when it finds no formula, and binds `x`:
+The function is continuous. It is `-1` at 0 and 1 at 1, so it has a root in `[0, 1]`. At `1/2`
+the value is exact, `√2/2 - 1/2`. It is positive, since `√2/2 ≈ 0.707`. At each midpoint we keep
+the half where the sign changes: `[0, 1/2]`, `[1/4, 1/2]`, `[3/8, 1/2]`, `[3/8, 7/16]`. After
+four steps the root is trapped in an interval of length `1/16`. When `solve` finds no formula, it
+finishes the job numerically, and it binds `x`:
 
 ```scala mdoc:passthrough
 lesson.show("solve(x - 1 + sin(pi*x/2) = 0, x)", "unset x")
@@ -282,7 +291,7 @@ The root, `0.40539`, lies in `[3/8, 7/16] = [0.375, 0.4375]`.
    section 1.6, exercise 14.)
 
 Exercises 1 and 3 need only the [browser REPL](https://lycogrypho.github.io/Leonardo/app/).
-Exercise 2 opens with `P` defined:
+Exercise 2 opens with `P` already defined:
 
 ```scala mdoc:passthrough
 lesson.prepare("P(x) := x^7 - 15*x^6 + 9*x^2 - 18*x + 15")
@@ -292,15 +301,15 @@ lesson.prepare("P(x) := x^7 - 15*x^6 + 9*x^2 - 18*x + 15")
 <summary>Solutions</summary>
 
 **1.** `c = -1` or `c = 4`. Each piece is continuous, so only the joint at `c` matters. There the
-left-hand limit is `c² - 4` and the value, which is also the right-hand limit, is `3c`; they
-must agree, `c² - 4 = 3c`, and `c² - 3c - 4 = (c + 1)(c - 4)`:
+left-hand limit is `c² - 4`. The value, which is also the right-hand limit, is `3c`. The two must
+agree, so `c² - 4 = 3c`, and `c² - 3c - 4 = (c + 1)(c - 4)`:
 
 ```scala mdoc:passthrough
 lesson.show("solve(c^2 - 4 = 3*c, c)", "unset c_1", "unset c_2")
 ```
 
-**2.** `[0, 1]`, and also `[14, 15]`. A table of `P` at the whole numbers shows its sign: `P(0)`
-is 15, `P(1)` is `-8`, and `P` stays negative up to `P(14)`, then `P(15)` is positive. A
+**2.** `[0, 1]`, and also `[14, 15]`. A table of `P` at the whole numbers shows its sign. `P(0)`
+is 15 and `P(1)` is `-8`. `P` stays negative up to `P(14)`, and then `P(15)` is positive. A
 polynomial is continuous, so the theorem puts a root in each interval where the sign changes:
 
 ```scala mdoc:passthrough
@@ -308,7 +317,7 @@ lesson.show("tabulate(P(k), k, 0, 15)")
 ```
 
 **3.** It is continuous where `x < -1` or `x > 1`, and nowhere else. The formula is defined only
-where `x² - 1 > 0`: at `±1` the denominator is 0, and between them the square root meets a
+where `x² - 1 > 0`. At `±1` the denominator is 0, and between them the square root meets a
 negative number. A function cannot be continuous where it is not defined:
 
 ```scala mdoc:passthrough
@@ -319,21 +328,22 @@ lesson.show("solve(x^2 - 1 > 0, x)")
 
 ## Where the habit fails
 
-The habit: a function that changes sign on an interval has a root there, so bisect. Try it on
-`tan x` over `[1, 2]`. *Predict* what the values at the midpoints do as the interval shrinks.
+Here is the habit: a function that changes sign on an interval has a root there, so you bisect.
+Let's try it on `tan x` over `[1, 2]`. *Predict* what the values at the midpoints do as the
+interval shrinks.
 
 ```scala mdoc:passthrough
 lesson.show("tan(1)", "tan(2)", "tan(3/2)", "tan(7/4)", "tan(13/8)", "tan(25/16)", "tan(51/32)",
             "25/16 < pi/2 and pi/2 < 51/32")
 ```
 
-`tan 1 > 0` and `tan 2 < 0`, and bisection obediently keeps the half where the sign changes:
+`tan 1 > 0` and `tan 2 < 0`. Bisection obediently keeps the half where the sign changes:
 `[3/2, 2]`, `[3/2, 7/4]`, `[3/2, 13/8]`, `[25/16, 13/8]`, `[25/16, 51/32]`. But the values at the
-midpoints stay large instead of shrinking, and the interval closes in on `π/2 ≈ 1.5708`, which the
-last line places inside it: there `tan` has no value and a vertical asymptote. `tan` is not continuous on `[1, 2]`, so the theorem
-promises nothing, and there is no root: `tan` jumps from `+∞` to `-∞` across `π/2`, the frog's
-leap. Near a true root the values shrink towards 0; near a pole they blow up. Check continuity
-before you trust a sign change.
+midpoints stay large instead of shrinking. The interval closes in on `π/2 ≈ 1.5708`, and the last
+line places that point inside it. At `π/2`, `tan` has no value and a vertical asymptote. So `tan`
+is not continuous on `[1, 2]`, and the theorem promises nothing. There is no root: `tan` jumps
+from `+∞` to `-∞` across `π/2`, like the frog's leap. Near a true root the values shrink
+towards 0. Near a pole they blow up. **Check continuity before you trust a sign change.**
 
 ## Recall
 
@@ -347,14 +357,16 @@ Close this page and write down, without looking:
 <details markdown="1">
 <summary>Compare with</summary>
 
-1. Factor the highest power out of numerator and denominator. Equal degrees: the ratio of the
-   leading coefficients; a lower numerator: 0; a higher one: `±∞`.
-2. `√(x²) = |x|`, which is `-x` for negative `x`, so a sign changes between the two ends.
-3. `f(a)` exists, `lim_{x→a} f(x)` exists, and they are equal. Removable (the limit exists but
-   is not the value), jump (the one-sided limits differ), infinite (the function is unbounded).
+1. Factor the highest power out of the numerator and the denominator. Equal degrees give the
+   ratio of the leading coefficients. A numerator of lower degree gives 0, and one of higher
+   degree gives `±∞`.
+2. `√(x²) = |x|`, which is `-x` for negative `x`. So a sign changes between the two ends.
+3. `f(a)` exists, `lim_{x→a} f(x)` exists, and they are equal. A discontinuity is removable when
+   the limit exists but is not the value. It is a jump when the one-sided limits differ. It is
+   infinite when the function is unbounded.
 4. If `f` is continuous on `[a, b]` and `Y` lies between `f(a)` and `f(b)`, then `f(c) = Y` for
-   some `c` in `[a, b]`. It needs continuity on the whole closed interval, and it does not say
-   where `c` is.
+   some `c` in `[a, b]`. The theorem needs continuity on the whole closed interval. It does not
+   say where `c` is.
 
 </details>
 
@@ -366,44 +378,45 @@ Close this page and write down, without looking:
 4. Use the intermediate value theorem to find `∛7` to two decimal places, with tables of `x³ - 7`.
 5. Is `(x² - 4)/(x - 2)` continuous at 2? Can a value at 2 make it continuous?
 
-Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
-numbers are small.
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/). Where the numbers are
+small, work them on paper first.
 
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** The limit is 0: the numerator has the lower degree. (CLP-1, section 1.5, exercise 17.)
+**1.** The limit is 0, because the numerator has the lower degree. (CLP-1, section 1.5,
+exercise 17.)
 
 ```scala mdoc:passthrough
 lesson.show("limit((5*x^2 + 10)/(3*x^3 + 2*x^2 + x), x, inf)")
 ```
 
-**2.** The limit is 0 at `-∞` and 4 at `+∞`. At `-∞`, `e⁻ˣ` grows without bound and the quotient
-shrinks to 0; at `+∞`, `e⁻ˣ` tends to 0 and the quotient to `4/1`. (APEX, section 1.6,
-exercise 11.)
+**2.** The limit is 0 at `-∞` and 4 at `+∞`. At `-∞`, `e⁻ˣ` grows without bound, and the
+quotient shrinks to 0. At `+∞`, `e⁻ˣ` tends to 0, and the quotient tends to `4/1`. (APEX,
+section 1.6, exercise 11.)
 
 ```scala mdoc:passthrough
 lesson.show("limit(4/(exp(-x) + 1), x, -inf)", "limit(4/(exp(-x) + 1), x, inf)")
 ```
 
-**3.** `k = 0`. Continuity at 0 needs `k` to be the limit, and `|x·sin(1/x)| ≤ |x|` squeezes the
-limit to 0, as in [CA 01A](../01a/). (CLP-1, section 1.6, exercise 11.)
+**3.** `k = 0`. Continuity at 0 needs `k` to be the limit. The bound `|x·sin(1/x)| ≤ |x|`
+squeezes the limit to 0, as in [CA 01A](../01a/). (CLP-1, section 1.6, exercise 11.)
 
 ```scala mdoc:passthrough
 lesson.show("limit(x*sin(1/x), x, 0)")
 ```
 
 **4.** `∛7 ≈ 1.91`. `x³ - 7` is continuous, `-6` at 1 and 1 at 2. A table in steps of `1/10`
-finds the sign change between 1.9 and 2, and a table in steps of `1/100` between 1.91 and 1.92.
-`solve` gives more digits and binds `x`. (CLP-1, section 1.6, exercise 27.)
+finds the sign change between 1.9 and 2. A table in steps of `1/100` finds it between 1.91 and
+1.92. `solve` gives more digits, and binds `x`. (CLP-1, section 1.6, exercise 27.)
 
 ```scala mdoc:passthrough
 lesson.show("tabulate((1 + k/10)^3 - 7, k, 8, 10)", "tabulate((19/10 + k/100)^3 - 7, k, 0, 2)",
             "solve(x^3 = 7, x)", "unset x")
 ```
 
-**5.** No, it has no value at 2; giving it the value 4 makes it continuous. The limit at 2 is 4,
-as in the warm-up, so the discontinuity is removable:
+**5.** No, because it has no value at 2. Giving it the value 4 makes it continuous. The limit at
+2 is 4, as in the warm-up, so the discontinuity is removable:
 
 ```scala mdoc:passthrough
 lesson.show("limit((x^2 - 4)/(x - 2), x, 2)")
@@ -422,7 +435,7 @@ and of [section 1.6](https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_1_6.htm
 
 ## Next
 
-[CA 02A](../02a/) takes the limits of CA 01A's tangent slopes and velocities and makes them a
+CA 01A computed tangent slopes and velocities as limits. [CA 02A](../02a/) makes those limits a
 definition: the derivative, the limit of a difference quotient at a point.
 
 ## Sources and licence
