@@ -419,8 +419,8 @@ to 16. The answers are in the book's appendix.
 ## Next
 
 [CA 05B](../05b/) gives these integrals a physical meaning: the work done by a varying force, the
-average of a function, the centre of mass of a region, and separable differential equations. It
-uses the same slicing: cut the quantity into thin pieces and add them with an integral.
+average of a function and the centre of mass of a region. It uses the same slicing: cut the
+quantity into thin pieces and add them with an integral.
 
 ## Sources and licence
 
