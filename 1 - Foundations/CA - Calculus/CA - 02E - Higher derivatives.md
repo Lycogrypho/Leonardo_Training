@@ -8,9 +8,9 @@ grand_parent: "Foundations"
 
 # CA 02E - Higher derivatives
 
-**Goal:** compute derivatives of higher order, read from velocity and acceleration whether a
-moving object speeds up or slows down, and find the second derivative of a curve given by an
-equation.
+**Goal:** after this lesson you can compute derivatives of higher order, read from velocity and
+acceleration whether a moving object speeds up or slows down, and find the second derivative of
+a curve given by an equation.
 
 **Before you start**
 
@@ -48,8 +48,9 @@ Answer on paper before opening the answers.
 <summary>Answers</summary>
 
 1. `-3/2`. With `F = xy - 6`, the slope `-Fₓ/Fᵧ` is `-y/x`, which is `-3/2` at `(2, 3)`.
-2. `c = 1`: the secant slope is `(4 - 0)/2 = 2`, and `2c = 2`.
-3. `-3x²·sin(x³)`, by the chain rule: the outside gives `-sin(x³)`, and the inside adds `3x²`.
+2. `c = 1`. The secant slope is `(4 - 0)/2 = 2`, and `2c = 2`.
+3. `-3x²·sin(x³)`, by the chain rule. The outside gives `-sin(x³)`, and the inside adds the
+   factor `3x²`.
 
 </details>
 
@@ -57,21 +58,24 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 
 ## Introduction
 
+Is a car that is moving forward also speeding up? The velocity alone cannot tell you.
 [CA 02C](../02c/) completed the rules that differentiate a formula, and [CA 02D](../02d/) found the
-slope of a curve given by an equation. A derivative is itself a function, so it has a derivative
-of its own: the second derivative, then the third, and so on. The second matters most. For a
-moving object it is the acceleration, which says whether the object speeds up or slows down; for
-a graph it measures the bending that [CA 03F](../03f/) uses to sketch it.
+slope of a curve given by an equation. Now notice that a derivative is itself a function, so it
+has a derivative of its own. That is the second derivative, then comes the third, and so on. The
+second matters most. For a moving object it is the acceleration, which says whether the object
+speeds up or slows down. For a graph it measures the bending that [CA 03F](../03f/) uses to
+sketch it.
 
-Think of a car's dashboard. The odometer says how far the car has gone: the position `s`. The
-speedometer says how fast the odometer turns: the velocity `s'`. How fast the speedometer's
-needle moves is what presses you into the seat: the acceleration `s''`. Each instrument reads the
-rate of change of the one before, and that is all a higher derivative is.
+Think of a car's dashboard. The odometer says how far the car has gone, which is the position
+`s`. The speedometer says how fast the odometer turns, which is the velocity `s'`. How fast the
+speedometer's needle moves is what presses you into the seat. That is the acceleration `s''`.
+Each instrument reads the rate of change of the one before. A higher derivative is exactly that,
+and nothing more.
 
 ![Two panels. Left: a stick-figure driver points at a dashboard and says: the odometer is where we are, s; how fast it turns is the speedometer, s'. Right: the speedometer's needle swings up, and the driver, pressed back into the seat, says: and how fast the needle moves is what pushes me into the seat, s''. The caption says that each derivative is the rate of change of the one before, position s, velocity s', acceleration s'', and that when velocity and acceleration have the same sign the speed grows, and when they differ it falls.](CA%20-%2002E%20-%20Comic.svg)
 
-The lesson has one cycle, **higher derivatives**. "Where the habit fails" then shows the term that
-the second derivative of a curve given by an equation needs.
+The lesson has one cycle, on higher derivatives. Then "Where the habit fails" shows a term that
+the second derivative of a curve given by an equation needs, and that is easy to forget.
 
 ## Higher derivatives
 
@@ -80,29 +84,29 @@ Study it before going on.
 
 **Key idea.**
 
-- The second derivative is the derivative of the derivative, `f'' = (f')'`, and so on
+- The *second derivative* is the derivative of the derivative, `f'' = (f')'`, and so on
   (Definition 2.14.1). At the prompt, `derive` takes one variable, so `f''` is
   `derive(derive(f, x), x)`.
-- For a position `s(t)`, `s'` is the velocity and `s''` the acceleration. The speed `|s'|`
-  increases when velocity and acceleration have the same sign, and decreases when they differ.
-- For an implicit curve, `y'` is a formula in `x` and `y`. Differentiate it again with `y` still
-  depending on `x`: `y'' = ∂(y')/∂x + ∂(y')/∂y · y'`, which in Leonardo is
+- For a position `s(t)`, `s'` is the velocity and `s''` is the acceleration. **The speed `|s'|`
+  increases when velocity and acceleration have the same sign, and decreases when they differ.**
+- For an implicit curve, `y'` is a formula in `x` and `y`. Differentiate it again, with `y` still
+  depending on `x`. This gives `y'' = ∂(y')/∂x + ∂(y')/∂y · y'`, which in Leonardo is
   `derive(yp, x) + derive(yp, y)*yp`. Then substitute `y'` at the point.
-- The usual trap: differentiating `y'` in `x` alone, as if `y` were a constant ("Where the habit
-  fails").
+- The usual trap is to differentiate `y'` in `x` alone, as if `y` were a constant ("Where the
+  habit fails").
 
-**Worked example.** First switch on the two settings this course uses throughout: exact
-arithmetic, so that a fraction you type stays a fraction
-([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and the display that
-writes answers with the fewest brackets
+**Worked example.** First, switch on the two settings that this course uses throughout. One is
+exact arithmetic, so that a fraction you type stays a fraction
+([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). The other is the display
+that writes answers with the fewest brackets
 ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
 
 ```scala mdoc:passthrough
 lesson.show("exact on", "pretty on")
 ```
 
-CLP-1's Example 2.14.2 differentiates `xⁿ` repeatedly. For `x⁵`, *predict* the second, the fifth
-and the sixth derivatives:
+What happens to a power if you keep differentiating it? CLP-1's Example 2.14.2 differentiates
+`xⁿ` repeatedly. For `x⁵`, *predict* the second, the fifth and the sixth derivatives:
 
 ```scala mdoc:passthrough
 lesson.show("derive(derive(x^5, x), x)",
@@ -110,20 +114,20 @@ lesson.show("derive(derive(x^5, x), x)",
             "derive(derive(derive(derive(derive(derive(x^5, x), x), x), x), x), x)")
 ```
 
-`5·4·x³ = 20x³`, then `5! = 120`, then `0`: each derivative lowers the power by one, until the
-constant `n!` is left and the next derivative removes it.
+The answers are `5·4·x³ = 20x³`, then `5! = 120`, then `0`. Each derivative lowers the power by
+one. After `n` steps only the constant `n!` is left, and the next derivative removes it.
 
-Example 2.14.4 returns to the curve of Example 2.11.1, `y = y³ + xy + x³`, where the book's
-`y' = (y + 3x²)/(1 - x - 3y²)` is the `slope` found in [CA 02D](../02d/), written with the
-opposite sign above and below. *Predict* `y''` at `(1, -1)` from the book, then compare:
+Example 2.14.4 returns to the curve of Example 2.11.1, `y = y³ + xy + x³`. The book's
+`y' = (y + 3x²)/(1 - x - 3y²)` is the `slope` found in [CA 02D](../02d/). It is only written with
+the opposite sign above and below. *Predict* `y''` at `(1, -1)` from the book, and then compare:
 
 ```scala mdoc:passthrough
 lesson.show("yp := (y + 3*x^2)/(1 - x - 3*y^2)", "ypp := derive(yp, x) + derive(yp, y)*yp",
             "x := 1", "y := -1", "yp", "ypp", "unset x", "unset y")
 ```
 
-Both are `-2/3` at `(1, -1)`, as in the book. `ypp` holds `yp` inside it, so the substitution of
-`y'` happens by itself when `x` and `y` are bound.
+Both are `-2/3` at `(1, -1)`, as in the book. Did we have to substitute `y'` into `ypp` by hand?
+No. `ypp` holds `yp` inside it, so the substitution happens by itself when `x` and `y` are bound.
 
 **Your turn.**
 
@@ -143,25 +147,25 @@ lesson.prepare("h := t^3 - t^2 - 5*t + 10")
 <summary>Solutions</summary>
 
 **1.** `f''(x) = 1/x`. The product rule gives `f'(x) = (1/x)·x + (ln x - 1) = ln x`, and then
-`f'' = 1/x`. Leonardo collects the terms, `-1/x²·x + 1/x + 1/x = -1/x + 2/x`, and prints
-`x^(-1)`:
+`f'' = 1/x`. Leonardo collects the terms `-1/x²·x + 1/x + 1/x = -1/x + 2/x`, and it prints the
+result as `x^(-1)`:
 
 ```scala mdoc:passthrough
 lesson.show("derive(derive((ln(x) - 1)*x, x), x)")
 ```
 
-**2.** Slower. At `t = 1` the velocity is `-4` and the acceleration is `4`: the particle moves
-down, and the acceleration acts against the motion, so the speed `|v|` decreases.
+**2.** It is getting slower. At `t = 1` the velocity is `-4` and the acceleration is `4`. So the
+particle moves down, and the acceleration acts against the motion. The speed `|v|` decreases.
 
 ```scala mdoc:passthrough
 lesson.show("v := derive(h, t)", "a := derive(v, t)", "t := 1", "v", "a", "unset t")
 ```
 
 **3.** Yes for `sin x` and `cos x`, no for `tan x`. Each derivative of `sin` or `cos` moves one
-step around `sin → cos → -sin → -cos → sin`, so four steps return to the start; Leonardo writes
-`-(-sin(x))` for `sin x`. For `tan` one point settles it: at `x = π/4`, `tan x = 1`, but the
-fourth derivative is `80`. Its formula is too long to read, and the value at a point is enough;
-it comes as the decimal `80.0`, with the exact `80` in its note.
+step around `sin → cos → -sin → -cos → sin`, so four steps return to the start. Leonardo writes
+`-(-sin(x))` for `sin x`. For `tan`, one point settles it. At `x = π/4`, `tan x = 1`, but the
+fourth derivative is `80`. Its formula is too long to read, and the value at a point is enough.
+The value comes as the decimal `80.0`, with the exact `80` in its note.
 
 ```scala mdoc:passthrough
 lesson.show("derive(derive(derive(derive(sin(x), x), x), x), x)",
@@ -173,17 +177,17 @@ lesson.show("derive(derive(derive(derive(sin(x), x), x), x), x)",
 
 ## Where the habit fails
 
-The habit: `y'` is a formula in `x` and `y`, so differentiate it in `x`. On the curve of Example
-2.14.4 that ignores that `y` moves with `x`:
+Here is the habit: `y'` is a formula in `x` and `y`, so you differentiate it in `x`. What goes
+wrong? On the curve of Example 2.14.4, this habit ignores that `y` moves with `x`:
 
 ```scala mdoc:passthrough
 lesson.show("x := 1", "y := -1", "derive(yp, x)", "ypp", "unset x", "unset y")
 ```
 
-`derive(yp, x)` holds `y` fixed and gives `-16/9`; the true `y''` is `-2/3`. The missing term,
-`∂(y')/∂y · y'`, is the chain rule applied to the `y` inside `y'`: the same chain rule that put
-`y'` into the first derivative puts this term into the second. CLP-1 warns of it in section 2.14:
-`y` is a function of `x`, not a constant.
+`derive(yp, x)` holds `y` fixed and gives `-16/9`, but the true `y''` is `-2/3`. The missing term
+is `∂(y')/∂y · y'`. It is the chain rule applied to the `y` inside `y'`. **The same chain rule that
+put `y'` into the first derivative puts this term into the second.** CLP-1 warns of it in section
+2.14: `y` is a function of `x`, not a constant.
 
 ## Recall
 
@@ -197,10 +201,11 @@ Close this page and write down, without looking:
 <details markdown="1">
 <summary>Compare with</summary>
 
-1. `f'' = (f')'`, the derivative of the derivative: `derive(derive(f, x), x)`.
+1. `f'' = (f')'`, the derivative of the derivative. At the prompt it is
+   `derive(derive(f, x), x)`.
 2. The speed `|s'|` increases when `s'` and `s''` have the same sign, and decreases when they
    differ.
-3. Differentiate `y'` in `x` and in `y`, and add the second times `y'`:
+3. Differentiate `y'` in `x` and in `y`, and add the second times `y'`. In Leonardo this is
    `derive(yp, x) + derive(yp, y)*yp`.
 4. The constant `n!`, then `0`.
 
@@ -215,37 +220,37 @@ Close this page and write down, without looking:
    ([CA 02D](../02d/))
 4. Differentiate `e^(sin x)`. ([CA 02C](../02c/))
 
-Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
-numbers are small.
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), or on paper where
+the numbers are small.
 
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** `y'' = -1/y³`. From `y' = -x/y`, the formula for `y''` gives
-`-1/y - (x/y²)(x/y) = -(x² + y²)/y³ = -1/y³` on the circle. At `(3/5, 4/5)` both sides are
-`-125/64`:
+**1.** `y'' = -1/y³`. We start from `y' = -x/y`. The formula for `y''` gives
+`-1/y - (x/y²)(x/y) = -(x² + y²)/y³`, which is `-1/y³` on the circle. At `(3/5, 4/5)` both sides
+are `-125/64`:
 
 ```scala mdoc:passthrough
 lesson.show("yc := -x/y", "ycc := derive(yc, x) + derive(yc, y)*yc", "x := 3/5", "y := 4/5", "ycc",
             "-1/y^3", "unset x", "unset y")
 ```
 
-**2.** `-2x/(1 + x²)²`, by the chain rule on `(1 + x²)⁻¹`; Leonardo writes the square as a
+**2.** `-2x/(1 + x²)²`, by the chain rule on `(1 + x²)⁻¹`. Leonardo writes the square as a
 product:
 
 ```scala mdoc:passthrough
 lesson.show("derive(derive(atan(x), x), x)")
 ```
 
-**3.** `c = 2`. The secant slope is `(1/4 - 1)/3 = -1/4`, and `-1/c² = -1/4` gives `c = ±2`, of
-which only `2` lies in `(1, 4)`. `solve` binds both roots, and the block unsets them:
+**3.** `c = 2`. The secant slope is `(1/4 - 1)/3 = -1/4`, and `-1/c² = -1/4` gives `c = ±2`.
+Only `2` lies in `(1, 4)`. `solve` binds both roots, and the block unsets them:
 
 ```scala mdoc:passthrough
 lesson.show("solve(derive(1/x, x) = -1/4, x)", "unset x_1", "unset x_2")
 ```
 
-**4.** `cos x·e^(sin x)`, by the chain rule: the outside, `eᵘ`, is its own derivative, and the
-inside adds `cos x`:
+**4.** `cos x·e^(sin x)`, by the chain rule. The outside, `eᵘ`, is its own derivative, and the
+inside adds the factor `cos x`:
 
 ```scala mdoc:passthrough
 lesson.show("derive(exp(sin(x)), x)")
@@ -261,8 +266,9 @@ CLP-1's exercises at the end of
 
 ## Next
 
-[CA 03A](../03a/) puts derivatives to work on quantities that change in time: velocity and
-acceleration, related rates, and exponential growth and decay.
+[CA 03A](../03a/) puts derivatives to work on quantities that change in time. It covers velocity
+and acceleration, related rates, and exponential growth and decay. The velocity and acceleration
+of this lesson are where it starts.
 
 ## Sources and licence
 
