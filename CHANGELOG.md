@@ -21,7 +21,8 @@ guide. Every answer shown in a lesson comes from a real Leonardo session run whe
 built, and each transcript has a link that reopens that session in the browser REPL.
 
 **Lessons.** Each lesson takes about an hour and follows one structure: a warm-up, short
-cycles of reading, a worked example and exercises, then recall and mixed practice.
+cycles of reading, a worked example and exercises, then recall and mixed practice. The prose
+explains the way a teacher would out loud: one idea per sentence, the example before the name.
 
 - **LA - Linear Algebra:** 20 lessons, LA 01A to LA 10.
 - **CA - Calculus:** 39 parts, CA 01A to CA 11F, a computational companion to *CLP Calculus*.
