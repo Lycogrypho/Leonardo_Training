@@ -8,10 +8,10 @@ grand_parent: "Foundations"
 
 # CA 09A - Partial derivatives and the chain rule
 
-**Goal:** compute the partial derivatives of a function of several variables, of any order, at a
-point or as formulas; show that a limit in two variables does not exist by following two paths;
-and differentiate a composition with the multivariable chain rule, checked against direct
-substitution.
+**Goal:** after this lesson you can compute the partial derivatives of a function of several
+variables, of any order, at a point or as formulas. You can show that a limit in two variables
+does not exist by following two paths. And you can differentiate a composition with the
+multivariable chain rule, and check it against direct substitution.
 
 **Before you start**
 
@@ -31,7 +31,7 @@ substitution.
   [13.5](https://opentext.uleth.ca/apex-calculus/sec_multi_chain.html) (the multivariable chain
   rule).
 - **Time:** two sessions of about 25 minutes, ten minutes for "Where the habit fails", and
-  fifteen for the warm-up, the recall and the mixed practice.
+  fifteen minutes for the warm-up, the recall and the mixed practice.
 
 **You will use:**
 [`derive`](https://lycogrypho.github.io/Leonardo/cheatsheet.html#differentiation) in one
@@ -59,9 +59,9 @@ Answer on paper before opening the answers.
 <details markdown="1">
 <summary>Answers</summary>
 
-1. `1 + x + x²/2 + x³/6`: the coefficient of `xⁿ` is `1/n!`, because every derivative of `eˣ`
+1. `1 + x + x²/2 + x³/6`. The coefficient of `xⁿ` is `1/n!`, because every derivative of `eˣ`
    is `1` at `0` (CA 08B).
-2. `2x·cos(x²)`, by the chain rule: the outer derivative `cos` at `x²`, times the inner
+2. `2x·cos(x²)`, by the chain rule. It is the outer derivative `cos` at `x²`, times the inner
    derivative `2x` (CA 02B).
 3. `-3/4`. Differentiating implicitly, `2x + 2y·y' = 0`, so `y' = -x/y` (CA 02D).
 
@@ -71,24 +71,24 @@ To check them in Leonardo, open the [browser REPL](https://lycogrypho.github.io/
 
 ## Introduction
 
-A function of two variables is a landscape: `f(x, y)` is the height above the point `(x, y)`.
-From one point the ground can rise in one direction and fall in another, so there is no single
-"slope". Calculus in several variables starts by taking one direction at a time: freeze every
-variable but one, and differentiate in that one. These **partial derivatives** are the raw
-material of everything that follows in this course: tangent planes, gradients, optimisation and,
-in CLP-4, vector fields.
+What is the slope of a hillside? Think of a function of two variables as a landscape: `f(x, y)`
+is the height above the point `(x, y)`. From one point the ground can rise in one direction and
+fall in another, so there is no single "slope". Calculus in several variables starts by taking
+one direction at a time. You freeze every variable but one, and differentiate in that one. These
+*partial derivatives* are the raw material of everything that follows in this course: tangent
+planes, gradients, optimisation and, in CLP-4, vector fields.
 
 Think of a hiker on a hillside crossed by a grid of streets, some running east and some north.
-Walking due east, she feels one slope, `∂f/∂x`; walking due north, another, `∂f/∂y`. On a
-winding trail she moves east and north at once, and the rate at which she climbs mixes the two:
-the east slope times her eastward speed, plus the north slope times her northward speed. That
-mixture is the chain rule.
+Walking due east, she feels one slope, `∂f/∂x`. Walking due north, she feels another, `∂f/∂y`.
+On a winding trail she moves east and north at once, and the rate at which she climbs mixes the
+two. It is the east slope times her eastward speed, plus the north slope times her northward
+speed. That mixture is the chain rule.
 
 ![Two panels. In the first, a stick-figure hiker stands on a hill at the corner of two streets, signposted east and north; she says that walking east the hill climbs 3 for every 1, and walking north it is flat. In the second, she walks a winding trail across the same hill and says that her climb rate is the east slope times her east speed plus the north slope times her north speed. The caption reads: a partial derivative is the slope along one street, with the other coordinate held fixed; on a winding path the slopes add up, each weighted by how fast you move along its street; that sum is the chain rule.](CA%20-%2009A%20-%20Comic.svg)
 
-The lesson has two cycles: **partial derivatives**, first and higher, with limits as the
-warning that two variables are not one; then **the chain rule**, with implicit differentiation as
-its most common use.
+The lesson has two cycles. The first covers partial derivatives, first and higher, with limits
+as the warning that two variables are not one. The second covers the chain rule, with implicit
+differentiation as its most common use.
 
 ## Partial derivatives
 
@@ -100,39 +100,40 @@ Theorem 2.3.4. Study them before going on.
 
 **Key idea.**
 
-- `∂f/∂x` is the ordinary derivative in `x` with `y` held constant: the slope of the slice of the
-  graph in the plane `y = b` (CLP-3, Definition 2.2.1 and Remark 2.2.3).
-- A limit in two variables must be the same along **every** path to the point. Two paths with
-  different limits prove that it does not exist (Example 2.1.9); equal limits along every line
+- `∂f/∂x` is the ordinary derivative in `x` with `y` held constant. It is the slope of the slice of
+  the graph in the plane `y = b` (CLP-3, Definition 2.2.1 and Remark 2.2.3).
+- **A limit in two variables must be the same along every path to the point.** Two paths with
+  different limits prove that it does not exist (Example 2.1.9). Equal limits along every line
   prove nothing (Example 2.1.10).
 - Higher partials differentiate again: `f_xy` is `(f_x)_y`. When both mixed partials are
-  continuous, the order does not matter, `f_xy = f_yx` (Clairaut, Theorem 2.3.4).
-- The usual trap: "has partial derivatives" is weaker than in one variable. Both partials can
-  exist at a point where `f` is not even continuous (Example 2.2.9, below).
+  continuous, the order does not matter: `f_xy = f_yx` (Clairaut, Theorem 2.3.4).
+- The usual trap is that "has partial derivatives" is weaker than in one variable. Both partials
+  can exist at a point where `f` is not even continuous (Example 2.2.9, below).
 
-**Worked example.** First switch on the two settings this course uses throughout: exact
-arithmetic, so that a fraction you type stays a fraction
-([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)), and the display that
-writes answers with the fewest brackets
+**Worked example.** First, switch on the two settings that this course uses throughout. One is
+exact arithmetic, so that a fraction you type stays a fraction
+([Leonardo R8](https://lycogrypho.github.io/Leonardo/lessons/r8.html)). The other is the display
+that writes answers with the fewest brackets
 ([R6](https://lycogrypho.github.io/Leonardo/lessons/r6.html)).
 
 ```scala mdoc:passthrough
 lesson.show("exact on", "pretty on")
 ```
 
-`derive` differentiates in the one variable it is given and treats every other name as a
-constant, which is exactly a partial derivative. Take CLP's Example 2.2.4,
-`f = x³ + y² + 4xy²`. *Predict* `f_x` and `f_y` before you open the block.
+How do you tell Leonardo to hold `y` constant? You do not need to. `derive` differentiates in the
+one variable it is given, and treats every other name as a constant. That is exactly a partial
+derivative. Let's take CLP's Example 2.2.4, `f = x³ + y² + 4xy²`. *Predict* `f_x` and `f_y`
+before you open the block.
 
 ```scala mdoc:passthrough
 lesson.show("f := x^3 + y^2 + 4*x*y^2", "derive(f, x)", "derive(f, y)", "expand derive(f, y)")
 ```
 
-Leonardo writes a derivative as it computes it, so `f_y` first comes out as `2*y + 4*x*2*y`;
-`expand` collects it into `2y + 8xy`. To evaluate at `(1, 0)`, give the partials names, bind
-`x` and `y`, and read the names: a definition follows the current bindings
-([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)). Unset the variables afterwards,
-so that they are free again.
+Leonardo writes a derivative as it computes it, so `f_y` first comes out as `2*y + 4*x*2*y`.
+`expand` collects it into `2y + 8xy`. To evaluate at `(1, 0)`, give the partials names, bind `x`
+and `y`, and read the names. This works because a definition follows the current bindings
+([R3](https://lycogrypho.github.io/Leonardo/lessons/r3.html)). Unset the variables afterwards, so
+that they are free again.
 
 ```scala mdoc:passthrough
 lesson.show("fx := derive(f, x)", "fy := derive(f, y)", "x := 1", "y := 0", "fx", "fy",
@@ -141,10 +142,11 @@ lesson.show("fx := derive(f, x)", "fy := derive(f, y)", "x := 1", "y := 0", "fx"
 
 `f_x(1, 0) = 3` and `f_y(1, 0) = 0`, as in the book.
 
-A function of several variables is defined as in one variable, with all its parameters in the
-brackets: `F(x, y) := ...`, and `F(1, 0)` is its value at the point `(1, 0)`, the two-variable
-form of `f(a)`. The parameters belong to the definition, so `x` and `y` stay free. Write the body
-out in full; the partial derivatives are still read by binding, as above.
+Is there a shorter way to ask for a value at a point? You can define a function of several
+variables as in one variable, with all its parameters in the brackets: `F(x, y) := ...`. Then
+`F(1, 0)` is its value at the point `(1, 0)`, the two-variable form of `f(a)`. The parameters
+belong to the definition, so `x` and `y` stay free. Write the body out in full. The partial
+derivatives are still read by binding, as above.
 
 ```scala mdoc:passthrough
 lesson.show("F(x, y) := x^3 + y^2 + 4*x*y^2", "F(1, 0)", "F(-1, 2)")
@@ -152,8 +154,8 @@ lesson.show("F(x, y) := x^3 + y^2 + 4*x*y^2", "F(1, 0)", "F(-1, 2)")
 
 `F(1, 0) = 1` and `F(-1, 2) = -1 + 4 - 16 = -13`.
 
-`limit` takes one variable, so a limit in two variables is examined one path at a time.
-CLP's Example 2.1.9 takes `q = (x² - y²)/(x² + y²)` at the origin. Along the line `y = mx`,
+What about limits? `limit` takes one variable, so we examine a limit in two variables one path at
+a time. CLP's Example 2.1.9 takes `q = (x² - y²)/(x² + y²)` at the origin. Along the line `y = mx`,
 binding `y` to `m*x` turns `q` into a function of `x` alone. *Predict* the limit along the
 `x` axis (`m = 0`) and along `y = 2x`.
 
@@ -162,10 +164,10 @@ lesson.show("q := (x^2 - y^2)/(x^2 + y^2)", "y := m*x", "q", "m := 0", "limit(q,
             "m := 2", "limit(q, x, 0)", "unset m", "unset y")
 ```
 
-Along `y = mx`, `q` is the constant `(1 - m²)/(1 + m²)`, so its limit is `1` along the `x` axis
-and `-3/5` along `y = 2x`. Two paths, two values: the limit does not exist.
+Along `y = mx`, `q` is the constant `(1 - m²)/(1 + m²)`. So its limit is `1` along the `x` axis
+and `-3/5` along `y = 2x`. Two paths give two values, so the limit does not exist.
 
-Mixed partials, on CLP's Example 2.3.1, `g = e^(my)·cos(nx)`. *Predict* whether the order of
+Now mixed partials, on CLP's Example 2.3.1, `g = e^(my)·cos(nx)`. *Predict* whether the order of
 differentiation matters.
 
 ```scala mdoc:passthrough
@@ -173,8 +175,8 @@ lesson.show("g := exp(m*y)*cos(n*x)", "derive(derive(g, x), y)", "derive(derive(
             "expand derive(derive(g, x), y) - derive(derive(g, y), x)")
 ```
 
-Both orders give `-mn·e^(my)·sin(nx)`, and the difference expands to `0`. Comparing two
-formulas through `expand` of their difference is the check this lesson uses throughout.
+Both orders give `-mn·e^(my)·sin(nx)`, and the difference expands to `0`. Throughout this
+lesson, we compare two formulas this way: we `expand` their difference.
 
 **Your turn.**
 
@@ -195,9 +197,9 @@ lesson.prepare("p := (x^2 + y^2)^(-1/2)", "r := 1/(u + 2*v + 3*w)")
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** `f_x(-3, 4) = 3/125` and `f_y(-3, 4) = -4/125`. Writing `p = (x² + y²)^(-1/2)`, the
-one-variable chain rule gives `p_x = -x(x² + y²)^(-3/2)` and `p_y = -y(x² + y²)^(-3/2)`, and
-`x² + y² = 25` at the point, so `(x² + y²)^(-3/2) = 1/125`.
+**1.** `f_x(-3, 4) = 3/125` and `f_y(-3, 4) = -4/125`. Write `p = (x² + y²)^(-1/2)`. The
+one-variable chain rule gives `p_x = -x(x² + y²)^(-3/2)` and `p_y = -y(x² + y²)^(-3/2)`. At the
+point `x² + y² = 25`, so `(x² + y²)^(-3/2) = 1/125`.
 
 ```scala mdoc:passthrough
 lesson.show("px := derive(p, x)", "py := derive(p, y)", "x := -3", "y := 4", "px", "py",
@@ -205,8 +207,8 @@ lesson.show("px := derive(p, x)", "py := derive(p, y)", "x := -3", "y := 4", "px
 ```
 
 **2.** Both orders give `-9/2500`. Each derivative brings down one more power and one more
-coefficient: `r_u = -s⁻²` with `s = u + 2v + 3w`, then `r_uv = 4s⁻³`, then
-`r_uvw = -36s⁻⁴`, and `s = 10` at the point. The formula Leonardo builds is long, so the block
+coefficient. With `s = u + 2v + 3w`, we get `r_u = -s⁻²`, then `r_uv = 4s⁻³`, then
+`r_uvw = -36s⁻⁴`. At the point `s = 10`. The formula Leonardo builds is long, so the block
 only evaluates it:
 
 ```scala mdoc:passthrough
@@ -215,8 +217,8 @@ lesson.show("ruvw := derive(derive(derive(r, u), v), w)", "rwvu := derive(derive
 ```
 
 **3.** No. Such an `f` would have continuous mixed partials `f_xy = (eʸ)_y = eʸ` and
-`f_yx = (eˣ)_x = eˣ`, and Clairaut's theorem would make them equal, but `eʸ ≠ eˣ` away from the
-line `y = x`. The two derivatives the argument needs:
+`f_yx = (eˣ)_x = eˣ`. Clairaut's theorem would make them equal. But `eʸ ≠ eˣ` away from the line
+`y = x`. Here are the two derivatives the argument needs:
 
 ```scala mdoc:passthrough
 lesson.show("derive(exp(y), y)", "derive(exp(x), x)")
@@ -234,19 +236,20 @@ lesson.show("derive(exp(y), y)", "derive(exp(x), x)")
 
 - If `x` and `y` depend on `t`, then `F(t) = f(x(t), y(t))` has
   `dF/dt = f_x·dx/dt + f_y·dy/dt`, with the partials evaluated at `(x(t), y(t))`
-  (CLP-3, Theorem 2.4.1 and Equation 2.4.2). One term for each intermediate variable.
+  (CLP-3, Theorem 2.4.1 and Equation 2.4.2). There is one term for each intermediate variable.
 - With two parameters `s` and `t`, the same sum is written once for `∂/∂s` and once for `∂/∂t`.
 - **Implicit differentiation:** if `G(x, y, z) = 0` defines `z(x, y)`, the chain rule applied to
   `G(x, y, z(x, y)) = 0` gives `z_x = -G_x/G_z` (Example 2.2.10).
 - In Leonardo, binding `x := cos(t)` makes every formula in `x` a formula in `t`, so `derive(f, t)`
   differentiates the composition directly. The chain rule is the second route, and the two must
   agree.
-- The usual trap: evaluating the partials at `(s, t)` instead of at `(x(s, t), y(s, t))`.
+- The usual trap is evaluating the partials at `(s, t)` instead of at `(x(s, t), y(s, t))`.
 
-**Worked example.** CLP's Example 2.4.6 takes `f = x² - y²` along `x = cos t`, `y = sin t`.
-*Predict* `dF/dt` from the chain rule before you open the block. The partials stay the partial
-derivatives of `f`, `2x` and `-2y`, after `x` and `y` are bound: Leonardo differentiates in `x`
-before it puts `cos t` in its place.
+**Worked example.** How fast does `f` change as a point moves along a curve? CLP's Example 2.4.6
+takes `f = x² - y²` along `x = cos t`, `y = sin t`. *Predict* `dF/dt` from the chain rule before
+you open the block. After `x` and `y` are bound, the partials are still the partial derivatives of
+`f`, `2x` and `-2y`. That is because Leonardo differentiates in `x` before it puts `cos t` in its
+place.
 
 ```scala mdoc:passthrough
 lesson.show("f := x^2 - y^2", "fx := derive(f, x)", "fy := derive(f, y)",
@@ -254,19 +257,19 @@ lesson.show("f := x^2 - y^2", "fx := derive(f, x)", "fy := derive(f, y)",
             "expand derive(f, t) - (fx*derive(x, t) + fy*derive(y, t))", "unset x", "unset y")
 ```
 
-The direct derivative is `-4 cos t sin t`, as in the book, and the chain-rule sum
-`2x·(-sin t) + (-2y)·cos t`, with `x = cos t` and `y = sin t`, differs from it by `0`.
+The direct derivative is `-4 cos t sin t`, as in the book. The chain-rule sum is
+`2x·(-sin t) + (-2y)·cos t`, with `x = cos t` and `y = sin t`. The two differ by `0`.
 
-Implicit differentiation, on CLP's Example 2.2.10: `z⁵ + y²eᶻ + e²ˣ = 0` defines `z(x, y)` near
-`(0, 0, -1)`. *Predict* `∂z/∂x` there from `-G_x/G_z`.
+Now implicit differentiation, on CLP's Example 2.2.10. The equation `z⁵ + y²eᶻ + e²ˣ = 0`
+defines `z(x, y)` near `(0, 0, -1)`. *Predict* `∂z/∂x` there from `-G_x/G_z`.
 
 ```scala mdoc:passthrough
 lesson.show("G := z^5 + y^2*exp(z) + exp(2*x)", "Gx := derive(G, x)", "Gz := derive(G, z)",
             "x := 0", "y := 0", "z := -1", "G", "-Gx/Gz", "unset x", "unset y", "unset z")
 ```
 
-`G` is `0` at the point, so the point lies on the surface, and `∂z/∂x = -2/5`: `G_x = 2e²ˣ = 2`
-and `G_z = 5z⁴ + y²eᶻ = 5` there.
+`G` is `0` at the point, so the point lies on the surface. There `G_x = 2e²ˣ = 2` and
+`G_z = 5z⁴ + y²eᶻ = 5`, so `∂z/∂x = -2/5`.
 
 **Your turn.**
 
@@ -307,8 +310,8 @@ lesson.show("x := s^2 + 3*t", "y := 2*s - t", "Zs := derive(Z, s)", "Zt := deriv
 ```
 
 **3.** `dw/dt = 1`. The chain rule has three terms, one per argument of `f`:
-`f_x·dx/dt + f_y·dy/dt + f_t = 2·1 + (-3)·2 + 5`. `f_t` is only the last term: the rate of change
-with `x` and `y` held fixed, while `dw/dt` also counts the change that comes from `x` and `y`
+`f_x·dx/dt + f_y·dy/dt + f_t = 2·1 + (-3)·2 + 5`. `f_t` is only the last term. It is the rate of
+change with `x` and `y` held fixed. `dw/dt` also counts the change that comes from `x` and `y`
 moving.
 
 ```scala mdoc:passthrough
@@ -319,21 +322,22 @@ lesson.show("2*1 + (-3)*2 + 5")
 
 ## Where the habit fails
 
-In one variable, a function with a derivative at a point is continuous there. In two variables,
-having both partial derivatives does not even give that. CLP's Example 2.2.9 takes
-`h = x²/(x - y)` off the line `y = x`, and `h = 0` on it. On the `x` axis `h = x`, and on the
-`y` axis `h = 0`, so `h_x(0, 0) = 1` and `h_y(0, 0) = 0` by the definition. Yet along the curve
-`y = x - x³`, which reaches the origin, `h = 1/x`:
+In one variable, a function with a derivative at a point is continuous there. Is the same true in
+two variables? No: having both partial derivatives does not even give that. CLP's Example 2.2.9
+takes `h = x²/(x - y)` off the line `y = x`, and `h = 0` on it. On the `x` axis `h = x`, and on
+the `y` axis `h = 0`. So `h_x(0, 0) = 1` and `h_y(0, 0) = 0` by the definition. Yet along the
+curve `y = x - x³`, which reaches the origin, `h = 1/x`:
 
 ```scala mdoc:passthrough
 lesson.show("h := x^2/(x - y)", "y := x - x^3", "h", "limit(h, x, 0, +)", "limit(h, x, 0, -)",
             "unset y")
 ```
 
-`h` runs off to `+∞` and `-∞` near the origin, where its value is `0`: it is not continuous
-there. The partials only look along the two axes. The chain rule, the tangent plane of
-[CA 09B](../09b/) and the gradient need more: partial derivatives that are continuous near the
-point, which every function built from the usual formulas has away from its singular points.
+Near the origin `h` runs off to `+∞` and `-∞`, yet its value at the origin is `0`. So it is not
+continuous there. **The partials only look along the two axes.** The chain rule, the tangent plane
+of [CA 09B](../09b/) and the gradient need more. They need partial derivatives that are continuous
+near the point. Every function built from the usual formulas has them, away from its singular
+points.
 
 ## Recall
 
@@ -347,13 +351,13 @@ Close this page and write down, without looking:
 <details markdown="1">
 <summary>Compare with</summary>
 
-1. The derivative in `x` with every other variable held constant, the slope along the `x`
-   direction. `derive(f, x)` treats the other names as constants; to evaluate, bind the
+1. It is the derivative in `x` with every other variable held constant: the slope along the `x`
+   direction. `derive(f, x)` treats the other names as constants. To evaluate it, bind the
    variables, read the result, and unset them.
 2. Find two paths to the point along which the limits differ. Agreement along many paths,
    even every line, proves nothing.
 3. When both mixed partials are continuous (Clairaut's theorem).
-4. `dF/dt = f_x·x'(t) + f_y·y'(t)`, the partials taken at `(x(t), y(t))`; and
+4. `dF/dt = f_x·x'(t) + f_y·y'(t)`, with the partials taken at `(x(t), y(t))`. And
    `z_x = -G_x/G_z`.
 
 </details>
@@ -369,14 +373,14 @@ Close this page and write down, without looking:
 4. Does `xy/(x² + y²)` have a limit at the origin? Follow the lines `y = x` and `y = -x`.
 5. Find `f_xxy` for `f = e^(2x + 3y)` without differentiating three times.
 
-Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), on paper where the
-algebra is short.
+Work them in the [browser REPL](https://lycogrypho.github.io/Leonardo/app/), and on paper where
+the algebra is short.
 
 <details markdown="1">
 <summary>Solutions</summary>
 
-**1.** `∂z/∂x = 1/2` and `∂z/∂y = 0`. With `K = zy - y + x - ln(xyz)`, `K = 0` at the point,
-`K_x = 1 - 1/x = 2`, `K_y = z - 1 - 1/y = 0` and `K_z = y - 1/z = -4`; then `z_x = -K_x/K_z` and
+**1.** `∂z/∂x = 1/2` and `∂z/∂y = 0`. Let `K = zy - y + x - ln(xyz)`. At the point `K = 0`,
+`K_x = 1 - 1/x = 2`, `K_y = z - 1 - 1/y = 0` and `K_z = y - 1/z = -4`. Then `z_x = -K_x/K_z` and
 `z_y = -K_y/K_z`.
 
 ```scala mdoc:passthrough
@@ -393,16 +397,16 @@ lesson.show("expand derive(derive(x^2*y^3, x), x)", "expand derive(derive(derive
             "expand derive(derive(derive(x^2*y^3, y), x), y)")
 ```
 
-**3.** The slope is `-3/4`. With `F = x² + xy + y³ - 3`, `F_x = 2x + y = 3` and
-`F_y = x + 3y² = 4` at `(1, 1)`, which lies on the curve because `F = 0` there.
+**3.** The slope is `-3/4`. Let `F = x² + xy + y³ - 3`. At `(1, 1)`, `F_x = 2x + y = 3` and
+`F_y = x + 3y² = 4`. The point lies on the curve, because `F = 0` there.
 
 ```scala mdoc:passthrough
 lesson.show("F := x^2 + x*y + y^3 - 3", "Fx := derive(F, x)", "Fy := derive(F, y)", "x := 1",
             "y := 1", "F", "-Fx/Fy", "unset x", "unset y")
 ```
 
-**4.** No. Along `y = mx` the function is the constant `m/(1 + m²)`: `1/2` along `y = x` and
-`-1/2` along `y = -x`.
+**4.** No. Along `y = mx` the function is the constant `m/(1 + m²)`. It is `1/2` along `y = x`
+and `-1/2` along `y = -x`.
 
 ```scala mdoc:passthrough
 lesson.show("P := x*y/(x^2 + y^2)", "y := m*x", "m := 1", "limit(P, x, 0)", "m := -1",
@@ -420,7 +424,7 @@ lesson.show("expand derive(derive(derive(exp(2*x + 3*y), x), x), y)")
 
 ## More practice
 
-CLP-3's exercises: in
+Try CLP-3's exercises: in
 [section 2.2](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_partials.html), exercises 4(a),
 4(b), 5 and 9; in
 [section 2.3](https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_higher_order.html), exercises
@@ -430,9 +434,9 @@ CLP-3's exercises: in
 
 ## Next
 
-[CA 09B](../09b/) puts the two partial derivatives together: as the tilt of the tangent plane,
-as the best linear approximation of `f`, and as one vector, the gradient, whose dot product with
-a direction gives the slope along it.
+[CA 09B](../09b/) puts the two partial derivatives together. They become the tilt of the tangent
+plane and the best linear approximation of `f`. They also become one vector, the gradient, whose
+dot product with a direction gives the slope along it.
 
 ## Sources and licence
 
