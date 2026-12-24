@@ -58,7 +58,7 @@
     <ellipse cx='560' cy='147' rx='3.5' ry='2.5'/>
     <path d='M560,154 L560,190'/>
     <path d='M560,190 L550,214 M560,190 L570,214'/>
-    <path d='M560,166 L490,178 M560,168 L574,186'/>
+    <path d='M560,166 L530,171M560,168 L574,186'/>
   </g>
   <g font-size='14' text-anchor='middle'>
     <text x='162' y='37'>u turns 2 times per turn of x;</text>

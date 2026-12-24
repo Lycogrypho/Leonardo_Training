@@ -41,10 +41,10 @@
     <path d='M60,190 L80,196 M60,194 L78,204'/>
     <path d='M78,186 L92,190 L88,210 L74,206 Z' stroke-width='2'/>
     <!-- the boatman, in his boat at the edge of the pond -->
-    <circle cx='266' cy='172' r='9'/>
+    <circle cx='266' cy='172' r='9' fill='white'/>
     <path d='M266,181 L267,198'/>
     <path d='M266,188 L254,196 M266,188 L278,194'/>
-    <path d='M262,182 L242,218' stroke-width='2'/>
+    <path d='M257,191 L242,218' stroke-width='2'/>
     <path d='M244,198 L290,198 Q284,210 267,210 Q252,210 244,198 Z'/>
 
     <!-- PANEL 2: the whirlpool -->
@@ -70,10 +70,10 @@
     <path d='M374,190 L394,196 M374,194 L392,204'/>
     <path d='M392,186 L406,190 L402,210 L388,206 Z' stroke-width='2'/>
     <!-- the boatman, pointing at the whirlpool -->
-    <circle cx='580' cy='172' r='9'/>
+    <circle cx='580' cy='172' r='9' fill='white'/>
     <path d='M580,181 L581,198'/>
-    <path d='M580,188 L540,200 M580,188 L592,194'/>
-    <path d='M576,182 L556,218' stroke-width='2'/>
+    <path d='M580,188 L550,197 M580,188 L592,194'/>
+    <path d='M589,189 L607,216' stroke-width='2'/>
     <path d='M558,198 L604,198 Q598,210 581,210 Q566,210 558,198 Z'/>
   </g>
   <circle cx='512' cy='204' r='3' fill='black'/>

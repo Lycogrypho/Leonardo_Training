@@ -45,16 +45,16 @@
     <path d='M405,92 L362,98 L354,236 L398,238 L405,92'/>
     <path d='M475,92 L520,98 L528,236 L482,238 L475,92'/>
     <path d='M405,92 Q440,80 475,92'/>
-    <circle cx='440' cy='112' r='9'/>
-    <path d='M440,121 L440,160 M440,160 L430,184 M440,160 L450,184'/>
-    <circle cx='440' cy='192' r='9'/>
-    <path d='M440,201 L440,222 M440,222 L432,242 M440,222 L448,242'/>
+    <circle cx='440' cy='82' r='9' fill='white'/>
+    <path d='M440,91 L440,150 M440,150 L424,190 M440,150 L456,190'/>
+    <circle cx='440' cy='180' r='9'/>
+    <path d='M440,189 L440,222 M440,222 L432,242 M440,222 L448,242'/>
     <circle cx='588' cy='118' r='12'/>
     <path d='M588,130 L589,190'/>
     <path d='M589,190 L576,242 M589,190 L602,242'/>
-    <path d='M588,146 L556,140 M588,150 L604,172'/>
+    <path d='M588,146 L566,141 M588,150 L604,172'/>
     <circle cx='546' cy='138' r='10' fill='white'/>
-    <path d='M553,145 L558,150' stroke-width='3'/>
+    <path d='M556,139 L566,141' stroke-width='3'/>
   </g>
   <g stroke='black' stroke-width='2' stroke-linejoin='round' fill='white'>
     <path d='M410,130 L470,129 L471,149 L409,150 Z'/>

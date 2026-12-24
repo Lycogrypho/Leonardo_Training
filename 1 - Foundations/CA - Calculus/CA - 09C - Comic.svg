@@ -30,7 +30,7 @@
     <path d='M122,170 Q125,155 133,161 L147,161 Q155,155 158,170 Z' fill='#bbb'/>
     <circle cx='292' cy='150' r='10' fill='white'/>
     <path d='M292,160 L292,180'/>
-    <path d='M292,180 L285,198 M292,180 L299,195'/>
+    <path d='M292,180 L285,205 M292,180 L299,197'/>
     <path d='M292,166 L280,176 M292,166 L304,176'/>
 
     <!-- PANEL 2: the fence that touches a contour -->

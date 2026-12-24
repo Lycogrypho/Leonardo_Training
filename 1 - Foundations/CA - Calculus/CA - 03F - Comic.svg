@@ -44,9 +44,9 @@
     <path d='M336,214 L372,213'/>
     <path d='M378,118 L614,118' stroke-dasharray='6 5' stroke-width='1.5'/>
     <path d='M378,122 C415,126 445,204 490,204 C535,204 565,126 612,122' stroke-width='3.5'/>
-    <path d='M409,126 L453,126 L453,148 L409,148 Z M431,148 L431,164' stroke-width='1.8'/>
+    <path d='M409,126 L453,126 L453,148 L409,148 Z M431,148 L431,164' stroke-width='1.8' fill='white'/>
     <path d='M468,164 L512,164 L512,186 L468,186 Z M490,186 L490,204' stroke-width='1.8'/>
-    <path d='M528,126 L572,126 L572,148 L528,148 Z M550,148 L550,164' stroke-width='1.8'/>
+    <path d='M528,126 L572,126 L572,148 L528,148 Z M550,148 L550,164' stroke-width='1.8' fill='white'/>
     <path d='M576,76 L620,76 L620,100 L576,100 Z M598,100 L598,122' stroke-width='1.8'/>
   </g>
   <g font-size='14' text-anchor='middle'>

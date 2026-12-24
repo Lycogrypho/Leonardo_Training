@@ -60,18 +60,18 @@
     <!-- post at c -->
     <path d='M416,214 L416,156 M424,214 L424,156 M414,156 L426,156'/>
     <!-- the end of the leash, c + R -->
-    <path d='M572,206 L572,220' stroke-width='2'/>
+    <path d='M572,213 L572,220' stroke-width='2'/>
     <!-- taut leash -->
-    <path d='M420,162 L552,186' stroke-width='1.8'/>
+    <path d='M420,162 L554,194' stroke-width='1.8'/>
     <!-- dog straining forward -->
     <ellipse cx='536' cy='196' rx='15' ry='8' transform='rotate(-8 536 196)'/>
-    <circle cx='555' cy='188' r='7'/>
-    <path d='M550,183 L540,177'/>
+    <circle cx='560' cy='197' r='7'/>
+    <path d='M556,191 L546,185'/>
     <path d='M524,203 L516,212 M530,204 L524,212 M542,201 L548,212 M548,199 L556,211'/>
     <path d='M521,195 L510,190'/>
     <path d='M500,182 L492,180 M502,190 L492,190 M500,198 L492,200' stroke-width='1.5'/>
     <!-- the ball, exactly at c + R -->
-    <circle cx='572' cy='200' r='6'/>
+    <circle cx='572' cy='206' r='6'/>
   </g>
   <g font-size='14' text-anchor='middle'>
     <text x='136' y='38'>He fetches anything closer</text>

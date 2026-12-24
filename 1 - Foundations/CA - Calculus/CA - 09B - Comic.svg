@@ -27,7 +27,7 @@
     <path d='M92,154 L222,154 L222,161 L92,161 Z' fill='#ddd'/>
     <circle cx='60' cy='146' r='10' fill='white'/>
     <path d='M60,156 L60,180'/>
-    <path d='M60,180 L53,200 M60,180 L68,196'/>
+    <path d='M60,180 L53,205 M60,180 L68,193'/>
     <path d='M60,164 L90,158 M60,166 L48,180'/>
 
     <!-- PANEL 2: the arrow on the board -->

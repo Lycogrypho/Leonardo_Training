@@ -26,8 +26,8 @@
     <path d='M180,133 L180,178'/>
     <path d='M180,178 L169,209 M180,178 L193,208'/>
     <path d='M180,150 L165,162 M180,150 L195,160'/>
-    <rect x='184' y='164' width='12' height='9' stroke-width='1.8'/>
-    <path d='M196,170 Q230,160 226,185 Q222,205 250,200 Q275,196 262,211' stroke-width='1.5'/>
+    <rect x='181' y='164' width='12' height='9' stroke-width='1.8'/>
+    <path d='M193,170 Q230,160 226,185 Q222,205 250,200 Q275,196 262,211' stroke-width='1.5'/>
     <path d='M236,212 q8,-12 16,0 q8,-12 16,0 q8,-12 16,0 M244,211 q8,-16 16,0 q8,-16 16,0' stroke-width='1.5'/>
     <path d='M60,224 L250,224 L250,232 L90,232 L90,240 L215,240 L215,248 L120,248 L120,256 L160,256' stroke-width='1.8'/>
     <path d='M140,218 L140,262' stroke-dasharray='3 4' stroke-width='1.5'/>
@@ -38,7 +38,7 @@
     <circle cx='400' cy='122' r='12'/>
     <path d='M400,134 L401,180'/>
     <path d='M401,180 L388,211 M401,180 L414,210'/>
-    <path d='M400,150 L430,140 M400,150 L382,168'/>
+    <path d='M400,150 L437,139 M400,150 L382,168'/>
     <g stroke-width='1.8'>
       <rect x='432' y='104' width='22' height='32' rx='2' transform='rotate(-25 443 136)'/>
       <rect x='432' y='104' width='22' height='32' rx='2' transform='rotate(-8 443 136)'/>
@@ -56,7 +56,7 @@
     <text x='477' y='40'>The same steps,</text>
     <text x='477' y='58'>taken in another order,</text>
     <text x='477' y='76'>end somewhere else.</text>
-    <text x='270' y='236' font-size='13'>her path</text>
+    <text x='281' y='236' font-size='13'>her path</text>
     <text x='580' y='132' font-size='13'>her steps</text>
   </g>
   <g font-size='13' text-anchor='middle'>

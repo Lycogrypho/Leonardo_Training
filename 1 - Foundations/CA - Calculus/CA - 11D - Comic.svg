@@ -19,7 +19,8 @@
 
     <!-- PANEL 1: the arrow points the way the crowd walks -->
     <!-- the fence and the turnstile in its gap -->
-    <path d='M165,24 L165,92 M165,138 L165,196' stroke-width='4'/>
+    <path d='M165,24 L165,92 M165,138 L165,181' stroke-width='4'/>
+    <path d='M24,181 L304,181'/>
     <circle cx='165' cy='115' r='5'/>
     <path d='M165,115 L184,104 M165,115 L146,104 M165,115 L165,136'/>
     <!-- the sign with the arrow n, and the counter -->
@@ -39,7 +40,8 @@
     <rect x='24' y='212' width='280' height='46' stroke-width='2'/>
 
     <!-- PANEL 2: the same turnstile, mounted the other way round -->
-    <path d='M479,24 L479,92 M479,138 L479,196' stroke-width='4'/>
+    <path d='M479,24 L479,92 M479,138 L479,181' stroke-width='4'/>
+    <path d='M338,181 L618,181'/>
     <circle cx='479' cy='115' r='5'/>
     <path d='M479,115 L498,104 M479,115 L460,104 M479,115 L479,136'/>
     <rect x='486' y='30' width='50' height='24' stroke-width='2'/>
