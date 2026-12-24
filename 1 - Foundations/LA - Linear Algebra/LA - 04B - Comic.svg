@@ -25,7 +25,7 @@
     <!-- PANEL 1: five buttons, two kinds of drink -->
     <path d='M14,248 L312,249'/>
     <!-- customer's bubble -->
-    <path d='M20,22 Q18,17 25,17 L196,18 Q202,18 202,24 L201,58 Q201,64 195,64 L90,64 L74,94 L78,64 L26,63 Q19,63 19,57 Z'/>
+    <path d='M20,22 Q18,17 25,17 L196,18 Q202,18 202,24 L201,58 Q201,64 195,64 L100,64 L90,108 L86,64 L26,63 Q19,63 19,57 Z'/>
     <!-- the machine -->
     <path d='M140,70 L290,71 L289,248 L141,247 Z'/>
     <path d='M180,102 L280,102 L280,190 L180,190 Z'/>
@@ -38,15 +38,15 @@
     <path d='M190,122 L204,122 M212,122 L226,122 M234,122 L248,122 M256,122 L270,122' stroke-width='1.5'/>
     <path d='M190,150 L204,150 L204,174 L190,174 Z M212,150 L226,150 L226,174 L212,174 Z M234,150 L248,150 L248,174 L234,174 Z M256,150 L270,150 L270,174 L256,174 Z' stroke-width='1.5'/>
     <!-- customer -->
-    <circle cx='70' cy='108' r='13'/>
-    <path d='M70,121 L71,185'/>
-    <path d='M71,185 L57,232 M71,185 L85,231'/>
-    <path d='M70,140 L146,128 M70,140 L48,165'/>
+    <circle cx='90' cy='124' r='13'/>
+    <path d='M90,137 L91,201'/>
+    <path d='M91,201 L77,248 M91,201 L105,247'/>
+    <path d='M90,156 L147,133 M90,156 L68,181'/>
 
     <!-- PANEL 2: three ways to get nothing -->
     <path d='M326,248 L626,249'/>
     <!-- attendant's bubble -->
-    <path d='M484,22 Q482,17 489,17 L616,18 Q622,18 622,24 L621,60 Q621,66 615,66 L598,66 L588,96 L582,66 L490,65 Q483,65 483,59 Z'/>
+    <path d='M484,22 Q482,17 489,17 L616,18 Q622,18 622,24 L621,60 Q621,66 615,66 L596,66 L586,118 L580,66 L490,65 Q483,65 483,59 Z'/>
     <!-- the machine -->
     <path d='M410,70 L530,71 L529,248 L411,247 Z'/>
     <path d='M446,102 L522,102 L522,190 L446,190 Z'/>
@@ -57,15 +57,15 @@
     <path d='M452,122 L466,122 M472,122 L486,122 M492,122 L506,122' stroke-width='1.5'/>
     <path d='M452,150 L466,150 L466,174 L452,174 Z M472,150 L486,150 L486,174 L472,174 Z M492,150 L506,150 L506,174 L492,174 Z' stroke-width='1.5'/>
     <!-- puzzled customer -->
-    <circle cx='365' cy='120' r='13'/>
-    <path d='M365,133 L366,190'/>
-    <path d='M366,190 L352,235 M366,190 L380,234'/>
-    <path d='M365,150 L415,140 M365,150 L345,172'/>
+    <circle cx='365' cy='133' r='13'/>
+    <path d='M365,146 L366,203'/>
+    <path d='M366,203 L352,248 M366,203 L380,247'/>
+    <path d='M365,163 L416,133 M365,163 L345,185'/>
     <!-- attendant -->
-    <circle cx='585' cy='112' r='13'/>
-    <path d='M585,125 L586,180'/>
-    <path d='M586,180 L572,226 M586,180 L600,225'/>
-    <path d='M585,135 L560,150 M585,135 L606,155'/>
+    <circle cx='585' cy='134' r='13'/>
+    <path d='M585,147 L586,202'/>
+    <path d='M586,202 L572,248 M586,202 L600,247'/>
+    <path d='M585,157 L560,172 M585,157 L606,177'/>
   </g>
   <!-- dots that mark the second kind of drink -->
   <g fill='black'>
@@ -80,7 +80,7 @@
     <text x='215' y='92' font-size='20' font-weight='bold'>A</text>
     <text x='470' y='92' font-size='20' font-weight='bold'>A</text>
     <text x='482' y='222' font-size='16'>0</text>
-    <text x='365' y='100' font-size='20'>?</text>
+    <text x='365' y='113' font-size='20'>?</text>
     <text x='552' y='36'>And three ways to</text>
     <text x='552' y='54'>get nothing at all.</text>
   </g>

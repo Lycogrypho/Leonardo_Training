@@ -41,7 +41,7 @@
     <path d='M234,124 Q246,132 258,124 M234,124 L230,158 M258,124 L262,158'/>
 
     <!-- PANEL 2: the Jordan cut -->
-    <path d='M338,20 Q336,16 342,16 L612,17 Q618,17 618,23 L617,63 Q617,69 611,69 L604,69 L596,94 L590,69 L343,68 Q337,68 337,62 Z'/>
+    <path d='M338,20 Q336,16 342,16 L612,17 Q618,17 618,23 L617,63 Q617,69 611,69 L604,69 L596,110 L590,69 L343,68 Q337,68 337,62 Z'/>
     <path d='M338,84 Q336,80 342,80 L404,81 Q410,81 410,87 L409,103 Q409,109 403,109 L374,109 L362,118 L364,109 L343,108 Q337,108 337,102 Z'/>
     <!-- customer -->
     <circle cx='360' cy='132' r='13'/>
@@ -60,18 +60,18 @@
     <path d='M512,206 L518,206 L518,242 L512,242'/>
     <ellipse cx='504' cy='217' rx='9' ry='10' stroke-width='2'/>
     <!-- the tailor -->
-    <circle cx='596' cy='108' r='13'/>
-    <path d='M596,121 L597,190'/>
-    <path d='M597,190 L583,234 M597,190 L611,233'/>
-    <path d='M596,140 L548,130 M596,140 L614,162'/>
-    <path d='M584,124 Q596,132 608,124 M584,124 L580,156 M608,124 L612,156'/>
+    <circle cx='596' cy='124' r='13'/>
+    <path d='M596,137 L597,206'/>
+    <path d='M597,206 L583,250 M597,206 L611,249'/>
+    <path d='M596,156 L548,146 M596,156 L614,178'/>
+    <path d='M584,140 Q596,148 608,140 M584,140 L580,172 M608,140 L612,172'/>
   </g>
   <g font-size='15' text-anchor='middle'>
     <text x='161' y='38'>One eigenvector short, sir:</text>
     <text x='161' y='58'>no diagonal cut will close.</text>
     <text x='160' y='121' font-size='13' font-weight='bold'>DIAGONAL</text>
     <text x='160' y='136' font-size='13' font-weight='bold'>SUITS</text>
-    <text x='67' y='214' font-size='16'>B</text>
+    <text x='34' y='204' font-size='16'>B</text>
     <text x='477' y='38'>Then try our Jordan cut:</text>
     <text x='477' y='58'>one stitch above the diagonal.</text>
     <text x='373' y='99' font-size='14'>It fits!</text>

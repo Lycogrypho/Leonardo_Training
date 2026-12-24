@@ -38,7 +38,7 @@
     <path d='M60,240 L140,240 M130,234 L140,240 L130,246'/>
 
     <!-- PANEL 2: pulling at a right angle -->
-    <path d='M338,20 Q336,16 342,16 L610,17 Q616,17 616,23 L615,57 Q615,63 609,63 L548,63 L532,104 L528,63 L343,62 Q337,62 337,56 Z'/>
+    <path d='M338,20 Q336,16 342,16 L610,17 Q616,17 616,23 L615,57 Q615,63 609,63 L530,63 L512,104 L520,63 L343,62 Q337,62 337,56 Z'/>
     <path d='M336,230 L620,229'/>
     <path d='M378,227 L458,227 Q470,227 472,216'/>
     <path d='M388,225 L390,196 L454,197 L454,225'/>
@@ -48,10 +48,10 @@
     <!-- right-angle mark between the rope and the path -->
     <path d='M472,204 L484,204 L484,216'/>
     <!-- figure beside the sled, both arms up on the rope -->
-    <circle cx='530' cy='120' r='13'/>
-    <path d='M530,133 L531,190'/>
-    <path d='M531,190 L517,228 M531,190 L545,228'/>
-    <path d='M530,152 L474,134 M530,152 L474,146'/>
+    <circle cx='510' cy='120' r='13'/>
+    <path d='M510,133 L511,190'/>
+    <path d='M511,190 L497,228 M511,190 L525,228'/>
+    <path d='M510,152 L474,130 M510,152 L474,142'/>
   </g>
   <g font-size='15' text-anchor='middle'>
     <text x='161' y='36'>Pulling along the path:</text>
@@ -59,7 +59,7 @@
     <text x='100' y='258' font-size='13'>it moves</text>
     <text x='476' y='36'>Pulling at a right angle:</text>
     <text x='476' y='54'>it does not move forward at all!</text>
-    <text x='497' y='214' font-size='13'>90°</text>
+    <text x='487' y='199' font-size='13'>90°</text>
   </g>
   <g font-size='14' text-anchor='middle'>
     <text x='320' y='288'>The dot product measures how much of one vector goes along another.</text>
