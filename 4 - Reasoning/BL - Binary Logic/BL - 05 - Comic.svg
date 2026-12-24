@@ -43,13 +43,14 @@
     <path d='M262,222 L285,240 L308,222'/>
 
     <!-- PANEL 2: the blocklist -->
-    <path d='M338,22 Q336,17 342,17 L556,18 Q562,18 562,24 L561,70 Q561,76 555,76 L554,76 L578,130 L536,76 L343,75 Q337,75 337,69 Z'/>
+    <path d='M338,22 Q336,17 342,17 L556,18 Q562,18 562,24 L561,70 Q561,76 555,76 L578,130 L546,76 L343,75 Q337,75 337,69 Z'/>
     <!-- mailbox on a post -->
     <path d='M346,212 L398,212 L398,168 Q372,148 346,168 Z'/>
     <path d='M356,184 L388,184'/>
     <path d='M372,212 L372,262'/>
-    <!-- blocklist board on the wall -->
+    <!-- blocklist board on two legs -->
     <path d='M412,90 L548,89 L549,178 L411,179 Z'/>
+    <path d='M426,179 L424,262 M534,178 L536,262'/>
     <!-- mail clerk, pointing at the board -->
     <circle cx='584' cy='146' r='12'/>
     <path d='M584,158 L583,210'/>
