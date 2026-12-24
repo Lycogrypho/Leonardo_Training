@@ -32,6 +32,10 @@ explains the way a teacher would out loud: one idea per sentence, the example be
 - **CT - Control Theory:** 3 lessons so far, CT 07 (root locus) and CT 09A (sampled-data
   control: the zero-order hold), companions to Iqbal's *Introduction to Control Systems*, and
   CT 12A (LQR and the Kalman gain); the others follow.
-- **Syllabus only so far:** DE, ST, TL, FL, FP, BP, SI and DL.
+- **FP - Frequentist Probability:** 6 parts so far, FP 01 to FP 03 (probability rules,
+  conditional probability and Bayes' theorem, discrete random variables), FP 07 (the normal
+  distribution) and FP 09 (the central limit theorem), companions to Siegrist's *Probability,
+  Mathematical Statistics, and Stochastic Processes*; the others follow.
+- **Syllabus only so far:** DE, ST, TL, FL, BP, SI and DL.
 
 **Leonardo.** Every lesson is checked against Leonardo 3.9.0.
