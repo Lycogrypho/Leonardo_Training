@@ -70,11 +70,11 @@
   <!-- thermometers: the ill -->
   <g stroke='black' stroke-width='2' stroke-linecap='round'>
     <path d='M172,204 L185,199'/>
-    <path d='M505,204 L518,199'/>
+    <path d='M505,204 L512,201'/>
   </g>
   <g fill='black'>
     <circle cx='187' cy='198' r='2.5'/>
-    <circle cx='520' cy='198' r='2.5'/>
+    <circle cx='514' cy='200' r='2.5'/>
   </g>
   <!-- door plaques -->
   <g fill='white' stroke='black' stroke-width='2'>

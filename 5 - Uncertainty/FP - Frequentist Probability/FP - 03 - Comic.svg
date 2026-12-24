@@ -38,7 +38,7 @@
     <circle cx='272' cy='140' r='11'/>
     <path d='M272,151 L271,192'/>
     <path d='M271,192 L261,231 M271,192 L283,231'/>
-    <path d='M272,162 L232,178 M272,162 L288,180'/>
+    <path d='M272,162 L246,172 M272,162 L288,180'/>
 
     <!-- PANEL 2: an ace-six flat die, weight at the ends -->
     <path d='M338,22 Q336,17 342,17 L612,18 Q618,18 618,24 L617,84 Q617,90 611,90 L584,90 L582,122 L568,90 L343,89 Q337,89 337,83 Z'/>
@@ -56,7 +56,7 @@
     <circle cx='586' cy='140' r='11'/>
     <path d='M586,151 L585,192'/>
     <path d='M585,192 L575,231 M585,192 L597,231'/>
-    <path d='M586,162 L546,180 M586,162 L602,180'/>
+    <path d='M586,162 L560,174 M586,162 L602,180'/>
   </g>
   <g font-size='14' text-anchor='middle'>
     <text x='163' y='40'>A fair die: equal weights.</text>
