@@ -80,7 +80,7 @@ rule. Each rule asks for the derivatives of the parts, so you open them in turn.
 only parts with known derivatives are left on the bench. The joints are the ways of combining
 functions, and the parts on the bench are the derivatives you know by heart.
 
-![Two panels. Left: a mechanic in overalls faces a large machine whose front panel reads x² sin(x) / (1 + eˣ), and says that there are no limits today: find the last joint, and use its rule. Right: the machine lies taken apart on a workbench, in boxes labelled quotient, product, x², sin x and 1 + eˣ, and the mechanic says that every part has a rule and that the derivative is the parts put back together.](CA%20-%2002B%20-%20Comic.svg)
+![Two panels. Left: a mechanic faces a large machine whose front panel reads x² sin(x) / (1 + eˣ), and says that there are no limits today: find the last joint, and use its rule. Right: the machine lies taken apart on a workbench, in boxes labelled quotient, product, x², sin x and 1 + eˣ, and the mechanic says that every part has a rule and that the derivative is the parts put back together.](CA%20-%2002B%20-%20Comic.svg)
 
 The lesson has two cycles. The first covers sums, products and quotients. The second covers
 exponentials and trigonometric functions. A last section shows the rule that intuition gets
